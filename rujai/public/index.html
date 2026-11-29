@@ -86,6 +86,27 @@ a.btn{display:block}
 .logo .e::after{content:'';position:absolute;right:-.42em;bottom:-4px;width:.4em;height:.4em;background:var(--orange);clip-path:polygon(0 0,100% 100%,0 100%)}
 .logo .k{font-family:"Sriracha",var(--th);color:var(--ivory);line-height:1.15;text-shadow:3px 3px 0 var(--ink)}
 .logo .q{display:inline-block;color:var(--yellow);font-size:1.2em;transform:translateY(-.14em) rotate(10deg);animation:qbob 1.4s ease-in-out infinite}
+.panel input[type=radio],.panel input[type=checkbox]{color-scheme:light}
+.logo.mini{font-size:38px;margin:0 0 2px;cursor:pointer;text-decoration:none}
+.logo.mini .e{box-shadow:3px 0 0 var(--orange),-3px 0 0 var(--orange),0 3px 0 var(--orange),0 -3px 0 var(--orange),4px 6px 0 var(--ink)}
+.logo.mini .e::after{bottom:-3px}
+.tone{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.tone label{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fffaf0;border-radius:14px;padding:10px 6px;box-shadow:0 0 0 3px var(--beige);cursor:pointer}
+.tone input{position:absolute;opacity:0;pointer-events:none}
+.tone b{font-size:19px;color:var(--navy)}.tone small{font-size:12.5px;line-height:1.35;color:var(--brown)}
+.tone label:has(input:checked){background:var(--orange);box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.tone label:has(input:checked) b,.tone label:has(input:checked) small{color:var(--ink)}
+.tone label:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+.stat{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.stat label{display:flex;align-items:center;gap:10px;background:#fffaf0;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 2px var(--beige);cursor:pointer;font-size:16px}
+.stat input{width:20px;height:20px;flex:none;accent-color:var(--orange)}
+.stat label:has(input:checked){box-shadow:0 0 0 3px var(--orange);font-weight:600}
+.flabel{display:flex;align-items:center;gap:8px;font-weight:600}
+.req{color:var(--red)}
+.tip{width:26px;height:26px;flex:none;border-radius:50%;background:var(--orange);color:var(--ink);font:700 16px var(--th);display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink);cursor:pointer;animation:bob 1s steps(2) infinite;padding:0}
+.tipbox{background:var(--navy);color:var(--ivory);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:6px;box-shadow:0 0 0 3px var(--orange)}
+.tipbox b{color:var(--yellow);display:block;font-size:16px;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
 @keyframes qbob{50%{transform:translateY(-.3em) rotate(14deg)}}
 .howbig{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--orange);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink);font:inherit;cursor:pointer;margin-top:8px}
 .howbig .ico{flex:none;width:48px;height:48px;background:var(--ivory);border-radius:12px;display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink)}
@@ -263,7 +284,7 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 </div><!--/SCENE-->
 <button class="menu-btn" type="button" id="menu-open" aria-label="เมนู"><i></i><i></i><i></i></button>
 <dialog class="drawer" id="menu" aria-label="เมนู">
-<div class="brand" style="margin-bottom:6px">8bit.science</div>
+<div class="logo mini" style="margin:4px 0 10px"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>
 <nav>
 <button type="button" data-go="home">หน้าแรก</button>
 <button type="button" data-go="mine">เกมของฉัน</button>
@@ -319,7 +340,7 @@ async function api(path,body){
   return j;
 }
 let onHub=false;
-function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="brand">8bit.science</div>')+h;if(!keepScroll)window.scrollTo(0,0);}
+function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT คิดยังไง? กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -379,7 +400,7 @@ function drawHub(msg,top){
   </div>
   <div class="steps2">
   ${row(1,'เล่าเรื่องของคุณ','เช่น เรื่องราวของคุณ ปัญหาที่พบ นิสัย และอื่น ๆ ให้เรารู้จักคุณมากขึ้น',d1?badge(true):formState==='open'?badge(false):'',has?'':b('s1',d1?'แก้ไข':'เล่าเรื่อง',busy,d1?'alt':''),false)}
-  ${row(2,'รับคำถามจาก 8BIT คิดยังไง?','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
+  ${row(2,'กดรับคำถาม','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
     (busy?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณ<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+(genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+'<small class="remark">อ้างอิงจากเรื่องราวจริงของคุณ*</small>')}
   ${row(3,'ตอบคำถามในมุมมองของคุณ <span class="ord">(1)</span>','',d3?badge(true):'',d3?'':b('s3','คลิกเพื่อรับคำถาม',!d2),!d2)}
   ${row(4,`ส่งลิงก์ให้${other?' '+esc(other)+' ':'อีกคน'}ตอบคำถาม <span class="ord">(2)</span>`,'กดลิงก์แล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร',d4?badge(true):'',b('s4',d4?'ส่งอีกครั้ง':'ส่งลิงก์',!d3,d4?'alt':''),!d3)}
@@ -402,36 +423,43 @@ function drawHub(msg,top){
 }
 
 /* ---------- form ---------- */
-const AREA=['problem','fix','habit','solve'];
-const BASE={me:['ชื่อคุณ',''],nick:['ชื่อเรียกที่ใช้กัน','เช่น ตัวเอง, หมูอ้วน'],problem:['ปัญหาที่เจออยู่ตอนนี้',''],fix:['เรื่องที่อยากปรับให้ดีขึ้น',''],habit:['นิสัยของเขา',''],solve:['เวลามีปัญหา เขามักจะทำยังไง','']};
+const TONES=[['light','เบา','สบาย ๆ ชวนยิ้ม'],['mid','กลาง','จริงใจ เปิดใจคุยกัน'],['deep','ลึก','ตรงประเด็น เรื่องสำคัญ']];
+const STATUS=[['good','ดีอยู่แล้ว อยากรู้ใจกันมากขึ้น'],['some','มีเรื่องค้างคาใจนิดหน่อย'],['serious','มีเรื่องต้องคุยกันจริงจัง']];
+const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจเขา หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น เขาจะเห็นแค่คำถาม';
 const TOPICS={
- love:{ic:'♥',name:'แฟน / คนคุย',f:{you:['ชื่อแฟน / คนคุย',''],stage:['ตอนนี้เป็นอะไรกัน','คนคุย, แฟน 2 ปี']},
-  ex:{me:'มิ้นท์',you:'บอส',nick:'ตัวเอง',stage:'แฟนกัน 2 ปี',problem:'บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อย',fix:'อยากมีเวลาเดตกันอาทิตย์ละครั้ง และคุยกันตรง ๆ มากขึ้น',habit:'ใจดี ขี้เกรงใจ แต่เก็บความรู้สึก ไม่ค่อยพูดเวลาไม่พอใจ',solve:'เงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
- married:{ic:'💍',name:'สามีภรรยา / แต่งงานแล้ว',f:{you:['ชื่อสามี / ภรรยา',''],stage:['แต่งงานกันมานานแค่ไหน','เช่น 3 ปี มีลูก 1 คน']},
-  ex:{me:'นุ่น',you:'เอก',nick:'พ่อ แม่',stage:'แต่งงาน 5 ปี ลูก 1 คน',problem:'งานบ้านตกอยู่ที่เราเกือบหมด เอกกลับบ้านมาก็เล่นเกม',fix:'อยากแบ่งงานบ้านให้ชัด และมีเวลาไปเที่ยวกันสองคนบ้าง',habit:'รักลูก ขยัน แต่ไม่ค่อยสังเกตว่าบ้านต้องทำอะไร',solve:'บอกว่าเดี๋ยวทำ แล้วก็ลืม'}},
- engaged:{ic:'💌',name:'คู่ที่กำลังจะแต่งงาน',f:{you:['ชื่อคู่หมั้น / แฟน',''],stage:['จะแต่งงานเมื่อไหร่','เช่น ปลายปีหน้า']},
-  ex:{me:'แพร',you:'ต้น',nick:'ที่รัก',stage:'จะแต่งปลายปีหน้า',problem:'ยังตกลงไม่ได้ว่าจะจัดงานใหญ่หรือเก็บเงินซื้อบ้าน',fix:'อยากวางแผนเงินด้วยกันให้ชัด',habit:'ใจกว้าง ชอบให้ทุกคนแฮปปี้ เกรงใจที่บ้าน',solve:'ขอไปถามที่บ้านก่อน'}},
- friends:{ic:'★',name:'เพื่อนสนิท',f:{you:['ชื่อเพื่อน',''],stage:['เป็นเพื่อนกันมานานแค่ไหน','เช่น ตั้งแต่ ม.1']},
-  ex:{me:'ฝน',you:'จูน',nick:'แก',stage:'เพื่อนตั้งแต่ ม.1',problem:'ช่วงนี้จูนมีแฟน แทบไม่ว่างเจอกันเลย',fix:'อยากนัดเจอกันเดือนละครั้งเหมือนเดิม',habit:'ตลก พึ่งพาได้ แต่ชอบเทนัดกะทันหัน',solve:'ส่งสติกเกอร์ขอโทษแล้วทำเหมือนไม่มีอะไร'}},
- business:{ic:'$',name:'หุ้นส่วน / จะทำธุรกิจด้วยกัน',f:{you:['ชื่อหุ้นส่วน',''],nick:['ชื่อธุรกิจ (ถ้ามี)','เช่น ร้านกาแฟหน้าออฟฟิศ'],stage:['ตอนนี้อยู่ขั้นไหน','เช่น กำลังคิด, เปิดมาแล้ว 1 ปี'],problem:['เรื่องที่ยังตกลงกันไม่ได้',''],fix:['อยากให้การทำงานด้วยกันดีขึ้นตรงไหน','']},
-  ex:{me:'เจ',you:'บีม',nick:'ร้านกาแฟหน้าออฟฟิศ',stage:'กำลังจะเปิดร้าน',problem:'ยังไม่ได้คุยกันว่าถ้าขาดทุนจะทำยังไง และใครลงเงินเท่าไหร่',fix:'อยากแบ่งหน้าที่ให้ชัด และมีเงินสำรอง',habit:'ไอเดียเยอะ กล้าเสี่ยง แต่ไม่ชอบเรื่องบัญชี',solve:'ตัดสินใจเองไปก่อน แล้วค่อยมาบอก'}},
- family:{ic:'⌂',name:'พ่อแม่กับลูก',f:{you:['ชื่ออีกคน (พ่อ แม่ หรือลูก)',''],nick:['เรียกกันว่าอะไร','เช่น หม่าม้า, ลูกหมู'],stage:['คุณเป็นอะไรกับเขา','เช่น เราเป็นลูก เขาเป็นแม่']},
-  ex:{me:'ปอนด์',you:'แม่ติ๋ม',nick:'หม่าม้า',stage:'เราเป็นลูก เขาเป็นแม่',problem:'อยากลาออกไปทำงานที่ชอบ แต่แม่อยากให้ทำงานประจำต่อ',fix:'อยากให้คุยกันได้โดยไม่ทะเลาะ',habit:'เป็นห่วงมาก ชอบเปรียบเทียบกับลูกบ้านอื่น',solve:'เงียบ แล้วไปเล่าให้ญาติฟัง'}},
- roommate:{ic:'▣',name:'รูมเมท / คนที่จะอยู่ด้วยกัน',f:{you:['ชื่อรูมเมท',''],stage:['อยู่ด้วยกันมานานแค่ไหน','เช่น 6 เดือน, กำลังจะย้ายเข้า']},
-  ex:{me:'ออม',you:'มายด์',nick:'เธอ',stage:'อยู่ห้องเดียวกัน 6 เดือน',problem:'มายด์ชอบพาเพื่อนมาห้องดึก ๆ ส่วนเราต้องตื่นเช้า',fix:'อยากตกลงเรื่องเวลาเงียบ และการแบ่งค่าน้ำค่าไฟ',habit:'เป็นกันเอง ใจดี แต่ลืมเก็บของ',solve:'ขอโทษ แล้วก็ทำแบบเดิม'}},
+ love:{ic:'♥',name:'แฟน / คนคุย',who:'แฟน / คนคุย',
+  ex:{me:'มิ้นท์',you:'บอส',status:'some',purpose:'อยากรู้ว่าบอสจริงจังกับเราแค่ไหน',help:'อยากให้คุยเรื่องอนาคตกันได้โดยไม่อึดอัด',story:'คบกัน 2 ปี บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อยแต่ไม่กล้าบอก เพราะกลัวเขาเหนื่อย เวลามีเรื่องกันบอสจะเงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
+ married:{ic:'💍',name:'สามีภรรยา / แต่งงานแล้ว',who:'สามี / ภรรยา',
+  ex:{me:'นุ่น',you:'เอก',status:'some',purpose:'อยากรู้ว่าเราสองคนมองเรื่องงานบ้านและลูกตรงกันไหม',help:'อยากแบ่งหน้าที่ในบ้านให้ชัด และมีเวลาให้กันสองคนบ้าง',story:'แต่งงาน 5 ปี ลูก 1 คน งานบ้านส่วนใหญ่ตกอยู่ที่เรา เอกกลับบ้านมาก็เหนื่อยแล้วเล่นเกม พอบอกก็ตอบว่าเดี๋ยวทำ แล้วก็ลืม เราไม่อยากบ่นบ่อยจนกลายเป็นทะเลาะ'}},
+ engaged:{ic:'💌',name:'คู่ที่กำลังจะแต่งงาน',who:'คู่หมั้น / แฟน',
+  ex:{me:'แพร',you:'ต้น',status:'some',purpose:'อยากรู้ว่าเราอยากได้ชีวิตหลังแต่งงานแบบเดียวกันไหม',help:'อยากตกลงเรื่องงบงานแต่งกับเงินซื้อบ้านให้ลงตัว',story:'จะแต่งปลายปีหน้า ยังตกลงไม่ได้ว่าจะจัดงานใหญ่หรือเก็บเงินซื้อบ้าน ที่บ้านต้นอยากจัดใหญ่ ต้นเกรงใจที่บ้าน ส่วนเราอยากมีบ้านของตัวเองก่อน'}},
+ friends:{ic:'★',name:'เพื่อนสนิท',who:'เพื่อน',
+  ex:{me:'ฝน',you:'จูน',status:'good',purpose:'อยากรู้ว่าจูนยังให้ความสำคัญกับเพื่อนเหมือนเดิมไหม',help:'อยากกลับมานัดเจอกันบ่อยเหมือนเดิม',story:'เพื่อนกันตั้งแต่ ม.1 ช่วงนี้จูนมีแฟน แทบไม่ว่างเจอกัน นัดแล้วก็เทกะทันหันบ่อย เราคิดถึงแต่ไม่อยากดูงอแง'}},
+ business:{ic:'$',name:'หุ้นส่วน / จะทำธุรกิจด้วยกัน',who:'หุ้นส่วน',
+  ex:{me:'เจ',you:'บีม',status:'serious',purpose:'อยากรู้ว่าเรามองธุรกิจไปทางเดียวกันไหม',help:'อยากตกลงเรื่องเงินลงทุนและการแบ่งกำไรให้ชัด',story:'กำลังจะเปิดร้านกาแฟหน้าออฟฟิศด้วยกัน ยังไม่เคยคุยว่าถ้าขาดทุนจะทำยังไง ใครลงเงินเท่าไหร่ และใครดูแลส่วนไหน บีมไอเดียเยอะ กล้าเสี่ยง แต่ชอบตัดสินใจเองไปก่อน'}},
+ family:{ic:'⌂',name:'พ่อแม่กับลูก',who:'อีกคน (พ่อ แม่ หรือลูก)',
+  ex:{me:'ปอนด์',you:'แม่ติ๋ม',status:'serious',purpose:'อยากให้แม่เข้าใจว่าทำไมเราอยากเปลี่ยนงาน',help:'อยากคุยเรื่องอนาคตกับแม่ได้โดยไม่ทะเลาะ',story:'เราเป็นลูก อายุ 27 อยากลาออกไปทำงานที่ชอบ แต่แม่อยากให้ทำงานประจำต่อเพราะเป็นห่วง แม่ชอบเปรียบเทียบกับลูกบ้านอื่น พอคุยกันทีไรก็จบที่เงียบใส่กัน'}},
+ roommate:{ic:'▣',name:'รูมเมท / คนที่จะอยู่ด้วยกัน',who:'รูมเมท',
+  ex:{me:'ออม',you:'มายด์',status:'some',purpose:'อยากรู้ว่าเรามีมาตรฐานเรื่องห้องตรงกันแค่ไหน',help:'อยากตกลงเวลาเงียบ และการแบ่งค่าน้ำค่าไฟ',story:'อยู่ห้องเดียวกัน 6 เดือน มายด์ชอบพาเพื่อนมาห้องดึก ๆ ส่วนเราต้องตื่นเช้า มายด์ใจดีแต่ลืมเก็บของ เราไม่อยากทะเลาะเลยไม่เคยพูดตรง ๆ'}},
 };
 let topicId='love';
-const ORDER=['me','you','nick','stage','problem','fix','habit','solve'];
-const fieldsOf=t=>ORDER.map(k=>{const [l,ph]=(TOPICS[t].f[k]||BASE[k]);return [k,l,ph,AREA.includes(k)?'area':'text']});
 let draft={};
 function form(errMsg){
-  const T=TOPICS[topicId],FIELDS=fieldsOf(topicId),EX=T.ex;
+  const T=TOPICS[topicId],EX=T.ex;
   if(formState!=='done')formState='open';
+  const tone=draft.tone||'mid',st=draft.status||'';
+  const area=(k,n,l,max,extra='')=>`<div class="field"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" hidden>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" placeholder="เช่น ${esc(EX[k])}"${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
   view(`<p class="qnum">เล่นกับ: ${esc(T.name)}</p>
-  <h2>เล่าเรื่องของคุณสองคนหน่อย</h2>
-  <p class="muted">ยิ่งเล่าละเอียด คำถามยิ่งตรงกับชีวิตจริง อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
+  <h2>เล่าเรื่องของคุณสองคน</h2>
+  <p class="muted">อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
   <form class="panel px" id="f" novalidate>
-   ${FIELDS.map(([k,l,ph,t])=>`<div class="field"><label for="f-${k}">${l}</label>${t==='area'?`<textarea id="f-${k}" maxlength="600" placeholder="${esc(ph)}">${esc(draft[k])}</textarea>`:`<input type="text" id="f-${k}" maxlength="60" placeholder="${esc(ph)}" value="${esc(draft[k])}">`}</div>`).join('')}
+   <div class="field"><div class="flabel">โทนคำถาม</div><div class="tone" role="radiogroup" aria-label="โทนคำถาม">${TONES.map(([v,n,d])=>`<label><input type="radio" name="tone" value="${v}" ${v===tone?'checked':''}><b>${n}</b><small>${d}</small></label>`).join('')}</div></div>
+   <div class="field"><label for="f-me">1. ชื่อเล่นของคุณ <span class="req">*</span></label><input type="text" id="f-me" maxlength="40" placeholder="เช่น ${esc(EX.me)}" value="${esc(draft.me)}"></div>
+   <div class="field"><label for="f-you">2. ชื่อเล่นของ${esc(T.who)} <span class="req">*</span></label><input type="text" id="f-you" maxlength="40" placeholder="เช่น ${esc(EX.you)}" value="${esc(draft.you)}"></div>
+   <div class="field"><div class="flabel" id="st-l">3. ตอนนี้คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
+   ${area('purpose',4,'จุดประสงค์ของการเล่นเกมนี้',300)}
+   ${area('help',5,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
+   ${area('story',6,'เพิ่มเติม… เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
    ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
    <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ส่งข้อมูลนี้ไปประมวลผลกับผู้ให้บริการภายนอก เพื่อตั้งคำถามครั้งเดียว เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบทิ้งใน 30 วัน (<a href="/privacy.html" target="_blank" style="color:inherit">รายละเอียด</a>)</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
@@ -440,12 +468,16 @@ function form(errMsg){
   </form>
   <button class="btn ghost" id="back">← กลับ</button>`);
   $('#back').onclick=()=>home();
-  $('#ex').onclick=()=>{for(const k in EX)$('#f-'+k).value=EX[k];};
+  $('#tip').onclick=()=>{const b=$('#tipbox'),o=b.hidden;b.hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
+  $('#ex').onclick=()=>{['me','you','purpose','help','story'].forEach(k=>$('#f-'+k).value=EX[k]);const r=document.querySelector(`input[name=status][value=${EX.status}]`);if(r)r.checked=true;};
   $('#f').onsubmit=e=>{e.preventDefault();
-    const d={};FIELDS.forEach(([k])=>d[k]=$('#f-'+k).value.trim());draft=d;
-    const err=$('#ferr');
-    if(!d.me||!d.you||!d.problem){err.textContent='กรอกชื่อทั้งสองคน และปัญหาที่เจออยู่ก่อนนะ';err.hidden=false;return}
-    if(!$('#f-ok').checked){err.textContent='ติ๊กยินยอมก่อนนะ';err.hidden=false;return}
+    const v=n=>{const r=document.querySelector(`input[name=${n}]:checked`);return r?r.value:''};
+    const d={tone:v('tone')||'mid',status:v('status')};['me','you','purpose','help','story'].forEach(k=>d[k]=$('#f-'+k).value.trim());draft=d;
+    const err=$('#ferr'),bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
+    if(!d.me||!d.you)return bad('กรอกชื่อเล่นทั้งสองคนก่อนนะ');
+    if(!d.status)return bad('เลือกข้อ 3 ก่อนนะ ว่าตอนนี้คุณสองคนเป็นยังไงบ้าง');
+    if(!d.purpose&&!d.help&&!d.story)return bad('เล่าอย่างน้อย 1 ข้อในข้อ 4 ถึง 6 นะ จะได้คำถามที่ตรงกับคุณ');
+    if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
     passVal=cfg.needPass?$('#f-pass').value.trim():undefined;if(passVal)store.set('pass',passVal);
     consentOK=true;formState='done';genErr='';home();
   };

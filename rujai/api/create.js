@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
   const f = body.form || {};
   const topic = TOPICS[body.topic] ? body.topic : "love";
-  if (!f.me || !f.you || !f.problem || !body.consent) return send(res, 400, { error: "missing" });
+  if (!f.me || !f.you || !(f.purpose || f.help || f.story) || !body.consent) return send(res, 400, { error: "missing" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
   const day = new Date().toISOString().slice(0, 10);
