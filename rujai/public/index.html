@@ -120,7 +120,7 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .bar{border-radius:999px;overflow:hidden}
 .who>div{border-radius:8px}
 
-.how-btn{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.how-btn{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:calc(max(14px,env(safe-area-inset-left,0px)) + 58px);z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
 .how-btn:active{transform:translateY(2px)}
 .how-btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
 dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:22px 18px;width:min(460px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
@@ -139,6 +139,22 @@ dialog.how .btn{margin-top:18px}
 .sel::after{content:"";position:absolute;right:16px;top:50%;margin-top:-4px;border:8px solid transparent;border-top-color:var(--navy);border-bottom:0;pointer-events:none}
 .sel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:18px;font-weight:600;color:var(--navy);background:#fffaf0;border:3px solid var(--navy);border-radius:12px;padding:12px 44px 12px 14px;cursor:pointer}
 .sel select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.menu-btn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:5;width:44px;height:40px;border-radius:12px;background:var(--ivory);box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-btn i{display:block;width:22px;height:4px;background:var(--navy)}
+.menu-btn:active{transform:translateY(2px)}
+.menu-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+dialog.drawer{margin:0;inset:0 auto 0 0;height:100dvh;max-height:none;width:min(300px,82vw);box-sizing:border-box;border:0;border-right:3px solid var(--ivory);border-radius:0 22px 22px 0;background:var(--navy);color:var(--ivory);padding:24px 18px;display:none;flex-direction:column;gap:16px}
+dialog.drawer[open]{display:flex;animation:slidein .2s steps(4)}
+@keyframes slidein{from{transform:translateX(-100%)}}
+dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
+.drawer nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.drawer nav>*{font:inherit;font-size:19px;font-weight:500;color:var(--ivory);text-align:left;background:none;padding:12px 10px;border-radius:12px;text-decoration:none}
+.drawer nav>*:hover,.drawer nav>*:focus-visible{background:var(--blue);outline:none}
+.faq{display:flex;flex-direction:column;gap:6px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin-top:8px;color:var(--brown)}
+@media (prefers-reduced-motion:reduce){dialog.drawer[open]{animation:none}}
 /*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
 </head>
@@ -161,7 +177,20 @@ dialog.how .btn{margin-top:18px}
 <i class="walker"></i>
 <div class="ground"></div>
 </div><!--/SCENE-->
+<button class="menu-btn" type="button" id="menu-open" aria-label="เมนู"><i></i><i></i><i></i></button>
 <button class="how-btn" type="button" id="how-open">How it works</button>
+<dialog class="drawer" id="menu" aria-label="เมนู">
+<div class="brand" style="margin-bottom:6px">8bit.science</div>
+<nav>
+<button type="button" data-go="home">หน้าแรก</button>
+<button type="button" data-go="how">วิธีเล่น</button>
+<button type="button" data-go="mine">เกมของฉัน</button>
+<button type="button" data-go="faq">คำถามที่พบบ่อย</button>
+<a href="/privacy.html">ข้อมูลของคุณเก็บอย่างไร</a>
+<a href="https://www.instagram.com/8bit.science01/" target="_blank" rel="noopener">ติดต่อเรา (IG 8bit.science)</a>
+</nav>
+<button class="btn px" type="button" id="menu-close">ปิดเมนู</button>
+</dialog>
 <dialog class="how" id="how" aria-labelledby="how-t">
 <h2 id="how-t">กระชับมิตร คืออะไร</h2>
 <h3>เล่นเพื่ออะไร</h3>
@@ -197,6 +226,29 @@ function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
 
+/* ---------- my games (this device only) ---------- */
+function myList(){try{return JSON.parse(store.get('mygames')||'[]')}catch(e){return []}}
+function remember(){const r=store.get('role-'+code)||'p2';const other=r==='p1'?game.p2name:game.p1name;
+  const l=myList().filter(g=>g.code!==code);l.unshift({code,title:game.title,other,t:Date.now()});store.set('mygames',JSON.stringify(l.slice(0,20)));}
+function myGames(){setUrl(null);const l=myList();
+  view(`<h2>เกมของฉัน</h2>
+  ${l.length?l.map(g=>`<button class="topic px" data-c="${esc(g.code)}"><span class="ic">♥</span><span><b>${esc(g.title)}</b><small>เล่นกับ ${esc(g.other)} · ${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span></button>`).join(''):'<p class="muted">ยังไม่มีเกมในเครื่องนี้</p>'}
+  <p class="note">เกมจะจำไว้ในเครื่องที่ใช้เล่นเท่านั้น และถูกลบเองใน 30 วัน ถ้าเปลี่ยนเครื่อง ให้กดลิงก์เกมเดิมจากแชท</p>
+  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openGame(b.dataset.c));$('#h').onclick=()=>home();}
+const FAQ=[
+ ['อีกคนจะเห็นสิ่งที่ฉันกรอกไหม','ไม่เห็น เขาเห็นแค่คำถามที่ AI ตั้งจากเรื่องของคุณ'],
+ ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไปแล้วเล่นได้เลย'],
+ ['ใช้เวลานานไหม','กรอกข้อมูลประมาณ 3 นาที ตอบ 8 ข้อประมาณ 5 นาที'],
+ ['จะเห็นคำตอบของอีกคนเมื่อไหร่','เมื่อตอบครบทั้งสองคน ไม่มีใครแอบดูคำตอบก่อนได้'],
+ ['ลิงก์เกมหาย ทำยังไง','เปิดเมนู แล้วกด "เกมของฉัน" ในเครื่องเดิม หรือขอลิงก์จากอีกคน'],
+ ['ข้อมูลเก็บไว้นานแค่ไหน','เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบเองใน 30 วัน'],
+];
+function faq(){setUrl(null);
+  view(`<h2>คำถามที่พบบ่อย</h2>
+  <div class="faq">${FAQ.map(([q,a])=>`<details class="panel px"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);$('#h').onclick=()=>home();}
+
 /* ---------- home ---------- */
 function home(msg){
   setUrl(null);
@@ -209,14 +261,9 @@ function home(msg){
     <div class="sel"><select id="topic">${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===topicId?'selected':''}>${t.name}</option>`).join('')}</select></div>
     <button class="btn px" id="start">เริ่มกรอกข้อมูล</button>
   </div>
-  <div class="panel px"><label for="join">มีรหัสเกมจากอีกคนแล้ว?</label>
-    <div class="row"><input type="text" id="join" maxlength="6" placeholder="เช่น K7Q2MX" autocapitalize="characters" style="font-family:var(--px);letter-spacing:.15em">
-    <button class="btn alt px" id="joinBtn" style="flex:0 0 auto;width:auto">เล่นเลย</button></div>
-    ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  </div>
+  ${msg?`<div class="err">${esc(msg)}</div>`:''}
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`);
   $('#start').onclick=()=>{const t=$('#topic').value;if(t!==topicId){topicId=t;draft={}}form()};
-  $('#joinBtn').onclick=()=>{const c=$('#join').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))openGame(c);};
 }
 
 /* ---------- form ---------- */
@@ -279,7 +326,7 @@ async function generate(d,pass){
   try{
     const r=await api('/api/create',{topic:topicId,form:d,consent:true,pass});
     code=r.code;game=r.game;draft={};
-    store.set('role-'+code,'p1');setUrl(code);
+    store.set('role-'+code,'p1');setUrl(code);remember();
     play('p1');
   }catch(e){form(errText(e))}
 }
@@ -329,6 +376,7 @@ async function openGame(c){
   view(`<div class="loading"><img src="${SP.mascot}" alt=""><h2>กำลังเปิดเกม...</h2></div>`);
   let s;try{s=await api('/api/game?code='+c)}catch(e){home(e.code==='not_found'?'ไม่เจอเกมรหัสนี้ (เกมจะถูกลบหลัง 30 วัน)':'เปิดเกมไม่ได้ ลองใหม่อีกครั้ง');return}
   game=s.game;
+  remember();
   if(s.answers){results(s);return}
   const mine=store.get('role-'+c);
   if(mine==='p1'&&s.done.p1){share();return}
@@ -345,8 +393,7 @@ function share(){
   <div class="panel px"><p><b>ส่งให้ ${esc(other)} ตอบต่อ</b></p>
   <a class="btn px" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
   <button class="btn alt px" id="cp">คัดลอกลิงก์</button>
-  <p class="muted" style="color:var(--brown);text-align:center">หรือบอกรหัสเกมนี้ให้กรอกในหน้าแรก</p>
-  <div class="code" id="cd">${esc(code)}</div></div>
+  </div>
   <p class="note" id="st">พอ ${esc(other)} ตอบเสร็จ หน้านี้จะเปลี่ยนเป็นผลเทียบให้เอง</p>
   <button class="btn ghost" id="h">กลับหน้าแรก</button>`);
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
@@ -393,6 +440,10 @@ try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'
 o.onclick=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 document.getElementById('how-close').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 d.addEventListener('click',e=>{if(e.target===d){try{d.close()}catch(_){}}});})();
+(function(){const m=document.getElementById('menu');const open=()=>{try{m.showModal()}catch(e){m.setAttribute('open','')}};const close=()=>{try{m.close()}catch(e){m.removeAttribute('open')}};
+document.getElementById('menu-open').onclick=open;document.getElementById('menu-close').onclick=close;
+m.addEventListener('click',e=>{if(e.target===m)close()});
+m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{close();const g=b.dataset.go;if(g==='home')home();else if(g==='mine')myGames();else if(g==='faq')faq();else document.getElementById('how-open').click();});})();
 </script>
 </body>
 </html>
