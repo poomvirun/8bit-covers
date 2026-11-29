@@ -80,10 +80,67 @@ ul{margin:0;padding-left:20px}
 [hidden]{display:none!important}
 
 a.btn{display:block}
-.tag{text-align:center;font-weight:700;color:var(--orange);margin:-6px 0 8px;font-size:1.05rem}
+.tagline{text-align:center;font-weight:700;color:var(--yellow);margin:-8px 0 4px;font-size:18px}
+
+/* ---------- retro game title-screen look (ref from Poom 2026-11-29), channel palette only ---------- */
+html,body{background:var(--ink)}
+body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-bottom:140px!important}
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,var(--navy) 42%,var(--blue) 64%,var(--navy) 100%)}
+.d{position:absolute;display:block;image-rendering:pixelated}
+.moon{animation:bob 4s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cloud{left:0;opacity:.9;animation:drift 46s linear infinite}
+.c1{animation-delay:-12s}.c2{animation-duration:34s;animation-delay:-24s;opacity:.75}.c3{animation-duration:60s;animation-delay:-40s;opacity:.5}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+.tw{animation:tw 2.2s steps(1) infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+.shoot{position:absolute;top:10%;left:12%;width:64px;height:3px;background:linear-gradient(90deg,transparent,var(--ivory));opacity:0;transform:rotate(24deg);animation:shoot 8s linear 2s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(24deg)}2%{opacity:1}9%{opacity:0;transform:translate(240px,107px) rotate(24deg)}100%{opacity:0}}
+.floor{position:absolute;left:-60%;right:-60%;bottom:0;height:36%;perspective:220px;perspective-origin:50% 0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:300%;background-image:linear-gradient(rgba(245,138,36,.6) 2px,transparent 2px),linear-gradient(90deg,rgba(245,138,36,.6) 2px,transparent 2px);background-size:44px 44px;transform-origin:50% 0;transform:rotateX(62deg);animation:floor 1.6s linear infinite}
+@keyframes floor{to{background-position:0 44px}}
+.up{bottom:44px;opacity:0;animation:up 10s linear infinite}
+@keyframes up{0%{opacity:0;transform:translateY(0)}10%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateY(-55vh)}}
+.sway{transform-origin:50% 100%;animation:sway 1.6s steps(2) infinite}
+@keyframes sway{50%{transform:rotate(10deg)}}
+.walker{position:absolute;left:0;bottom:20px;width:30px;height:48px;background:0 0/100% 100% no-repeat;image-rendering:pixelated;animation:walk 26s linear infinite}
+@keyframes walk{0%{transform:translateX(-40px)}50%{transform:translateX(calc(100vw + 10px))}50.01%{transform:translateX(calc(100vw + 10px)) scaleX(-1)}100%{transform:translateX(-40px) scaleX(-1)}}
+.ground{position:absolute;left:0;right:0;bottom:0}
+@media (prefers-reduced-motion:reduce){.scene *,.scene *::before{animation:none!important}.up,.shoot,.walker{display:none}}
+.wrap{position:relative;z-index:1;border:3px solid var(--ivory);border-radius:26px;background:rgba(12,14,26,.5);padding:20px 14px 26px;box-sizing:border-box}
+.brand::before,.brand::after{content:"";display:inline-block;width:10px;height:10px;background:var(--yellow);border-radius:50%;margin:0 8px;vertical-align:1px;box-shadow:inset -2px -2px 0 var(--orange)}
+.title{font-size:44px;color:var(--ivory);text-shadow:3px 3px 0 var(--orange),6px 6px 0 var(--ink);display:flex;align-items:center;justify-content:center;gap:12px}
+.title .d{position:static;flex:none;animation:bob 1.2s steps(2) infinite}
+.px{border-radius:16px;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink);margin:3px 3px 10px}
+.btn,.btn.px{border-radius:999px}
+.btn:not(:disabled):active,.opt:active,.topic:not([disabled]):active{transform:translateY(3px);box-shadow:0 0 0 3px var(--ink),0 3px 0 3px var(--ink)}
+.btn.ghost{box-shadow:none}
+.topic .ic,.opt .l{border-radius:10px}
+.chip,.err,.res,.code,input[type=text],textarea{border-radius:12px}
+.bar{border-radius:999px;overflow:hidden}
+.who>div{border-radius:8px}
+/*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
 </head>
 <body>
+<!--SCENE--><div class="scene" aria-hidden="true">
+<i class="d moon" style="--s:5;left:6%;top:5%"></i>
+<i class="d cloud c1" style="--s:5;top:9%"></i><i class="d cloud c2" style="--s:4;top:24%"></i><i class="d cloud c3" style="--s:3;top:40%"></i>
+<i class="d spark tw" style="--s:4;left:78%;top:7%"></i><i class="d spark tw" style="--s:3;left:30%;top:16%;animation-delay:.7s"></i>
+<i class="d spark tw" style="--s:3;left:88%;top:33%;animation-delay:1.3s"></i><i class="d spark tw" style="--s:3;left:4%;top:48%;animation-delay:.4s"></i>
+<i class="d star tw" style="--s:4;left:55%;top:4%;animation-delay:.2s"></i><i class="d star tw" style="--s:4;left:15%;top:30%;animation-delay:1s"></i>
+<i class="d star tw" style="--s:4;left:66%;top:22%;animation-delay:1.6s"></i><i class="d star tw" style="--s:4;left:94%;top:52%;animation-delay:.9s"></i>
+<i class="shoot"></i>
+<div class="floor"></div>
+<i class="d heart up" style="--s:4;left:12%"></i><i class="d heart up" style="--s:3;left:84%;animation-delay:2.5s"></i><i class="d mail up" style="--s:3;left:58%;animation-delay:5s"></i>
+<i class="d tree" style="--s:6;left:-14px;bottom:20px"></i><i class="d pine" style="--s:5;left:58px;bottom:20px"></i>
+<i class="d pine" style="--s:6;right:-6px;bottom:20px"></i><i class="d tree" style="--s:4;right:44px;bottom:20px"></i>
+<i class="d mush" style="--s:4;left:34%;bottom:20px"></i><i class="d gift" style="--s:4;right:30%;bottom:20px"></i>
+<i class="d flowerY sway" style="--s:5;left:24%;bottom:20px"></i><i class="d flowerR sway" style="--s:5;left:46%;bottom:20px;animation-delay:.5s"></i>
+<i class="d flowerY sway" style="--s:5;left:63%;bottom:20px;animation-delay:.9s"></i><i class="d flowerR sway" style="--s:4;right:24%;bottom:20px;animation-delay:.3s"></i>
+<i class="walker"></i>
+<div class="ground"></div>
+</div><!--/SCENE-->
 <div class="wrap" id="app" aria-live="polite"></div>
 <script>
 const SP={"mascot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==", "woman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABB0lEQVR42mNkgAIePqn/DAwMDAZiTAyEwIVX/xi+fHrGyAjTSIwmdANI04EGBk4zCyEFO2Y1YIh5pDXg14xNE4bN6CFNjCai/SwRUIeTT1aAwRIJQc0vNjTh5LMQY1NL3TQ4u6YpizTNyBokAuoYvnx6xohV858/CxhkQu7hNAimEafNT9Yo4dQsE8LwH2YAEwMDA8OWaQqUpe0t0xQYLrz6h9fJMFfB8j4TAwMDAwtLAgMLSwJGtGBNkiwJxIX2hDl/UPgFKajKWb58esYoEVD3n5jAQo8qeDFU4iFHVCD17HiEEl3wApCHT+r/l31z/n/ZN+c/D5/U/68vTmKIIeuhyGaKiiEAPhhy0KmWTB4AAAAASUVORK5CYII=", "happy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABEElEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGov0sEVCHQqOzWfA598WGJgaJgDqcriIY2tgMRNH85dMzRmTnoIOWumkoNEoiQU8oxEQTSgqTNY+GK3h8cineDIHXz7Lm0Qyy5tEML2+tZ3hZwwXBt9YzyJpHo7iQCd1WsuP58cmleJ0McxXMdhYGBgaG05XqUKkmBoxQj0M17HSlOoNEAIGMwcDAwKBkU4nCF1I0xp+fkf3/7v5ZDM2PTy5FjSqYAdxiGlhd8PXVDQZuMQ2Gr69uYEYVMRqpVgzBbKeoGAIADVFxkc+IL+YAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABBklEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJtvnFhiaGlrppDC110zAsYIIlNXTnEQOwJk9iogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgD4GGuRCNwMegAAAABJRU5ErkJggg==", "point": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAYCAYAAAAcYhYyAAABD0lEQVR42mNkQAM8fFL/GYgAXz49Y4SxGXFp1jDwgLNvXNiB1yAWfAbg0owOGEnxAi6XMDFQAbDgknixoQmnJomAOpSAZSLVAGyAiVyNWA3B53R8fIwwIdc1BF2CbjA2i1hg8S0RUPcfl0ta6qbB2TVNWdgTG3qCIyV6UVKsrHk0XPDxyaVEZTy8YSJrHs0gax7N8PLWeoaXNVwQfGs9g6x5NNYswoTuCoqTPcwb+AyVNY9meHxy6X8MQ05XqkO5TZiJKW4pVoNg4HSlOu4MyMDAwKBkU4nCF1I0RuHDLMcoT5BteXf/LIYh2GIOJZ1wi2lgddHXVzcYuMU0GL6+uoE7iokxgOrFI7prqFI8AgCsEHN7EhyEewAAAABJRU5ErkJggg=="};
@@ -106,12 +163,12 @@ function link(c){return location.origin+location.pathname+'?g='+c}
 /* ---------- home ---------- */
 function home(msg){
   setUrl(null);
-  view(`<h1>กระชับมิตร</h1>
-  <p class="tag">เกมทายใจ เลือกเหมือนกันไหม</p>
-  <p class="muted" style="text-align:center">เกม 2 ทางเลือกที่ทำจากเรื่องของ <b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที ส่งให้อีกคนเล่นแล้วมาเทียบกัน</p>
+  view(`<h1 class="title"><i class="d heart" style="--s:4"></i>กระชับมิตร</h1>
+  <p class="tagline">เกมทายใจ เลือกเหมือนกันไหม</p>
+  <p class="muted" style="text-align:center">เกม 2 ทางเลือก ทำจากเรื่องของ<b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที<br>ส่งให้อีกคนเล่น แล้วมาเทียบกัน</p>
   ${sprites(['mascot','woman'])}
   <div class="topics">
-    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b><small>รู้ว่าเขาคิดยังไงกับเรื่องที่เราเจออยู่จริง</small></span></button>
+    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b><small>รู้ว่าเขาคิดยังไงกับเรื่องของเรา</small></span></button>
     <button class="topic px" disabled><span class="ic">$</span><span><b>หุ้นส่วนธุรกิจ</b><small>เร็ว ๆ นี้</small></span></button>
     <button class="topic px" disabled><span class="ic">★</span><span><b>เพื่อนสนิท</b><small>เร็ว ๆ นี้</small></span></button>
   </div>
@@ -281,6 +338,7 @@ async function fetchSum(n){
   const m=new URLSearchParams(location.search).get('g');
   if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
 })();
+try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'}catch(e){}
 </script>
 </body>
 </html>
