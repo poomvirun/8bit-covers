@@ -106,7 +106,11 @@ a.btn{display:block}
 .flabel{display:flex;align-items:center;gap:8px;font-weight:600}
 .req{color:var(--red)}
 .tip{width:26px;height:26px;flex:none;border-radius:50%;background:var(--orange);color:var(--ink);font:700 16px var(--th);display:grid;place-items:center;box-shadow:0 0 0 2px var(--ink);cursor:pointer;animation:bob 1s steps(2) infinite;padding:0}
-.tipbox{background:var(--navy);color:var(--ivory);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:6px;box-shadow:0 0 0 3px var(--orange)}
+.tipf{position:relative}
+.tipbox{position:absolute;z-index:6;left:-6px;right:-6px;bottom:calc(100% - 4px);background:var(--navy);color:var(--ivory);border-radius:14px;padding:12px 34px 12px 14px;font-size:14.5px;line-height:1.55;box-shadow:0 0 0 3px var(--orange),0 10px 24px rgba(0,0,0,.45);animation:tipin .2s ease-out}
+.tipbox::after{content:'';position:absolute;right:14px;bottom:-10px;width:16px;height:16px;background:var(--navy);transform:rotate(45deg);box-shadow:3px 3px 0 0 var(--orange)}
+.tipx{position:absolute;top:4px;right:6px;background:none;border:0;color:var(--ivory);font-size:22px;line-height:1;cursor:pointer;padding:4px}
+@keyframes tipin{from{opacity:0;transform:translateY(6px)}}
 .tipbox b{color:var(--yellow);display:block;font-size:16px;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.tip{animation:none}}
 @keyframes qbob{50%{transform:translateY(-.3em) rotate(14deg)}}
@@ -125,6 +129,14 @@ a.btn{display:block}
 /* ---------- retro game title-screen look (ref from Poom 2026-11-29), channel palette only ---------- */
 html,body{background:var(--ink)}
 body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-bottom:140px!important}
+body.home{padding-top:max(66px,env(safe-area-inset-top,0px))!important}
+.hero{display:none;position:relative;z-index:2;max-width:520px;margin:0 auto 14px;height:104px;padding:0 4px;box-sizing:border-box}
+body.home .hero{display:block}
+.bub{position:absolute;max-width:84%;font-size:16px;font-weight:600;line-height:1.35;padding:8px 13px;border-radius:16px;box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px var(--ink);opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s}
+.bub.l{left:58px;top:2px;background:var(--ivory);color:var(--navy);border-bottom-left-radius:4px}
+.bub.r{right:4px;top:52px;background:var(--orange);color:var(--ink);border-bottom-right-radius:4px}
+.bub.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bub{transition:none}}
 .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,var(--navy) 42%,var(--blue) 64%,var(--navy) 100%)}
 .d{position:absolute;display:block;image-rendering:pixelated}
 .moon{animation:bob 4s steps(2) infinite}
@@ -220,10 +232,13 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 
 .kicker{font-family:var(--px);color:var(--orange);text-align:center;font-size:22px;letter-spacing:.2em;text-shadow:2px 2px 0 var(--ink);margin-bottom:-14px}
 .steps2{display:flex;flex-direction:column;gap:6px}
-.st{background:var(--ivory);color:var(--navy);padding:12px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center}
+.st{background:var(--ivory);color:var(--navy);padding:12px 12px 10px;display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"n t t" ". s b";column-gap:10px;row-gap:2px;align-items:center}
+.st .n{grid-area:n}.st .t{grid-area:t}.st .t>b{font-size:clamp(13.5px,4vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .stx{grid-area:s;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}.st>.sbtn,.st>.spin{grid-area:b;justify-self:end}
+.st sup.ord{font-size:11px;vertical-align:super;line-height:0;margin-left:1px}
 .st .n{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:15px;align-self:start;margin-top:2px}
 .st .t{min-width:0;display:flex;flex-direction:column;gap:3px}
-.st .t>b{font-size:16px;line-height:1.35}
+.st .t>b{line-height:1.35}
 .st .t>small{font-size:13px;color:var(--brown);line-height:1.4}
 .st .remark{font-size:12px;color:var(--brown);opacity:.85}
 .st.lock{background:#E6D9BC}
@@ -327,6 +342,7 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 <p class="tl-foot">ข้อมูลทั้งหมดลบอัตโนมัติภายใน 30 วัน</p>
 <button class="btn px" type="button" id="how-close">เข้าใจแล้ว</button>
 </dialog>
+<div class="hero" id="hero" aria-hidden="true"><div class="bub l" id="hq"></div><div class="bub r" id="ha"></div></div>
 <div class="wrap" id="app" aria-live="polite"></div>
 <script>
 const SP={"mascot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==", "woman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABB0lEQVR42mNkgAIePqn/DAwMDAZiTAyEwIVX/xi+fHrGyAjTSIwmdANI04EGBk4zCyEFO2Y1YIh5pDXg14xNE4bN6CFNjCai/SwRUIeTT1aAwRIJQc0vNjTh5LMQY1NL3TQ4u6YpizTNyBokAuoYvnx6xohV858/CxhkQu7hNAimEafNT9Yo4dQsE8LwH2YAEwMDA8OWaQqUpe0t0xQYLrz6h9fJMFfB8j4TAwMDAwtLAgMLSwJGtGBNkiwJxIX2hDl/UPgFKajKWb58esYoEVD3n5jAQo8qeDFU4iFHVCD17HiEEl3wApCHT+r/l31z/n/ZN+c/D5/U/68vTmKIIeuhyGaKiiEAPhhy0KmWTB4AAAAASUVORK5CYII=", "happy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABEElEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGov0sEVCHQqOzWfA598WGJgaJgDqcriIY2tgMRNH85dMzRmTnoIOWumkoNEoiQU8oxEQTSgqTNY+GK3h8cineDIHXz7Lm0Qyy5tEML2+tZ3hZwwXBt9YzyJpHo7iQCd1WsuP58cmleJ0McxXMdhYGBgaG05XqUKkmBoxQj0M17HSlOoNEAIGMwcDAwKBkU4nCF1I0xp+fkf3/7v5ZDM2PTy5FjSqYAdxiGlhd8PXVDQZuMQ2Gr69uYEYVMRqpVgzBbKeoGAIADVFxkc+IL+YAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABBklEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJtvnFhiaGlrppDC110zAsYIIlNXTnEQOwJk9iogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgD4GGuRCNwMegAAAABJRU5ErkJggg==", "point": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAYCAYAAAAcYhYyAAABD0lEQVR42mNkQAM8fFL/GYgAXz49Y4SxGXFp1jDwgLNvXNiB1yAWfAbg0owOGEnxAi6XMDFQAbDgknixoQmnJomAOpSAZSLVAGyAiVyNWA3B53R8fIwwIdc1BF2CbjA2i1hg8S0RUPcfl0ta6qbB2TVNWdgTG3qCIyV6UVKsrHk0XPDxyaVEZTy8YSJrHs0gax7N8PLWeoaXNVwQfGs9g6x5NNYswoTuCoqTPcwb+AyVNY9meHxy6X8MQ05XqkO5TZiJKW4pVoNg4HSlOu4MyMDAwKBkU4nCF1I0RuHDLMcoT5BteXf/LIYh2GIOJZ1wi2lgddHXVzcYuMU0GL6+uoE7iokxgOrFI7prqFI8AgCsEHN7EhyEewAAAABJRU5ErkJggg=="};
@@ -342,7 +358,7 @@ async function api(path,body){
   return j;
 }
 let onHub=false;
-function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT คิดยังไง? กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
+function view(h,nobrand,keepScroll){document.body.classList.remove('home');if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT คิดยังไง? กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -390,7 +406,7 @@ function drawHub(msg,top){
   const T=TOPICS[topicId];const has=!!(curCode()&&hubS);
   const d1=formState==='done'||has, d2=has, d3=has&&hubS.done.p1, d4=has&&store.get('sent-'+code)==='1', d5=has&&hubS.done.p1&&hubS.done.p2;
   const other=has?game.p2name:(draft.you||'');
-  const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
+  const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
   const b=(id,txt,dis,cls='')=>`<button class="btn px sbtn ${cls}" id="${id}" ${dis?'disabled':''}>${txt}</button>`;
   const seen=store.get('howSeen')==='1';
   view(`<h1 class="logo" aria-label="8BIT คิดยังไง?"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></h1>
@@ -401,17 +417,17 @@ function drawHub(msg,top){
     <div class="sel"><select id="topic" ${has||busy?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===(has&&game.topic||topicId)?'selected':''}>${t.name}</option>`).join('')}</select></div>
   </div>
   <div class="steps2">
-  ${row(1,'เล่าเรื่องของคุณ','เช่น เรื่องราวของคุณ ปัญหาที่พบ นิสัย และอื่น ๆ ให้เรารู้จักคุณมากขึ้น',d1?badge(true):formState==='open'?badge(false):'',has?'':b('s1',d1?'แก้ไข':'เล่าเรื่อง',busy,d1?'alt':''),false)}
-  ${row(2,'กดรับคำถาม','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
-    (busy?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณ<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+(genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+'<small class="remark">อ้างอิงจากเรื่องราวจริงของคุณ*</small>')}
-  ${row(3,'ตอบคำถามในมุมมองของคุณ <span class="ord">(1)</span>','',d3?badge(true):'',d3?'':b('s3','คลิกเพื่อรับคำถาม',!d2),!d2)}
-  ${row(4,`ส่งลิงก์ให้${other?' '+esc(other)+' ':'อีกคน'}ตอบคำถาม <span class="ord">(2)</span>`,'กดลิงก์แล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร',d4?badge(true):'',b('s4',d4?'ส่งอีกครั้ง':'ส่งลิงก์',!d3,d4?'alt':''),!d3)}
+  ${row(1,'เล่าเรื่องของคุณ','',d1?badge(true):formState==='open'?badge(false):'',has?'':b('s1',d1?'แก้ไข':'เล่าเรื่อง',busy,d1?'alt':''),false)}
+  ${row(2,'กดรับ Question Kit','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
+    (busy?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณ<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+(genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+'')}
+  ${row(3,'ตอบคำถามในมุมมองของคุณ<sup class="ord">(1)</sup>','',d3?badge(true):'',d3?'':b('s3','คลิกเพื่อรับคำถาม',!d2),!d2)}
+  ${row(4,`ส่งลิงก์ให้${other?' '+esc(other)+' ':'อีกคน'}ตอบคำถาม<sup class="ord">(2)</sup>`,'',d4?badge(true):'',b('s4',d4?'ส่งอีกครั้ง':'ส่งลิงก์',!d3,d4?'alt':''),!d3)}
   ${row(5,'ดูผลลัพธ์และข้อเสนอแนะ',d4&&!d5?`<span id="s5w">รอ ${esc(other)} ตอบ หน้านี้จะอัปเดตเอง</span>`:'',d5?badge(true,'พร้อมแล้ว'):'',b('s5','ดูผล',!d5),!d5)}
   </div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
   ${has?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,true,!top);
-  onHub=true;
+  onHub=true;document.body.classList.add('home');
   $('#how-big').onclick=()=>window.openHow&&openHow();
   $('#topic').onchange=e=>{if(e.target.value!==topicId){topicId=e.target.value;draft={};formState='none';consentOK=false;drawHub('',false)}};
   if($('#s1'))$('#s1').onclick=()=>form();
@@ -427,16 +443,16 @@ function drawHub(msg,top){
 /* ---------- form ---------- */
 const TONES=[['light','เบา','สบาย ๆ ชวนยิ้ม'],['mid','กลาง','จริงใจ เปิดใจคุยกัน'],['deep','ลึก','ตรงประเด็น เรื่องสำคัญ']];
 const STATUS=[['good','ดีอยู่แล้ว อยากรู้ใจกันมากขึ้น'],['some','มีเรื่องค้างคาใจนิดหน่อย'],['serious','มีเรื่องต้องคุยกันจริงจัง']];
-const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจเขา หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น เขาจะเห็นแค่คำถาม';
+const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจเขา หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น';
 const TOPICS={
  love:{ic:'♥',name:'แฟน / คนคุย',who:'แฟน / คนคุย',
-  ex:{me:'มิ้นท์',you:'บอส',status:'some',purpose:'อยากรู้ว่าบอสจริงจังกับเราแค่ไหน',help:'อยากให้คุยเรื่องอนาคตกันได้โดยไม่อึดอัด',story:'คบกัน 2 ปี บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อยแต่ไม่กล้าบอก เพราะกลัวเขาเหนื่อย เวลามีเรื่องกันบอสจะเงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
+  ex:{me:'มิ้นท์',you:'บอส',status:'some',purpose:'อยากรู้ว่าเขาจริงจังกับเราแค่ไหน',help:'อยากให้คุยเรื่องอนาคตกันได้โดยไม่อึดอัด',story:'คบกัน 2 ปี บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อยแต่ไม่กล้าบอก เพราะกลัวเขาเหนื่อย เวลามีเรื่องกันบอสจะเงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
  married:{ic:'💍',name:'สามีภรรยา / แต่งงานแล้ว',who:'สามี / ภรรยา',
   ex:{me:'นุ่น',you:'เอก',status:'some',purpose:'อยากรู้ว่าเราสองคนมองเรื่องงานบ้านและลูกตรงกันไหม',help:'อยากแบ่งหน้าที่ในบ้านให้ชัด และมีเวลาให้กันสองคนบ้าง',story:'แต่งงาน 5 ปี ลูก 1 คน งานบ้านส่วนใหญ่ตกอยู่ที่เรา เอกกลับบ้านมาก็เหนื่อยแล้วเล่นเกม พอบอกก็ตอบว่าเดี๋ยวทำ แล้วก็ลืม เราไม่อยากบ่นบ่อยจนกลายเป็นทะเลาะ'}},
  engaged:{ic:'💌',name:'คู่ที่กำลังจะแต่งงาน',who:'คู่หมั้น / แฟน',
   ex:{me:'แพร',you:'ต้น',status:'some',purpose:'อยากรู้ว่าเราอยากได้ชีวิตหลังแต่งงานแบบเดียวกันไหม',help:'อยากตกลงเรื่องงบงานแต่งกับเงินซื้อบ้านให้ลงตัว',story:'จะแต่งปลายปีหน้า ยังตกลงไม่ได้ว่าจะจัดงานใหญ่หรือเก็บเงินซื้อบ้าน ที่บ้านต้นอยากจัดใหญ่ ต้นเกรงใจที่บ้าน ส่วนเราอยากมีบ้านของตัวเองก่อน'}},
  friends:{ic:'★',name:'เพื่อนสนิท',who:'เพื่อน',
-  ex:{me:'ฝน',you:'จูน',status:'good',purpose:'อยากรู้ว่าจูนยังให้ความสำคัญกับเพื่อนเหมือนเดิมไหม',help:'อยากกลับมานัดเจอกันบ่อยเหมือนเดิม',story:'เพื่อนกันตั้งแต่ ม.1 ช่วงนี้จูนมีแฟน แทบไม่ว่างเจอกัน นัดแล้วก็เทกะทันหันบ่อย เราคิดถึงแต่ไม่อยากดูงอแง'}},
+  ex:{me:'ฝน',you:'จูน',status:'good',purpose:'อยากรู้ว่าเพื่อนยังให้ความสำคัญกับเราเหมือนเดิมไหม',help:'อยากกลับมานัดเจอกันบ่อยเหมือนเดิม',story:'เพื่อนกันตั้งแต่ ม.1 ช่วงนี้จูนมีแฟน แทบไม่ว่างเจอกัน นัดแล้วก็เทกะทันหันบ่อย เราคิดถึงแต่ไม่อยากดูงอแง'}},
  business:{ic:'$',name:'หุ้นส่วน / จะทำธุรกิจด้วยกัน',who:'หุ้นส่วน',
   ex:{me:'เจ',you:'บีม',status:'serious',purpose:'อยากรู้ว่าเรามองธุรกิจไปทางเดียวกันไหม',help:'อยากตกลงเรื่องเงินลงทุนและการแบ่งกำไรให้ชัด',story:'กำลังจะเปิดร้านกาแฟหน้าออฟฟิศด้วยกัน ยังไม่เคยคุยว่าถ้าขาดทุนจะทำยังไง ใครลงเงินเท่าไหร่ และใครดูแลส่วนไหน บีมไอเดียเยอะ กล้าเสี่ยง แต่ชอบตัดสินใจเองไปก่อน'}},
  family:{ic:'⌂',name:'พ่อแม่กับลูก',who:'อีกคน (พ่อ แม่ หรือลูก)',
@@ -450,18 +466,18 @@ function form(errMsg){
   const T=TOPICS[topicId],EX=T.ex;
   if(formState!=='done')formState='open';
   const tone=draft.tone||'mid',st=draft.status||'';
-  const area=(k,n,l,max,extra='')=>`<div class="field"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" hidden>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
+  const area=(k,n,l,max,extra='')=>`<div class="field${k==='story'?' tipf':''}"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" role="dialog" aria-label="คำแนะนำ" hidden><button type="button" class="tipx" id="tipx" aria-label="ปิด">×</button>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
   view(`<p class="playw">เล่นกับ : <span>${esc(T.name)}</span></p>
   <h2>เล่าเรื่องของคุณสองคน</h2>
-  <p class="muted">อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
+  <p class="muted">อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้</p>
   <form class="panel px" id="f" novalidate>
    <div class="field"><div class="flabel">โทนคำถาม</div><div class="tone" role="radiogroup" aria-label="โทนคำถาม">${TONES.map(([v,n,d])=>`<label><input type="radio" name="tone" value="${v}" ${v===tone?'checked':''}><b>${n}</b><small>${d}</small></label>`).join('')}</div></div>
    <div class="field"><label for="f-me">1. ชื่อเล่นของคุณ <span class="req">*</span></label><input type="text" id="f-me" maxlength="40" value="${esc(draft.me)}"></div>
    <div class="field"><label for="f-you">2. ชื่อเล่นของ${esc(T.who)} <span class="req">*</span></label><input type="text" id="f-you" maxlength="40" value="${esc(draft.you)}"></div>
-   <div class="field"><div class="flabel" id="st-l">3. ตอนนี้คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
+   <div class="field"><div class="flabel" id="st-l">3. ความสัมพันธ์คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
    ${area('purpose',4,'จุดประสงค์ของการเล่นเกมนี้',300)}
    ${area('help',5,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
-   ${area('story',6,'เพิ่มเติม… เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
+   ${area('story',6,'เพิ่มเติม เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
    ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
    <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ใช้ข้อมูลนี้เพื่อตั้งคำถาม และลบทิ้งภายใน 30 วัน</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
@@ -469,7 +485,9 @@ function form(errMsg){
    <button class="btn ghost back" type="button" id="back">← กลับ</button>
   </form>`);
   $('#back').onclick=()=>home();
-  $('#tip').onclick=()=>{const b=$('#tipbox'),o=b.hidden;b.hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
+  const tipSet=o=>{$('#tipbox').hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
+  $('#tip').onclick=e=>{e.stopPropagation();tipSet($('#tipbox').hidden)};$('#tipx').onclick=()=>tipSet(false);
+  $('#tipbox').onclick=e=>e.stopPropagation();$('#f').addEventListener('click',()=>{if(!$('#tipbox').hidden)tipSet(false)});
   $('#f').onsubmit=e=>{e.preventDefault();
     const v=n=>{const r=document.querySelector(`input[name=${n}]:checked`);return r?r.value:''};
     const d={tone:v('tone')||'mid',status:v('status')};['me','you','purpose','help','story'].forEach(k=>d[k]=$('#f-'+k).value.trim());draft=d;
@@ -608,6 +626,10 @@ async function fetchSum(n){
   const m=new URLSearchParams(location.search).get('g');
   if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
 })();
+(function(){const H=[['คุยแล้วกลัวทะเลาะ?','ให้ Question Kit ช่วยเปิดเรื่อง'],['อยากรู้ใจ แต่ไม่กล้าถาม?','ตอบแยกกัน แล้วมาดูว่าตรงกันไหม'],['คำถามทั่วไปไม่ตรงใจ?','ทุกข้อตั้งจากเรื่องจริงของคุณสองคน'],['อีกคนต้องสมัครไหม?','แค่กดลิงก์ ก็เล่นได้เลย'],['เล่นจบแล้วได้อะไร?','ผลเทียบคำตอบ พร้อมข้อเสนอแนะ']];
+const q=document.getElementById('hq'),a=document.getElementById('ha');if(!q)return;let i=0;
+const show=()=>{const [x,y]=H[i%H.length];i++;q.classList.remove('on');a.classList.remove('on');setTimeout(()=>{q.textContent=x;a.textContent=y;q.classList.add('on');setTimeout(()=>a.classList.add('on'),700)},350)};
+show();setInterval(show,4500);})();
 try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'}catch(e){}
 (function(){const d=document.getElementById('how');if(!d)return;
 window.openHow=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0;store.set('howSeen','1');const hb=document.getElementById('how-big');if(hb){hb.classList.remove('new');const t=hb.querySelector('.tag');if(t)t.remove()}};
