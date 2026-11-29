@@ -1,5 +1,6 @@
 import { redis, TTL, newCode, send } from "./_lib/store.js";
 import { askJSON, AIError, QUESTIONS_SCHEMA, questionsPrompt } from "./_lib/ai.js";
+import { TOPICS } from "./_lib/topics.js";
 
 const DAILY_LIMIT_PER_IP = 10;
 
@@ -9,6 +10,7 @@ export default async function handler(req, res) {
   const body = req.body || {};
   if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
   const f = body.form || {};
+  const topic = TOPICS[body.topic] ? body.topic : "love";
   if (!f.me || !f.you || !f.problem || !body.consent) return send(res, 400, { error: "missing" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
@@ -20,7 +22,7 @@ export default async function handler(req, res) {
 
   let out;
   try {
-    out = await askJSON(questionsPrompt(f), QUESTIONS_SCHEMA);
+    out = await askJSON(questionsPrompt(f, topic), QUESTIONS_SCHEMA);
   } catch (e) {
     const code = e instanceof AIError ? e.code : "upstream";
     console.error("create failed", code, e.message);
@@ -34,6 +36,7 @@ export default async function handler(req, res) {
 
   // Only the generated questions and first names are stored. The form answers are not kept.
   const game = {
+    topic,
     title: String(out.title || "กระชับมิตร"),
     p1name: String(f.me).slice(0, 40),
     p2name: String(f.you).slice(0, 40),

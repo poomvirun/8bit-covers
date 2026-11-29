@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>กระชับมิตร · 8bit.science</title>
-<meta name="description" content="เกม 2 ทางเลือกที่ AI ตั้งคำถามจากเรื่องของคุณสองคน ส่งให้แฟนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
+<meta name="description" content="เกม 2 ทางเลือกที่ AI ตั้งคำถามจากเรื่องของคุณสองคน ส่งให้อีกคนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
 <meta property="og:title" content="กระชับมิตร: เกมทายใจ เลือกเหมือนกันไหม">
-<meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้แฟนตอบแล้วมาเทียบกัน">
+<meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้อีกคนตอบแล้วมาเทียบกัน">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Silkscreen&display=swap">
@@ -120,7 +120,7 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .bar{border-radius:999px;overflow:hidden}
 .who>div{border-radius:8px}
 
-.how-btn{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.how-btn{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
 .how-btn:active{transform:translateY(2px)}
 .how-btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
 dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:22px 18px;width:min(460px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
@@ -133,6 +133,12 @@ dialog.how p{color:var(--beige)}
 .steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:15px;margin-top:1px}
 .steps b{color:var(--ivory)}
 dialog.how .btn{margin-top:18px}
+
+.pick{gap:10px}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:16px;top:50%;margin-top:-4px;border:8px solid transparent;border-top-color:var(--navy);border-bottom:0;pointer-events:none}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:18px;font-weight:600;color:var(--navy);background:#fffaf0;border:3px solid var(--navy);border-radius:12px;padding:12px 44px 12px 14px;cursor:pointer}
+.sel select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 /*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
 </head>
@@ -198,10 +204,10 @@ function home(msg){
   <p class="tagline">เกมทายใจ เลือกเหมือนกันไหม</p>
   <p class="muted" style="text-align:center">เกม 2 ทางเลือก<br>ทำจากเรื่องของ<b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที<br>ส่งให้อีกคนเล่น แล้วมาเทียบกัน</p>
   ${sprites(['mascot','woman'])}
-  <div class="topics">
-    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b></span></button>
-    <button class="topic px" disabled><span class="ic">$</span><span><b>หุ้นส่วนธุรกิจ</b></span></button>
-    <button class="topic px" disabled><span class="ic">★</span><span><b>เพื่อนสนิท</b></span></button>
+  <div class="panel px pick">
+    <label for="topic">จะเล่นกับใคร</label>
+    <div class="sel"><select id="topic">${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===topicId?'selected':''}>${t.name}</option>`).join('')}</select></div>
+    <button class="btn px" id="start">เริ่มกรอกข้อมูล</button>
   </div>
   <div class="panel px"><label for="join">มีรหัสเกมจากอีกคนแล้ว?</label>
     <div class="row"><input type="text" id="join" maxlength="6" placeholder="เช่น K7Q2MX" autocapitalize="characters" style="font-family:var(--px);letter-spacing:.15em">
@@ -209,24 +215,37 @@ function home(msg){
     ${msg?`<div class="err">${esc(msg)}</div>`:''}
   </div>
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`);
-  $('#t-love').onclick=form;
+  $('#start').onclick=()=>{const t=$('#topic').value;if(t!==topicId){topicId=t;draft={}}form()};
   $('#joinBtn').onclick=()=>{const c=$('#join').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))openGame(c);};
 }
 
 /* ---------- form ---------- */
-const FIELDS=[
- ['me','ชื่อคุณ','','text'],['you','ชื่อแฟน / คนคุย','','text'],
- ['nick','ชื่อเรียกที่ใช้กัน','เช่น ตัวเอง, หมูอ้วน','text'],
- ['stage','ตอนนี้เป็นอะไรกัน','คนคุย, แฟน 2 ปี, แต่งงานแล้ว','text'],
- ['problem','ปัญหาที่เจออยู่ตอนนี้','','area'],
- ['fix','เรื่องที่อยากปรับให้ดีขึ้น','','area'],
- ['habit','นิสัยของเขา','','area'],
- ['solve','เวลามีปัญหา เขามักจะทำยังไง','','area'],
-];
-const EX={me:'มิ้นท์',you:'บอส',nick:'ตัวเอง',stage:'แฟนกัน 2 ปี',problem:'บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อย',fix:'อยากมีเวลาเดตกันอาทิตย์ละครั้ง และคุยกันตรง ๆ มากขึ้น',habit:'ใจดี ขี้เกรงใจ แต่เก็บความรู้สึก ไม่ค่อยพูดเวลาไม่พอใจ',solve:'เงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'};
+const AREA=['problem','fix','habit','solve'];
+const BASE={me:['ชื่อคุณ',''],nick:['ชื่อเรียกที่ใช้กัน','เช่น ตัวเอง, หมูอ้วน'],problem:['ปัญหาที่เจออยู่ตอนนี้',''],fix:['เรื่องที่อยากปรับให้ดีขึ้น',''],habit:['นิสัยของเขา',''],solve:['เวลามีปัญหา เขามักจะทำยังไง','']};
+const TOPICS={
+ love:{ic:'♥',name:'แฟน / คนคุย',f:{you:['ชื่อแฟน / คนคุย',''],stage:['ตอนนี้เป็นอะไรกัน','คนคุย, แฟน 2 ปี']},
+  ex:{me:'มิ้นท์',you:'บอส',nick:'ตัวเอง',stage:'แฟนกัน 2 ปี',problem:'บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อย',fix:'อยากมีเวลาเดตกันอาทิตย์ละครั้ง และคุยกันตรง ๆ มากขึ้น',habit:'ใจดี ขี้เกรงใจ แต่เก็บความรู้สึก ไม่ค่อยพูดเวลาไม่พอใจ',solve:'เงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
+ married:{ic:'💍',name:'สามีภรรยา / แต่งงานแล้ว',f:{you:['ชื่อสามี / ภรรยา',''],stage:['แต่งงานกันมานานแค่ไหน','เช่น 3 ปี มีลูก 1 คน']},
+  ex:{me:'นุ่น',you:'เอก',nick:'พ่อ แม่',stage:'แต่งงาน 5 ปี ลูก 1 คน',problem:'งานบ้านตกอยู่ที่เราเกือบหมด เอกกลับบ้านมาก็เล่นเกม',fix:'อยากแบ่งงานบ้านให้ชัด และมีเวลาไปเที่ยวกันสองคนบ้าง',habit:'รักลูก ขยัน แต่ไม่ค่อยสังเกตว่าบ้านต้องทำอะไร',solve:'บอกว่าเดี๋ยวทำ แล้วก็ลืม'}},
+ engaged:{ic:'💌',name:'คู่ที่กำลังจะแต่งงาน',f:{you:['ชื่อคู่หมั้น / แฟน',''],stage:['จะแต่งงานเมื่อไหร่','เช่น ปลายปีหน้า']},
+  ex:{me:'แพร',you:'ต้น',nick:'ที่รัก',stage:'จะแต่งปลายปีหน้า',problem:'ยังตกลงไม่ได้ว่าจะจัดงานใหญ่หรือเก็บเงินซื้อบ้าน',fix:'อยากวางแผนเงินด้วยกันให้ชัด',habit:'ใจกว้าง ชอบให้ทุกคนแฮปปี้ เกรงใจที่บ้าน',solve:'ขอไปถามที่บ้านก่อน'}},
+ friends:{ic:'★',name:'เพื่อนสนิท',f:{you:['ชื่อเพื่อน',''],stage:['เป็นเพื่อนกันมานานแค่ไหน','เช่น ตั้งแต่ ม.1']},
+  ex:{me:'ฝน',you:'จูน',nick:'แก',stage:'เพื่อนตั้งแต่ ม.1',problem:'ช่วงนี้จูนมีแฟน แทบไม่ว่างเจอกันเลย',fix:'อยากนัดเจอกันเดือนละครั้งเหมือนเดิม',habit:'ตลก พึ่งพาได้ แต่ชอบเทนัดกะทันหัน',solve:'ส่งสติกเกอร์ขอโทษแล้วทำเหมือนไม่มีอะไร'}},
+ business:{ic:'$',name:'หุ้นส่วน / จะทำธุรกิจด้วยกัน',f:{you:['ชื่อหุ้นส่วน',''],nick:['ชื่อธุรกิจ (ถ้ามี)','เช่น ร้านกาแฟหน้าออฟฟิศ'],stage:['ตอนนี้อยู่ขั้นไหน','เช่น กำลังคิด, เปิดมาแล้ว 1 ปี'],problem:['เรื่องที่ยังตกลงกันไม่ได้',''],fix:['อยากให้การทำงานด้วยกันดีขึ้นตรงไหน','']},
+  ex:{me:'เจ',you:'บีม',nick:'ร้านกาแฟหน้าออฟฟิศ',stage:'กำลังจะเปิดร้าน',problem:'ยังไม่ได้คุยกันว่าถ้าขาดทุนจะทำยังไง และใครลงเงินเท่าไหร่',fix:'อยากแบ่งหน้าที่ให้ชัด และมีเงินสำรอง',habit:'ไอเดียเยอะ กล้าเสี่ยง แต่ไม่ชอบเรื่องบัญชี',solve:'ตัดสินใจเองไปก่อน แล้วค่อยมาบอก'}},
+ family:{ic:'⌂',name:'พ่อแม่กับลูก',f:{you:['ชื่ออีกคน (พ่อ แม่ หรือลูก)',''],nick:['เรียกกันว่าอะไร','เช่น หม่าม้า, ลูกหมู'],stage:['คุณเป็นอะไรกับเขา','เช่น เราเป็นลูก เขาเป็นแม่']},
+  ex:{me:'ปอนด์',you:'แม่ติ๋ม',nick:'หม่าม้า',stage:'เราเป็นลูก เขาเป็นแม่',problem:'อยากลาออกไปทำงานที่ชอบ แต่แม่อยากให้ทำงานประจำต่อ',fix:'อยากให้คุยกันได้โดยไม่ทะเลาะ',habit:'เป็นห่วงมาก ชอบเปรียบเทียบกับลูกบ้านอื่น',solve:'เงียบ แล้วไปเล่าให้ญาติฟัง'}},
+ roommate:{ic:'▣',name:'รูมเมท / คนที่จะอยู่ด้วยกัน',f:{you:['ชื่อรูมเมท',''],stage:['อยู่ด้วยกันมานานแค่ไหน','เช่น 6 เดือน, กำลังจะย้ายเข้า']},
+  ex:{me:'ออม',you:'มายด์',nick:'เธอ',stage:'อยู่ห้องเดียวกัน 6 เดือน',problem:'มายด์ชอบพาเพื่อนมาห้องดึก ๆ ส่วนเราต้องตื่นเช้า',fix:'อยากตกลงเรื่องเวลาเงียบ และการแบ่งค่าน้ำค่าไฟ',habit:'เป็นกันเอง ใจดี แต่ลืมเก็บของ',solve:'ขอโทษ แล้วก็ทำแบบเดิม'}},
+};
+let topicId='love';
+const ORDER=['me','you','nick','stage','problem','fix','habit','solve'];
+const fieldsOf=t=>ORDER.map(k=>{const [l,ph]=(TOPICS[t].f[k]||BASE[k]);return [k,l,ph,AREA.includes(k)?'area':'text']});
 let draft={};
 function form(errMsg){
-  view(`<h2>เล่าเรื่องของคุณสองคนหน่อย</h2>
+  const T=TOPICS[topicId],FIELDS=fieldsOf(topicId),EX=T.ex;
+  view(`<p class="qnum">เล่นกับ: ${esc(T.name)}</p>
+  <h2>เล่าเรื่องของคุณสองคนหน่อย</h2>
   <p class="muted">ยิ่งเล่าละเอียด คำถามยิ่งตรงกับชีวิตจริง อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
   <form class="panel px" id="f" novalidate>
    ${FIELDS.map(([k,l,ph,t])=>`<div class="field"><label for="f-${k}">${l}</label>${t==='area'?`<textarea id="f-${k}" maxlength="600" placeholder="${esc(ph)}">${esc(draft[k])}</textarea>`:`<input type="text" id="f-${k}" maxlength="60" placeholder="${esc(ph)}" value="${esc(draft[k])}">`}</div>`).join('')}
@@ -234,7 +253,7 @@ function form(errMsg){
    <label class="consent"><input type="checkbox" id="f-ok"><span>ยินยอมให้ส่งข้อมูลนี้ให้ AI ตั้งคำถาม เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ เพื่อเทียบผล แล้วลบทิ้งใน 30 วัน</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
    <button class="btn px" type="submit">สร้างเกมของเรา</button>
-   <button class="btn ghost" type="button" id="ex">ใส่ข้อมูลตัวอย่าง (มิ้นท์ กับ บอส)</button>
+   <button class="btn ghost" type="button" id="ex">ใส่ข้อมูลตัวอย่าง (${esc(EX.me)} กับ ${esc(EX.you)})</button>
   </form>
   <button class="btn ghost" id="back">← กลับ</button>`);
   $('#back').onclick=()=>home();
@@ -258,7 +277,7 @@ function errText(e){const c=e&&e.code;
 async function generate(d,pass){
   view(`<div class="loading"><img src="${SP.point}" alt=""><h2>กำลังตั้งคำถามจากเรื่องของ ${esc(d.me)} กับ ${esc(d.you)}...</h2><p class="muted">ใช้เวลาประมาณครึ่งนาทีถึง 1 นาที อย่าเพิ่งปิดหน้านี้นะ</p></div>`);
   try{
-    const r=await api('/api/create',{form:d,consent:true,pass});
+    const r=await api('/api/create',{topic:topicId,form:d,consent:true,pass});
     code=r.code;game=r.game;draft={};
     store.set('role-'+code,'p1');setUrl(code);
     play('p1');
