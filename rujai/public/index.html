@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>8BIT คิดยังไง?</title>
+<title>8BIT สนิทใจ</title>
 <meta name="description" content="เกม 2 ทางเลือกที่ตั้งคำถามจากเรื่องจริงของคุณสองคน ไม่ซ้ำใคร ส่งให้อีกคนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
-<meta property="og:title" content="8BIT คิดยังไง? บางเรื่องพูดยาก ให้เราช่วยพูด">
+<meta property="og:title" content="8BIT สนิทใจ: บางเรื่องพูดยาก ให้เราช่วยพูด">
 <meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้อีกคนตอบแล้วมาเทียบกัน">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,12 +129,6 @@ a.btn{display:block}
 /* ---------- retro game title-screen look (ref from Poom 2026-11-29), channel palette only ---------- */
 html,body{background:var(--ink)}
 body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-bottom:140px!important}
-.hero{display:flex;flex-direction:column;gap:10px;min-height:104px;margin:-2px 0 0}
-.bub{position:relative;max-width:86%;font-size:15.5px;font-weight:600;line-height:1.35;padding:8px 13px;border-radius:16px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s;text-wrap:balance}
-.bub.l{align-self:flex-start;background:var(--blue);color:var(--ivory);border-bottom-left-radius:4px;box-shadow:0 0 0 3px var(--ink),4px 5px 0 3px var(--ink)}
-.bub.r{align-self:flex-end;background:var(--ink);color:var(--yellow);border-bottom-right-radius:4px;box-shadow:0 0 0 3px var(--yellow),4px 5px 0 3px var(--ink)}
-.bub.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.bub{transition:none}}
 .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,var(--navy) 42%,var(--blue) 64%,var(--navy) 100%)}
 .d{position:absolute;display:block;image-rendering:pixelated}
 .moon{animation:bob 4s steps(2) infinite}
@@ -173,7 +167,7 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .how-btn{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:calc(max(14px,env(safe-area-inset-left,0px)) + 58px);z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
 .how-btn:active{transform:translateY(2px)}
 .how-btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
-dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:22px 18px;width:min(460px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
+dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:20px 14px;width:min(460px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
 dialog.how::backdrop{background:rgba(12,14,26,.75)}
 dialog.how h2{color:var(--yellow);font-size:22px;margin:0 0 6px}
 dialog.how h3{color:var(--orange);font-size:18px;margin:16px 0 6px}
@@ -263,10 +257,10 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 dialog.how h2{font-size:26px;margin:2px 0 4px}
 .how-lead{color:var(--beige);margin-bottom:14px}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tl>li{display:grid;grid-template-columns:56px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.tl>li{display:grid;grid-template-columns:46px 1fr;gap:10px;position:relative;padding-bottom:22px}
 .tl>li:last-child{padding-bottom:6px}
-.tl>li:not(:last-child)::before{content:"";position:absolute;left:26px;top:56px;bottom:0;width:4px;background:repeating-linear-gradient(var(--yellow) 0 6px,transparent 6px 11px)}
-.tl .ico{width:56px;height:56px;border-radius:16px;background:var(--ivory);display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);position:relative;z-index:1}
+.tl>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:4px;background:repeating-linear-gradient(var(--yellow) 0 6px,transparent 6px 11px)}
+.tl .ico{width:46px;height:46px;border-radius:13px;background:var(--ivory);display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);position:relative;z-index:1}
 .tl .ico .d{position:static}
 dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 .tl-tag{color:var(--yellow)!important;font-weight:500;margin-bottom:6px}
@@ -275,6 +269,10 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 .tl-sub{margin-top:10px;background:rgba(41,69,117,.55);border-left:4px solid var(--orange);border-radius:10px;padding:10px 12px}
 .tl-sub b{color:var(--ivory)}
 .tl .ord{color:var(--yellow)}
+.fit{white-space:nowrap;display:block;overflow:hidden}
+.tl>li>div{min-width:0}
+sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
+.tl-sub .tl-tag{margin:2px 0 4px}
 .tl-foot{font-size:13px;color:var(--beige);text-align:center;margin-top:8px}
 /*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.icoStory{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAALCAYAAABPhbxiAAAAk0lEQVR42mNkYGBg4OGT+s9AAHz59IwRmc8CY7y8tR6nJnG1QAwxFmTb3t65jqFAWEUTq2EsXz49Y4RpxqUIGfDwSf3/8ukZI14b0Q3i4ZP6/7KGi0G8Reo/0TYiNH1jwGsjuiHImhgYGBgY4abhCFVxtUAMTQwMDAxM6DYi2yquFshQ4iGHoYmgjcjxh1MjqSkHAJzeUtQ2cKBoAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(11px*var(--s,4))}.d.icoAsk{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAgklEQVR42mNkgAIePqn/DATAl0/PGBkYGBgYYRpe3lpPSA+DuFogw5dPzxgZsWpYFI1gxy3F0MiCYdyiaFSF6HwGBgYmDE1oCrABFpwyMCdiMYQJr5E4bGUiVQN+TcghiAbIiydsKeLlrfUM4mqBOFMEC7oAsmaYGEHAwyf1n1A6BAD2BTKGC+f5dAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(13px*var(--s,4));height:calc(13px*var(--s,4))}.d.icoSend{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAALCAYAAABPhbxiAAAAh0lEQVR42mNkIBHw8En9Z2BgYGAiRQMPn9T/l7fWk6bh64uT/7++OPkfZiMLISfhsoGRWA1v71xn0PKqYvjy6Rkjio34bHh75zqmjYScBNOEbBsDAwMDy5dPzxh5+KT+i6sFwhXDDMFmE8GQ/Pri5P9HRxb8f3RkATwkkQHOeMTlRKLjD5c8ALryTeJ1Vo9jAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(11px*var(--s,4))}.d.icoResult{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAmElEQVR42mNkYGBg4OGT+s9ABPjy6RkjCw+f1P8na5QYZELuMTxZo4RVIUxOJoThPxM2Bax6vThtYfny6RmjTAgDQSfJhNxj+PLpGSMTzG3Ikr8vFWN1PwMDAwMTsoBMyD2cJsP4TOimIGtCV4wT8PBJ/ccV1EzYFL+s4WJ4WcOFNX4Y0RXjijB4sKJLvqzhQuGLt3yjzAYAQ7JCdXBiCTIAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(12px*var(--s,4));height:calc(12px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
@@ -300,7 +298,7 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 </div><!--/SCENE-->
 <button class="menu-btn" type="button" id="menu-open" aria-label="เมนู"><i></i><i></i><i></i></button>
 <dialog class="drawer" id="menu" aria-label="เมนู">
-<div class="logo mini" style="margin:4px 0 10px"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>
+<div class="logo mini" style="margin:4px 0 10px"><span class="e">8BIT</span><span class="k">สนิทใจ</span></div>
 <nav>
 <button type="button" data-go="home">หน้าแรก</button>
 <button type="button" data-go="mine">เกมของฉัน</button>
@@ -315,24 +313,24 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 <h2 id="how-t">เส้นทางสู่การรู้ใจกัน</h2>
 <p class="how-lead">จากเรื่องราวของคุณ สู่บทสนทนาที่คุณสองคนรอมานาน</p>
 <ol class="tl">
-<li><span class="ico"><i class="d icoStory" style="--s:3"></i></span><div>
-<h3>เล่าเรื่องของคุณ</h3>
+<li><span class="ico"><i class="d icoStory" style="--s:2.4"></i></span><div>
+<h3 class="fit">เล่าเรื่องของคุณ</h3>
 <p class="tl-tag">ทุกความสัมพันธ์มีเรื่องราวเป็นของตัวเอง</p>
 <p>เล่าในแบบของคุณได้เลย ทั้งจุดเริ่มต้นของความสัมพันธ์ เรื่องที่ยังค้างอยู่ในใจ สิ่งที่รู้สึกว่ายาก สิ่งที่อยากให้ดีขึ้น หรือคำถามที่อยากรู้คำตอบจากอีกฝ่าย ยิ่งเล่าละเอียด คำถามที่ได้ยิ่งตรงใจ</p>
 <p class="tl-note">เรื่องที่คุณเล่าเป็นความลับ อีกฝ่ายจะไม่ได้เห็น</p>
 </div></li>
-<li><span class="ico"><i class="d icoAsk" style="--s:3"></i></span><div>
-<h3>รับคำถามและตอบคำถาม</h3>
-<p class="tl-tag">คำถามที่ออกแบบมาเพื่อคุณสองคนเท่านั้น</p>
+<li><span class="ico"><i class="d icoAsk" style="--s:2.4"></i></span><div>
+<h3 class="fit">รับคำถามและตอบคำถาม</h3>
+<p class="tl-tag fit">คำถามที่ออกแบบมาเพื่อคุณสองคนเท่านั้น</p>
 <p>เราร้อยเรียงเรื่องราวของคุณเป็นสถานการณ์ 2 ทางเลือก 8 ข้อ ที่สะท้อนชีวิตจริงของคุณสองคน ไม่มีคู่ไหนได้คำถามชุดเดียวกัน</p>
-<div class="tl-sub"><b>ตอบคำถามในมุมมองของคุณ <span class="ord">(1)</span></b><p>คุณได้ตอบเป็นคนแรก เลือกทางที่ตรงกับใจที่สุด พร้อมบอกเหตุผล ไม่มีคำตอบไหนถูกหรือผิด</p></div>
+<div class="tl-sub"><b class="fit">ตอบคำถามในมุมมองของคุณ<sup class="ord">(1)</sup></b><p class="tl-tag fit">ตาของคุณ</p><p>คุณได้ตอบเป็นคนแรก เลือกทางที่ตรงกับใจที่สุด พร้อมบอกเหตุผล ไม่มีคำตอบไหนถูกหรือผิด</p></div>
 </div></li>
-<li><span class="ico"><i class="d icoSend" style="--s:3"></i></span><div>
-<h3>ส่งลิงก์ให้อีกคนตอบคำถาม <span class="ord">(2)</span></h3>
+<li><span class="ico"><i class="d icoSend" style="--s:2.4"></i></span><div>
+<h3 class="fit">ส่งลิงก์ให้อีกคนตอบคำถาม<sup class="ord">(2)</sup></h3>
 <p class="tl-tag">ถึงตาของอีกฝ่าย</p>
 <p>ส่งลิงก์ทาง LINE หรือแชทไหนก็ได้ อีกฝ่ายจะได้ตอบคำถามชุดเดียวกัน โดยไม่เห็นคำตอบของคุณ ไม่ต้องสมัครสมาชิก และไม่มีค่าใช้จ่ายสำหรับอีกฝ่าย</p>
 </div></li>
-<li><span class="ico"><i class="d icoResult" style="--s:3"></i></span><div>
+<li><span class="ico"><i class="d icoResult" style="--s:2.4"></i></span><div>
 <h3>ดูผลลัพธ์และข้อเสนอแนะ</h3>
 <p class="tl-tag">เห็นใจกันชัดขึ้น ในทุกคำตอบ</p>
 <p>เมื่อตอบครบทั้งสองคน คำตอบจะเปิดพร้อมกัน เทียบกันทีละข้อว่าตรงกันหรือต่างกันเพราะอะไร พร้อมบทสรุปและหัวข้อชวนคุย ให้บทสนทนาที่สำคัญเริ่มต้นได้ง่ายขึ้น</p>
@@ -356,7 +354,7 @@ async function api(path,body){
   return j;
 }
 let onHub=false;
-function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT คิดยังไง? กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
+function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT สนิทใจ กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">สนิทใจ</span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -407,9 +405,8 @@ function drawHub(msg,top){
   const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
   const b=(id,txt,dis,cls='')=>`<button class="btn px sbtn ${cls}" id="${id}" ${dis?'disabled':''}>${txt}</button>`;
   const seen=store.get('howSeen')==='1';
-  view(`<h1 class="logo" aria-label="8BIT คิดยังไง?"><span class="e">8BIT</span><span class="k">คิดยังไง<span class="q">?</span></span></h1>
+  view(`<h1 class="logo" aria-label="8BIT สนิทใจ"><span class="e">8BIT</span><span class="k">สนิทใจ</span></h1>
   <p class="tagline">บางเรื่องพูดยาก ให้เราช่วยพูด</p>
-  <div class="hero" aria-hidden="true"><div class="bub l" id="hq"></div><div class="bub r" id="ha"></div></div>
   <button class="howbig ${seen?'':'new'}" type="button" id="how-big">${seen?'':'<span class="tag">เริ่มที่นี่</span>'}<span class="ico"><i class="d icoAsk" style="--s:3"></i></span><span><b>เกมนี้เล่นยังไง?</b><small>กดดูก่อนเริ่มเล่น</small></span><span class="go">›</span></button>
   <div class="panel px pick">
     <label for="topic">จะเล่นกับใคร</label>
@@ -426,7 +423,7 @@ function drawHub(msg,top){
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
   ${has?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,true,!top);
-  onHub=true;window.heroNow&&heroNow();fitTitles();
+  onHub=true;fitTitles();
   $('#how-big').onclick=()=>window.openHow&&openHow();
   $('#topic').onchange=e=>{if(e.target.value!==topicId){topicId=e.target.value;draft={};formState='none';consentOK=false;drawHub('',false)}};
   if($('#s1'))$('#s1').onclick=()=>form();
@@ -625,15 +622,12 @@ async function fetchSum(n){
   const m=new URLSearchParams(location.search).get('g');
   if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
 })();
-(function(){const H=[['เกมนี้คืออะไร?','เกมทายใจสำหรับ 2 คน ว่าคิดตรงกันแค่ไหน'],['เล่นยังไง?','ต่างคนต่างตอบ เลือก ก หรือ ข แล้วมาเทียบกัน'],['คำถามมาจากไหน?','ตั้งจากเรื่องที่คุณเล่า ไม่ซ้ำใคร'],['ช่วยอะไรได้?','เปิดเรื่องที่พูดยาก โดยไม่ต้องทะเลาะ'],['อีกคนต้องทำอะไร?','แค่กดลิงก์ แล้วตอบได้เลย'],['จบแล้วได้อะไร?','ผลเทียบคำตอบ พร้อมข้อเสนอแนะ']];
-let i=0;const el=()=>[document.getElementById('hq'),document.getElementById('ha')];
-window.heroNow=()=>{const [q,a]=el();if(!q)return;const [x,y]=H[i%H.length];q.textContent=x;a.textContent=y;q.classList.add('on');a.classList.add('on')};
-setInterval(()=>{const [q,a]=el();if(!q)return;i++;q.classList.remove('on');a.classList.remove('on');setTimeout(()=>{const [q2,a2]=el();if(!q2)return;const [x,y]=H[i%H.length];q2.textContent=x;a2.textContent=y;q2.classList.add('on');setTimeout(()=>a2.classList.add('on'),650)},350)},4800);})();
+function fitEl(b){b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);let n=0;while(b.scrollWidth>b.clientWidth+1&&f>11&&n<40){f-=.5;b.style.fontSize=f+'px';n++}}
 function fitTitles(){document.querySelectorAll('.st .t>b').forEach(b=>{b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);let n=0;while(b.scrollWidth>b.clientWidth+1&&f>11&&n<40){f-=.5;b.style.fontSize=f+'px';n++}})}
 addEventListener('resize',()=>{if(onHub)fitTitles()});try{document.fonts.ready.then(()=>{if(onHub)fitTitles()})}catch(e){}
 try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'}catch(e){}
 (function(){const d=document.getElementById('how');if(!d)return;
-window.openHow=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0;store.set('howSeen','1');const hb=document.getElementById('how-big');if(hb){hb.classList.remove('new');const t=hb.querySelector('.tag');if(t)t.remove()}};
+window.openHow=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0;d.querySelectorAll('.fit').forEach(fitEl);store.set('howSeen','1');const hb=document.getElementById('how-big');if(hb){hb.classList.remove('new');const t=hb.querySelector('.tag');if(t)t.remove()}};
 document.getElementById('how-close').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 d.addEventListener('click',e=>{if(e.target===d){try{d.close()}catch(_){}}});})();
 (function(){const m=document.getElementById('menu');const open=()=>{try{m.showModal()}catch(e){m.setAttribute('open','')}};const shut=()=>{m.classList.remove('closing');try{m.close()}catch(e){m.removeAttribute('open')}};
