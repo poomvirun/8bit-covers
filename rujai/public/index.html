@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>กระชับมิตร · 8bit.science</title>
+<title>8Bitกระชับมิตร</title>
 <meta name="description" content="เกม 2 ทางเลือกที่ตั้งคำถามจากเรื่องจริงของคุณสองคน ไม่ซ้ำใคร ส่งให้อีกคนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
-<meta property="og:title" content="กระชับมิตร: เกมทายใจ เลือกเหมือนกันไหม">
+<meta property="og:title" content="8Bitกระชับมิตร: บางเรื่องพูดยาก ให้เราช่วยพูด">
 <meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้อีกคนตอบแล้วมาเทียบกัน">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +177,32 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 .eg .ab{display:flex;flex-direction:column;gap:6px}
 .eg .ab span{display:flex;gap:10px;align-items:center;background:#fffaf0;border:2px solid var(--beige);border-radius:10px;padding:6px 10px;font-size:15px}
 .eg .ab i{font-style:normal;font-family:var(--px);width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--orange);color:var(--ink);font-size:13px}
+
+.kicker{font-family:var(--px);color:var(--orange);text-align:center;font-size:22px;letter-spacing:.2em;text-shadow:2px 2px 0 var(--ink);margin-bottom:-14px}
+.steps2{display:flex;flex-direction:column;gap:6px}
+.st{background:var(--ivory);color:var(--navy);padding:12px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center}
+.st .n{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:15px;align-self:start;margin-top:2px}
+.st .t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.st .t>b{font-size:16px;line-height:1.35}
+.st .t>small{font-size:13px;color:var(--brown);line-height:1.4}
+.st .remark{font-size:12px;color:var(--brown);opacity:.85}
+.st.lock{background:#E6D9BC}
+.st.lock>*{opacity:.5}
+.st.lock .n{background:var(--beige)}
+.sbtn{width:auto!important;font-size:14px!important;padding:8px 12px!important;white-space:nowrap;margin:3px 3px 8px!important}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;color:#fff;padding:1px 10px;border-radius:999px}
+.badge.ok{background:#2E9E5B}.badge.no{background:var(--red)}
+.busy{font-size:13px;color:var(--navy);font-weight:500}
+.busy i{font-style:normal;animation:dot 1.2s infinite}.busy i:nth-child(2){animation-delay:.2s}.busy i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.busybar{height:8px;border-radius:999px;background:var(--beige);overflow:hidden;margin-top:4px}
+.busybar span{display:block;height:100%;width:40%;border-radius:999px;background:var(--orange);animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.spin{width:22px;height:22px;border:4px solid var(--beige);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;margin:0 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err.sm{font-size:13px;padding:6px 10px}
+.sel select:disabled{opacity:.7;cursor:default}
+@media (prefers-reduced-motion:reduce){.busy i,.busybar span,.spin{animation:none}}
 /*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
 </head>
@@ -213,17 +239,16 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 <button class="btn px" type="button" id="menu-close">ปิดเมนู</button>
 </dialog>
 <dialog class="how" id="how" aria-labelledby="how-t">
-<h2 id="how-t">กระชับมิตร คืออะไร</h2>
+<h2 id="how-t">8Bitกระชับมิตร คืออะไร</h2>
 <h3>เล่นเพื่ออะไร</h3>
 <p>เกมทายใจสำหรับ 2 คน ที่ <b class="hl">คำถามทุกข้อตั้งจากเรื่องจริงของคุณสองคน</b> ไม่ใช่ชุดคำถามสำเร็จรูปที่ทุกคนได้เหมือนกัน ตอบแล้วจะรู้ว่าอีกคนคิดยังไง ตรงไหนคิดเหมือนกัน ตรงไหนคิดต่าง และควรคุยเรื่องไหนต่อ</p>
 <h3>เล่นยังไง</h3>
 <ol class="steps">
-<li><span><b>เลือกประเภท แล้วเล่าเรื่องของคุณสองคน</b><br>เช่น ปัญหาที่เจอ นิสัยของเขา ใช้เวลาประมาณ 3 นาที</span></li>
-<li><span><b>กดสร้างเกม แล้วชำระเงิน</b></span></li>
-<li><span><b>ได้คำถามที่ตั้งจากเรื่องของคุณ</b><br>8 ข้อ เฉพาะคู่คุณ ภายใน 1 นาที</span></li>
-<li><span><b>ตอบของคุณก่อน</b><br>เลือก A หรือ B แล้วติ๊กเหตุผล</span></li>
-<li><span><b>ส่งลิงก์ให้อีกคน</b><br>เขากดแล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร</span></li>
-<li><span><b>ดูผลพร้อมกัน</b><br>เทียบคำตอบทีละข้อ พร้อมสรุปว่าควรคุยเรื่องอะไรกัน</span></li>
+<li><span><b>เลือกว่าจะเล่นกับใคร แล้วเล่าเรื่องของคุณ</b><br>เช่น ปัญหาที่เจอ นิสัยของเขา ใช้เวลาประมาณ 3 นาที</span></li>
+<li><span><b>กดรับคำถาม แล้วชำระเงิน</b><br>ได้คำถาม 8 ข้อที่ตั้งจากเรื่องของคุณ เฉพาะคู่คุณ ภายใน 1 นาที</span></li>
+<li><span><b>ตอบคำถามในมุมมองของคุณ</b><br>เลือก A หรือ B แล้วติ๊กเหตุผล</span></li>
+<li><span><b>ส่งลิงก์ให้อีกคนตอบ</b><br>เขากดแล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร</span></li>
+<li><span><b>ดูผลลัพธ์และข้อเสนอแนะ</b><br>เทียบคำตอบทีละข้อ พร้อมสรุปว่าควรคุยเรื่องอะไรกัน</span></li>
 </ol>
 <p style="margin-top:14px;font-size:14px">อีกคนจะไม่เห็นสิ่งที่คุณกรอก เห็นแค่คำถาม ข้อมูลลบเองใน 30 วัน</p>
 <button class="btn px" type="button" id="how-close">เข้าใจแล้ว</button>
@@ -242,7 +267,8 @@ async function api(path,body){
   if(!r.ok){const e=new Error(j.error||'http');e.code=j.error||'http';e.status=r.status;throw e}
   return j;
 }
-function view(h){if(poll){clearInterval(poll);poll=null}app.innerHTML='<div class="brand">8bit.science</div>'+h;window.scrollTo(0,0);}
+let onHub=false;
+function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="brand">8bit.science</div>')+h;if(!keepScroll)window.scrollTo(0,0);}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -270,31 +296,56 @@ function faq(){setUrl(null);
   <div class="faq">${FAQ.map(([q,a])=>`<details class="panel px"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
   <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);$('#h').onclick=()=>home();}
 
-/* ---------- home ---------- */
+/* ---------- home = step list ---------- */
+let formState='none',busy=false,genErr='',hubS=null,consentOK=false,passVal;
+const curCode=()=>store.get('cur')||'';
 function home(msg){
   setUrl(null);
-  view(`<h1 class="title"><i class="d heart" style="--s:4"></i><span>กระชับมิตร</span><i class="d heart h2" style="--s:4"></i></h1>
-  <p class="tagline">บางเรื่องพูดยาก<br>ให้เกมช่วยถาม</p>
-  <div class="how3">
-    <div><span>1</span><p><b>เล่าเรื่องของคุณสองคน</b>ปัญหาที่เจอ นิสัยของเขา</p></div>
-    <div><span>2</span><p><b>ได้คำถามที่ตั้งจากเรื่องจริงของคุณ</b>ไม่ซ้ำใคร ไม่ใช่ชุดคำถามสำเร็จรูป</p></div>
-    <div><span>3</span><p><b>ส่งให้อีกคนตอบ</b>แล้วดูว่าคิดตรงกันแค่ไหน</p></div>
-  </div>
-  <div class="eg px">
-    <small>ตัวอย่าง: ถ้าคุณเล่าว่า</small>
-    <p class="said">"แฟนทำงานดึก ไม่ค่อยมีเวลาคุยกัน"</p>
-    <small>คุณสองคนจะได้คำถามแบบนี้</small>
-    <p class="q">คืนนี้เรามีเวลาว่างแค่ชั่วโมงเดียว เธอจะ...</p>
-    <div class="ab"><span><i>A</i>โทรคุยกันยาว ๆ</span><span><i>B</i>ส่งข้อความแล้วรีบนอน</span></div>
-  </div>
+  const c=curCode();
+  if(c){if(code!==c){code=c;hubS=null}refreshHub()}
+  drawHub(msg,true);
+}
+async function refreshHub(){
+  const c=curCode();if(!c)return;
+  try{const s=await api('/api/game?code='+c);if(c!==curCode())return;hubS=s;game=s.game;code=c}
+  catch(e){if(e.code==='not_found'){store.set('cur','');hubS=null;game=null;code=null}}
+  if(onHub)drawHub('',false);
+}
+function badge(ok,txt){return `<span class="badge ${ok?'ok':'no'}">${txt||(ok?'เสร็จแล้ว':'ยังไม่เสร็จ')}</span>`}
+function drawHub(msg,top){
+  const T=TOPICS[topicId];const has=!!(curCode()&&hubS);
+  const d1=formState==='done'||has, d2=has, d3=has&&hubS.done.p1, d4=has&&store.get('sent-'+code)==='1', d5=has&&hubS.done.p1&&hubS.done.p2;
+  const other=has?game.p2name:(draft.you||'');
+  const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
+  const b=(id,txt,dis,cls='')=>`<button class="btn px sbtn ${cls}" id="${id}" ${dis?'disabled':''}>${txt}</button>`;
+  view(`<div class="kicker">8BIT</div>
+  <h1 class="title"><i class="d heart" style="--s:4"></i><span>กระชับมิตร</span><i class="d heart h2" style="--s:4"></i></h1>
+  <p class="tagline">บางเรื่องพูดยาก<br>ให้เราช่วยพูด</p>
   <div class="panel px pick">
     <label for="topic">จะเล่นกับใคร</label>
-    <div class="sel"><select id="topic">${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===topicId?'selected':''}>${t.name}</option>`).join('')}</select></div>
-    <button class="btn px" id="start">เริ่มกรอกข้อมูล</button>
+    <div class="sel"><select id="topic" ${has||busy?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===(has&&game.topic||topicId)?'selected':''}>${t.name}</option>`).join('')}</select></div>
+  </div>
+  <div class="steps2">
+  ${row(1,'เล่าเรื่องของคุณ','ปัญหาที่เจอ นิสัยของเขา ประมาณ 3 นาที',d1?badge(true):formState==='open'?badge(false):'',has?'':b('s1',d1?'แก้ไข':'เล่าเรื่อง',busy,d1?'alt':''),false)}
+  ${row(2,'รับคำถามจาก 8Bitกระชับมิตร','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
+    (busy?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณ<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+(genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+'<small class="remark">* คำถามอ้างอิงจากเรื่องราวจริงของคุณ</small>')}
+  ${row(3,'ตอบคำถามในมุมมองของคุณ','',d3?badge(true):'',d3?'':b('s3','คลิกเพื่อรับคำถาม',!d2),!d2)}
+  ${row(4,`ส่งลิงก์ให้${other?' '+esc(other)+' ':'อีกคน'}ตอบคำถาม`,'กดลิงก์แล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร',d4?badge(true):'',b('s4',d4?'ส่งอีกครั้ง':'ส่งลิงก์',!d3,d4?'alt':''),!d3)}
+  ${row(5,'ดูผลลัพธ์และข้อเสนอแนะ',d4&&!d5?`<span id="s5w">รอ ${esc(other)} ตอบ หน้านี้จะอัปเดตเอง</span>`:'',d5?badge(true,'พร้อมแล้ว'):'',b('s5','ดูผล',!d5),!d5)}
   </div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`);
-  $('#start').onclick=()=>{const t=$('#topic').value;if(t!==topicId){topicId=t;draft={}}form()};
+  ${has?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
+  <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,true,!top);
+  onHub=true;
+  $('#topic').onchange=e=>{if(e.target.value!==topicId){topicId=e.target.value;draft={};formState='none';consentOK=false;drawHub('',false)}};
+  if($('#s1'))$('#s1').onclick=()=>form();
+  if($('#s2'))$('#s2').onclick=generate;
+  if($('#s3'))$('#s3').onclick=()=>play('p1');
+  $('#s4').onclick=()=>shareView();
+  $('#s5').onclick=async()=>{try{const s=await api('/api/game?code='+code);if(s.answers)results(s)}catch(e){}};
+  if($('#reset'))$('#reset').onclick=()=>{store.set('cur','');hubS=null;game=null;code=null;draft={};formState='none';consentOK=false;genErr='';drawHub('',true)};
+  if(d3&&!d5)poll=setInterval(async()=>{if(document.hidden)return;try{const s=await api('/api/game?code='+code);if(s.done.p2){hubS=s;drawHub('',false)}}catch(e){}},7000);
+  if(window.demoHook)demoHook();
 }
 
 /* ---------- form ---------- */
@@ -322,15 +373,16 @@ const fieldsOf=t=>ORDER.map(k=>{const [l,ph]=(TOPICS[t].f[k]||BASE[k]);return [k
 let draft={};
 function form(errMsg){
   const T=TOPICS[topicId],FIELDS=fieldsOf(topicId),EX=T.ex;
+  if(formState!=='done')formState='open';
   view(`<p class="qnum">เล่นกับ: ${esc(T.name)}</p>
   <h2>เล่าเรื่องของคุณสองคนหน่อย</h2>
   <p class="muted">ยิ่งเล่าละเอียด คำถามยิ่งตรงกับชีวิตจริง อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
   <form class="panel px" id="f" novalidate>
    ${FIELDS.map(([k,l,ph,t])=>`<div class="field"><label for="f-${k}">${l}</label>${t==='area'?`<textarea id="f-${k}" maxlength="600" placeholder="${esc(ph)}">${esc(draft[k])}</textarea>`:`<input type="text" id="f-${k}" maxlength="60" placeholder="${esc(ph)}" value="${esc(draft[k])}">`}</div>`).join('')}
    ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
-   <label class="consent"><input type="checkbox" id="f-ok"><span>ยินยอมให้ส่งข้อมูลนี้ไปประมวลผลกับผู้ให้บริการภายนอก เพื่อตั้งคำถามครั้งเดียว เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบทิ้งใน 30 วัน (<a href="/privacy.html" target="_blank" style="color:inherit">รายละเอียด</a>)</span></label>
+   <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ส่งข้อมูลนี้ไปประมวลผลกับผู้ให้บริการภายนอก เพื่อตั้งคำถามครั้งเดียว เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบทิ้งใน 30 วัน (<a href="/privacy.html" target="_blank" style="color:inherit">รายละเอียด</a>)</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
-   <button class="btn px" type="submit">สร้างเกมของเรา</button>
+   <button class="btn px" type="submit">บันทึก</button>
    <button class="btn ghost" type="button" id="ex">ใส่ข้อมูลตัวอย่าง (${esc(EX.me)} กับ ${esc(EX.you)})</button>
   </form>
   <button class="btn ghost" id="back">← กลับ</button>`);
@@ -341,8 +393,8 @@ function form(errMsg){
     const err=$('#ferr');
     if(!d.me||!d.you||!d.problem){err.textContent='กรอกชื่อทั้งสองคน และปัญหาที่เจออยู่ก่อนนะ';err.hidden=false;return}
     if(!$('#f-ok').checked){err.textContent='ติ๊กยินยอมก่อนนะ';err.hidden=false;return}
-    const pass=cfg.needPass?$('#f-pass').value.trim():undefined;if(pass)store.set('pass',pass);
-    generate(d,pass);
+    passVal=cfg.needPass?$('#f-pass').value.trim():undefined;if(passVal)store.set('pass',passVal);
+    consentOK=true;formState='done';genErr='';home();
   };
 }
 function errText(e){const c=e&&e.code;
@@ -352,14 +404,18 @@ function errText(e){const c=e&&e.code;
   if(c==='not_ready')return 'เว็บยังตั้งค่าไม่เสร็จ';
   if(c==='refused')return 'ตั้งคำถามจากข้อมูลนี้ไม่ได้ ลองเล่าใหม่อีกแบบนะ';
   return 'สร้างไม่สำเร็จ ลองอีกครั้ง';}
-async function generate(d,pass){
-  view(`<div class="loading"><img src="${SP.point}" alt=""><h2>กำลังตั้งคำถามจากเรื่องของ ${esc(d.me)} กับ ${esc(d.you)}...</h2><p class="muted">ใช้เวลาประมาณครึ่งนาทีถึง 1 นาที อย่าเพิ่งปิดหน้านี้นะ</p></div>`);
+async function generate(){
+  if(busy||formState!=='done')return;
+  // TODO payment: take payment here, then continue.
+  busy=true;genErr='';drawHub('',false);
   try{
-    const r=await api('/api/create',{topic:topicId,form:d,consent:true,pass});
+    const r=await api('/api/create',{topic:topicId,form:draft,consent:consentOK,pass:passVal});
     code=r.code;game=r.game;draft={};
-    store.set('role-'+code,'p1');setUrl(code);remember();
-    play('p1');
-  }catch(e){form(errText(e))}
+    store.set('role-'+code,'p1');store.set('cur',code);remember();
+    hubS={game,done:{p1:false,p2:false},answers:null};
+  }catch(e){genErr=errText(e)}
+  busy=false;
+  if(onHub)drawHub('',false);
 }
 
 /* ---------- play ---------- */
@@ -398,6 +454,7 @@ async function submit(){
   try{await api('/api/answer',{code,role,picks:cur.picks})}
   catch(e){if(e.code!=='already_answered'){view(`<div class="err">บันทึกไม่สำเร็จ ลองอีกครั้ง</div><button class="btn px" id="b">ลองใหม่</button>`);$('#b').onclick=submit;return}}
   store.set('done-'+code+'-'+role,'1');
+  if(role==='p1'){store.set('cur',code);hubS=null;home();return}
   openGame(code);
 }
 
@@ -408,28 +465,28 @@ async function openGame(c){
   let s;try{s=await api('/api/game?code='+c)}catch(e){home(e.code==='not_found'?'ไม่เจอเกมรหัสนี้ (เกมจะถูกลบหลัง 30 วัน)':'เปิดเกมไม่ได้ ลองใหม่อีกครั้ง');return}
   game=s.game;
   remember();
-  if(s.answers){results(s);return}
+  const mine0=store.get('role-'+c);
+  if(s.answers&&mine0!=='p1'){results(s);return}
   const mine=store.get('role-'+c);
-  if(mine==='p1'&&s.done.p1){share();return}
-  if(mine==='p1'&&!s.done.p1){play('p1');return}
+  if(mine==='p1'){store.set('cur',c);hubS=s;home();return}
   if(!s.done.p1){home(game.p1name+' ยังตอบไม่เสร็จ รอแป๊บแล้วลองใหม่นะ');return}
   store.set('role-'+c,'p2');
-  if(!s.done.p2)play('p2');else share();
+  if(!s.done.p2)play('p2');else home();
 }
-function share(){
+function shareView(){
   const url=link(code);
   const msg=`${game.p1name} ส่งเกม "${game.title}" มาให้ ลองตอบดูว่าเราคิดตรงกันไหม ${url}`;
-  const other=role==='p2'||store.get('role-'+code)==='p2'?game.p1name:game.p2name;
-  view(`<h1>ตอบครบแล้ว!</h1>${sprites(['happy'])}
-  <div class="panel px"><p><b>ส่งให้ ${esc(other)} ตอบต่อ</b></p>
-  <a class="btn px" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
+  const other=game.p2name;
+  const sent=()=>store.set('sent-'+code,'1');
+  view(`<h2>ส่งลิงก์ให้ ${esc(other)}</h2>${sprites(['happy'])}
+  <div class="panel px"><p><b>${esc(other)} กดลิงก์แล้วเล่นได้เลย</b></p>
+  <a class="btn px" id="ln" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
   <button class="btn alt px" id="cp">คัดลอกลิงก์</button>
   </div>
-  <p class="note" id="st">พอ ${esc(other)} ตอบเสร็จ หน้านี้จะเปลี่ยนเป็นผลเทียบให้เอง</p>
-  <button class="btn ghost" id="h">กลับหน้าแรก</button>`);
-  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
+  <button class="btn ghost" id="h">← กลับไปที่ขั้นตอน</button>`);
+  $('#ln').onclick=sent;
+  $('#cp').onclick=async()=>{sent();try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
   $('#h').onclick=()=>home();
-  poll=setInterval(async()=>{if(document.hidden)return;try{const s=await api('/api/game?code='+code);if(s.answers)results(s)}catch(e){}},6000);
 }
 
 /* ---------- results ---------- */
@@ -444,7 +501,7 @@ function results(s){
   <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(game.p1name)} กับ ${esc(game.p2name)} เลือกตรงกัน</p>
   <div class="panel px" id="sum"><b>สรุปผลของคุณสองคน</b><p style="color:var(--brown)" id="sumt">กำลังสรุปว่าควรคุยกันเรื่องไหน...</p></div>
   ${rows.join('')}
-  <button class="btn ghost" id="h">กลับหน้าแรก</button>`);
+  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);
   $('#h').onclick=()=>home();
   if(s.summary)drawSum(s.summary);else fetchSum(0);
 }

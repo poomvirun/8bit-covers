@@ -4,7 +4,7 @@ src=open('public/index.html').read()
 head=re.search(r'<head>(.*?)</head>',src,re.S).group(1)
 body=re.search(r'<body>(.*?)</body>',src,re.S).group(1)
 head=re.sub(r'<meta charset[^>]*>|<meta name="viewport"[^>]*>','',head)
-head=head.replace('<title>กระชับมิตร · 8bit.science</title>','<title>กระชับมิตร (ตัวอย่าง)</title>')
+head=head.replace('<title>8Bitกระชับมิตร</title>','<title>8Bitกระชับมิตร (ตัวอย่าง)</title>')
 mock=r'''<script>
 // DEMO MODE: no AI, no server. Questions are samples.
 (function(){
@@ -36,8 +36,10 @@ window.fetch=async(url,opt)=>{
 </script>
 <div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: คำถามเป็นตัวอย่าง ไม่ได้ตั้งจากเรื่องของคุณจริง</div>
 '''
-# demo helper: let one person also answer as the partner
-body=body.replace("<button class=\"btn ghost\" id=\"h\">กลับหน้าแรก</button>`);\n  $('#cp')","<button class=\"btn ghost\" id=\"demo2\">(ตัวอย่าง) ลองตอบแทน ${esc(other)}</button><button class=\"btn ghost\" id=\"h\">กลับหน้าแรก</button>`);\n  if($('#demo2'))$('#demo2').onclick=()=>{store.set('role-'+code,'p2');play('p2')};\n  $('#cp')")
+# demo helper: let one person also answer as the partner (button under step 5 while waiting)
+mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{const w=document.getElementById('s5w');if(!w||!game)return;const b=document.createElement('button');b.className='btn ghost';b.style.cssText='padding:2px 0;font-size:13px;text-align:left';b.textContent='(ตัวอย่าง) ลองตอบแทน '+game.p2name;b.onclick=()=>{store.set('role-'+code,'p2');play('p2')};w.after(b)};
+})();
+</script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')
 out=head+mock+body
 open(sys.argv[1],'w').write(out)
