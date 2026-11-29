@@ -32,6 +32,8 @@ button{font:inherit;cursor:pointer;border:0}
 .btn.alt{background:var(--blue);color:var(--ivory)}
 .btn.ghost{background:transparent;color:var(--beige);box-shadow:none;text-decoration:underline;font-weight:400;font-size:15px;padding:6px}
 .panel .btn.ghost{color:var(--brown)}
+.btn.back,.panel .btn.back{background:var(--red);color:var(--ivory);text-decoration:none;font-weight:600;font-size:17px;padding:12px;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px var(--ink)}
+.playw{margin:0;font-size:17px;font-weight:600;color:var(--yellow)}.playw span{color:var(--ivory)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,.topic:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .topics{display:flex;flex-direction:column;gap:12px}
@@ -152,7 +154,7 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .px{border-radius:16px;box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink);margin:3px 3px 10px}
 .btn,.btn.px{border-radius:999px}
 .btn:not(:disabled):active,.opt:active,.topic:not([disabled]):active{transform:translateY(3px);box-shadow:0 0 0 3px var(--ink),0 3px 0 3px var(--ink)}
-.btn.ghost{box-shadow:none}
+.btn.ghost:not(.back){box-shadow:none}
 .topic .ic,.opt .l{border-radius:10px}
 .chip,.err,.res,.code,input[type=text],textarea{border-radius:12px}
 .bar{border-radius:999px;overflow:hidden}
@@ -353,7 +355,7 @@ function myGames(){setUrl(null);const l=myList();
   view(`<h2>เกมของฉัน</h2>
   ${l.length?l.map(g=>`<button class="topic px" data-c="${esc(g.code)}"><span class="ic">♥</span><span><b>${esc(g.title)}</b><small>เล่นกับ ${esc(g.other)} · ${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span></button>`).join(''):'<p class="muted">ยังไม่มีเกมในเครื่องนี้</p>'}
   <p class="note">เกมจะจำไว้ในเครื่องที่ใช้เล่นเท่านั้น และถูกลบเองใน 30 วัน ถ้าเปลี่ยนเครื่อง ให้กดลิงก์เกมเดิมจากแชท</p>
-  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);
+  <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openGame(b.dataset.c));$('#h').onclick=()=>home();}
 const FAQ=[
  ['อีกคนจะเห็นสิ่งที่ฉันกรอกไหม','ไม่เห็น เขาเห็นแค่คำถามที่ตั้งจากเรื่องของคุณ'],
@@ -366,7 +368,7 @@ const FAQ=[
 function faq(){setUrl(null);
   view(`<h2>คำถามที่พบบ่อย</h2>
   <div class="faq">${FAQ.map(([q,a])=>`<details class="panel px"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);$('#h').onclick=()=>home();}
+  <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);$('#h').onclick=()=>home();}
 
 /* ---------- home = step list ---------- */
 let formState='none',busy=false,genErr='',hubS=null,consentOK=false,passVal;
@@ -448,28 +450,26 @@ function form(errMsg){
   const T=TOPICS[topicId],EX=T.ex;
   if(formState!=='done')formState='open';
   const tone=draft.tone||'mid',st=draft.status||'';
-  const area=(k,n,l,max,extra='')=>`<div class="field"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" hidden>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" placeholder="เช่น ${esc(EX[k])}"${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
-  view(`<p class="qnum">เล่นกับ: ${esc(T.name)}</p>
+  const area=(k,n,l,max,extra='')=>`<div class="field"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" hidden>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
+  view(`<p class="playw">เล่นกับ : <span>${esc(T.name)}</span></p>
   <h2>เล่าเรื่องของคุณสองคน</h2>
   <p class="muted">อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
   <form class="panel px" id="f" novalidate>
    <div class="field"><div class="flabel">โทนคำถาม</div><div class="tone" role="radiogroup" aria-label="โทนคำถาม">${TONES.map(([v,n,d])=>`<label><input type="radio" name="tone" value="${v}" ${v===tone?'checked':''}><b>${n}</b><small>${d}</small></label>`).join('')}</div></div>
-   <div class="field"><label for="f-me">1. ชื่อเล่นของคุณ <span class="req">*</span></label><input type="text" id="f-me" maxlength="40" placeholder="เช่น ${esc(EX.me)}" value="${esc(draft.me)}"></div>
-   <div class="field"><label for="f-you">2. ชื่อเล่นของ${esc(T.who)} <span class="req">*</span></label><input type="text" id="f-you" maxlength="40" placeholder="เช่น ${esc(EX.you)}" value="${esc(draft.you)}"></div>
+   <div class="field"><label for="f-me">1. ชื่อเล่นของคุณ <span class="req">*</span></label><input type="text" id="f-me" maxlength="40" value="${esc(draft.me)}"></div>
+   <div class="field"><label for="f-you">2. ชื่อเล่นของ${esc(T.who)} <span class="req">*</span></label><input type="text" id="f-you" maxlength="40" value="${esc(draft.you)}"></div>
    <div class="field"><div class="flabel" id="st-l">3. ตอนนี้คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
    ${area('purpose',4,'จุดประสงค์ของการเล่นเกมนี้',300)}
    ${area('help',5,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
    ${area('story',6,'เพิ่มเติม… เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
    ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
-   <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ส่งข้อมูลนี้ไปประมวลผลกับผู้ให้บริการภายนอก เพื่อตั้งคำถามครั้งเดียว เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบทิ้งใน 30 วัน (<a href="/privacy.html" target="_blank" style="color:inherit">รายละเอียด</a>)</span></label>
+   <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ใช้ข้อมูลนี้เพื่อตั้งคำถาม และลบทิ้งภายใน 30 วัน</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
    <button class="btn px" type="submit">บันทึก</button>
-   <button class="btn ghost" type="button" id="ex">ใส่ข้อมูลตัวอย่าง (${esc(EX.me)} กับ ${esc(EX.you)})</button>
-  </form>
-  <button class="btn ghost" id="back">← กลับ</button>`);
+   <button class="btn ghost back" type="button" id="back">← กลับ</button>
+  </form>`);
   $('#back').onclick=()=>home();
   $('#tip').onclick=()=>{const b=$('#tipbox'),o=b.hidden;b.hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
-  $('#ex').onclick=()=>{['me','you','purpose','help','story'].forEach(k=>$('#f-'+k).value=EX[k]);const r=document.querySelector(`input[name=status][value=${EX.status}]`);if(r)r.checked=true;};
   $('#f').onsubmit=e=>{e.preventDefault();
     const v=n=>{const r=document.querySelector(`input[name=${n}]:checked`);return r?r.value:''};
     const d={tone:v('tone')||'mid',status:v('status')};['me','you','purpose','help','story'].forEach(k=>d[k]=$('#f-'+k).value.trim());draft=d;
@@ -568,7 +568,7 @@ function shareView(){
   <a class="btn px" id="ln" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
   <button class="btn alt px" id="cp">คัดลอกลิงก์</button>
   </div>
-  <button class="btn ghost" id="h">← กลับไปที่ขั้นตอน</button>`);
+  <button class="btn ghost back" id="h">← กลับไปที่ขั้นตอน</button>`);
   $('#ln').onclick=sent;
   $('#cp').onclick=async()=>{sent();try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
   $('#h').onclick=()=>home();
@@ -586,7 +586,7 @@ function results(s){
   <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(game.p1name)} กับ ${esc(game.p2name)} เลือกตรงกัน</p>
   <div class="panel px" id="sum"><b>สรุปผลของคุณสองคน</b><p style="color:var(--brown)" id="sumt">กำลังสรุปว่าควรคุยกันเรื่องไหน...</p></div>
   ${rows.join('')}
-  <button class="btn ghost" id="h">← กลับหน้าแรก</button>`);
+  <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);
   $('#h').onclick=()=>home();
   if(s.summary)drawSum(s.summary);else fetchSum(0);
 }
