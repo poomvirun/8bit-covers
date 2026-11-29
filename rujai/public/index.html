@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>รู้ใจกันแค่ไหน? · 8bit.science</title>
+<meta name="description" content="เกม 2 ทางเลือกที่ AI ตั้งคำถามจากเรื่องของคุณสองคน ส่งให้แฟนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
+<meta property="og:title" content="รู้ใจกันแค่ไหน?">
+<meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้แฟนตอบแล้วมาเทียบกัน">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Silkscreen&display=swap">
+<style>
+/* layout: one phone-width column, one screen at a time, chunky pixel frames like the channel's cards */
+:root{--ink:#0C0E1A;--navy:#172442;--blue:#294575;--orange:#F58A24;--yellow:#F0BA3C;--beige:#E2C4A0;--ivory:#F5E8C9;--brown:#805638;--red:#E82A2A;
+--th:"Kanit",system-ui,sans-serif;--px:"Silkscreen","Kanit",monospace;color-scheme:dark}
+html,body{background:var(--navy);color:var(--ivory)}
+body{font-family:var(--th);font-size:17px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(20px,env(safe-area-inset-top,0px)) 40px}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.brand{font-family:var(--px);color:var(--orange);text-align:center;font-size:14px;letter-spacing:.06em}
+h1{font-size:34px;line-height:1.2;margin:0;text-align:center;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--beige)}
+.px{box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+.panel{background:var(--ivory);color:var(--navy);padding:18px;display:flex;flex-direction:column;gap:12px}
+.sprites{display:flex;justify-content:center;gap:18px;align-items:flex-end}
+.sprites img{image-rendering:pixelated;width:75px;height:120px}
+.sprites.sm img{width:45px;height:72px}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:var(--ink);font-weight:700;font-size:19px;padding:14px 18px;width:calc(100% - 8px)}
+.btn.alt{background:var(--blue);color:var(--ivory)}
+.btn.ghost{background:transparent;color:var(--beige);box-shadow:none;text-decoration:underline;font-weight:400;font-size:15px;padding:6px}
+.panel .btn.ghost{color:var(--brown)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible,.topic:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.topics{display:flex;flex-direction:column;gap:12px}
+.topic{display:flex;gap:14px;align-items:center;text-align:left;background:var(--ivory);color:var(--navy);padding:14px 16px;width:calc(100% - 8px)}
+.topic .ic{font-family:var(--px);background:var(--orange);color:var(--ink);width:44px;height:44px;display:grid;place-items:center;flex:none;font-size:18px}
+.topic b{display:block;font-size:19px}
+.topic small{color:var(--brown);font-size:14px}
+.topic[disabled]{opacity:.55}
+.topic[disabled] .ic{background:var(--beige)}
+label{font-weight:600;font-size:16px;display:block}
+label small{font-weight:400;color:var(--brown)}
+input[type=text],textarea{font:inherit;width:100%;box-sizing:border-box;background:#fffaf0;color:var(--navy);border:0;border-bottom:4px solid var(--brown);padding:10px 12px;margin-top:4px}
+textarea{min-height:76px;resize:vertical}
+.field{display:flex;flex-direction:column}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--brown)}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--orange)}
+.bar{height:12px;background:var(--ink);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--yellow);transition:width .3s}
+.qnum{font-family:var(--px);color:var(--yellow);font-size:14px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;width:calc(100% - 8px);font-size:18px;font-weight:600}
+.opt .l{font-family:var(--px);width:40px;height:40px;display:grid;place-items:center;flex:none;font-size:20px}
+.opt.a{background:var(--orange);color:var(--ink)} .opt.a .l{background:var(--ivory)}
+.opt.b{background:var(--blue);color:var(--ivory)} .opt.b .l{background:var(--orange);color:var(--ink)}
+.opt.dim{opacity:.4}
+.opt.on{outline:4px solid var(--yellow);outline-offset:4px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;background:#fffaf0;color:var(--navy);padding:10px 12px;font-size:16px;border:3px solid var(--beige)}
+.chip .bx{width:20px;height:20px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;font-family:var(--px);font-size:13px;line-height:1}
+.chip.on{border-color:var(--orange)} .chip.on .bx{background:var(--orange)}
+.code{font-family:var(--px);font-size:40px;letter-spacing:.18em;text-align:center;background:var(--ink);color:var(--yellow);padding:12px}
+.row{display:flex;gap:10px} .row>*{flex:1;min-width:0}
+.loading{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:30px 0}
+.loading img{image-rendering:pixelated;width:75px;height:120px;animation:hop .6s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.loading img{animation:none}.bar i{transition:none}}
+.score{font-family:var(--px);font-size:52px;color:var(--yellow);text-align:center;line-height:1}
+.res{background:var(--ivory);color:var(--navy);padding:14px;display:flex;flex-direction:column;gap:8px}
+.res .tag{font-size:13px;font-weight:700;padding:2px 8px;align-self:flex-start}
+.tag.same{background:var(--yellow);color:var(--ink)} .tag.diff{background:var(--blue);color:var(--ivory)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who>div{background:#fffaf0;padding:8px 10px;font-size:15px;min-width:0}
+.who b{display:block;font-size:13px;color:var(--brown);font-weight:600}
+.err{background:var(--red);color:#fff;padding:10px 14px;font-size:15px}
+.note{font-size:14px;color:var(--beige);text-align:center}
+ul{margin:0;padding-left:20px}
+[hidden]{display:none!important}
+
+a.btn{display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" aria-live="polite"></div>
+<script>
+const SP={"mascot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==", "woman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABB0lEQVR42mNkgAIePqn/DAwMDAZiTAyEwIVX/xi+fHrGyAjTSIwmdANI04EGBk4zCyEFO2Y1YIh5pDXg14xNE4bN6CFNjCai/SwRUIeTT1aAwRIJQc0vNjTh5LMQY1NL3TQ4u6YpizTNyBokAuoYvnx6xohV858/CxhkQu7hNAimEafNT9Yo4dQsE8LwH2YAEwMDA8OWaQqUpe0t0xQYLrz6h9fJMFfB8j4TAwMDAwtLAgMLSwJGtGBNkiwJxIX2hDl/UPgFKajKWb58esYoEVD3n5jAQo8qeDFU4iFHVCD17HiEEl3wApCHT+r/l31z/n/ZN+c/D5/U/68vTmKIIeuhyGaKiiEAPhhy0KmWTB4AAAAASUVORK5CYII=", "happy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABEElEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGov0sEVCHQqOzWfA598WGJgaJgDqcriIY2tgMRNH85dMzRmTnoIOWumkoNEoiQU8oxEQTSgqTNY+GK3h8cineDIHXz7Lm0Qyy5tEML2+tZ3hZwwXBt9YzyJpHo7iQCd1WsuP58cmleJ0McxXMdhYGBgaG05XqUKkmBoxQj0M17HSlOoNEAIGMwcDAwKBkU4nCF1I0xp+fkf3/7v5ZDM2PTy5FjSqYAdxiGlhd8PXVDQZuMQ2Gr69uYEYVMRqpVgzBbKeoGAIADVFxkc+IL+YAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABBklEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJtvnFhiaGlrppDC110zAsYIIlNXTnEQOwJk9iogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgD4GGuRCNwMegAAAABJRU5ErkJggg==", "point": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAYCAYAAAAcYhYyAAABD0lEQVR42mNkQAM8fFL/GYgAXz49Y4SxGXFp1jDwgLNvXNiB1yAWfAbg0owOGEnxAi6XMDFQAbDgknixoQmnJomAOpSAZSLVAGyAiVyNWA3B53R8fIwwIdc1BF2CbjA2i1hg8S0RUPcfl0ta6qbB2TVNWdgTG3qCIyV6UVKsrHk0XPDxyaVEZTy8YSJrHs0gax7N8PLWeoaXNVwQfGs9g6x5NNYswoTuCoqTPcwb+AyVNY9meHxy6X8MQ05XqkO5TZiJKW4pVoNg4HSlOu4MyMDAwKBkU4nCF1I0RuHDLMcoT5BteXf/LIYh2GIOJZ1wi2lgddHXVzcYuMU0GL6+uoE7iokxgOrFI7prqFI8AgCsEHN7EhyEewAAAABJRU5ErkJggg=="};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let game=null,code=null,role=null,cur=null,poll=null,cfg={needPass:false,ready:true};
+const MEM={};const store={get(k){if(k in MEM)return MEM[k];try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+async function api(path,body){
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(j.error||'http');e.code=j.error||'http';e.status=r.status;throw e}
+  return j;
+}
+function view(h){if(poll){clearInterval(poll);poll=null}app.innerHTML='<div class="brand">8bit.science · 2 ทางเลือก</div>'+h;window.scrollTo(0,0);}
+function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
+function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
+function link(c){return location.origin+location.pathname+'?g='+c}
+
+/* ---------- home ---------- */
+function home(msg){
+  setUrl(null);
+  view(`<h1>รู้ใจกันแค่ไหน?</h1>
+  <p class="muted" style="text-align:center">เกม 2 ทางเลือกที่ทำจากเรื่องของ <b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที ส่งให้อีกคนเล่นแล้วมาเทียบกัน</p>
+  ${sprites(['mascot','woman'])}
+  <div class="topics">
+    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b><small>รู้ว่าเขาคิดยังไงกับเรื่องที่เราเจออยู่จริง</small></span></button>
+    <button class="topic px" disabled><span class="ic">$</span><span><b>หุ้นส่วนธุรกิจ</b><small>เร็ว ๆ นี้</small></span></button>
+    <button class="topic px" disabled><span class="ic">★</span><span><b>เพื่อนสนิท</b><small>เร็ว ๆ นี้</small></span></button>
+  </div>
+  <div class="panel px"><label for="join">มีรหัสเกมจากอีกคนแล้ว?</label>
+    <div class="row"><input type="text" id="join" maxlength="6" placeholder="เช่น K7Q2MX" autocapitalize="characters" style="font-family:var(--px);letter-spacing:.15em">
+    <button class="btn alt px" id="joinBtn" style="flex:0 0 auto;width:auto">เล่นเลย</button></div>
+    ${msg?`<div class="err">${esc(msg)}</div>`:''}
+  </div>
+  <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`);
+  $('#t-love').onclick=form;
+  $('#joinBtn').onclick=()=>{const c=$('#join').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))openGame(c);};
+}
+
+/* ---------- form ---------- */
+const FIELDS=[
+ ['me','ชื่อคุณ','','text'],['you','ชื่อแฟน / คนคุย','','text'],
+ ['nick','ชื่อเรียกที่ใช้กัน','เช่น ตัวเอง, หมูอ้วน','text'],
+ ['stage','ตอนนี้เป็นอะไรกัน','คนคุย, แฟน 2 ปี, แต่งงานแล้ว','text'],
+ ['problem','ปัญหาที่เจออยู่ตอนนี้','','area'],
+ ['fix','เรื่องที่อยากปรับให้ดีขึ้น','','area'],
+ ['habit','นิสัยของเขา','','area'],
+ ['solve','เวลามีปัญหา เขามักจะทำยังไง','','area'],
+];
+const EX={me:'มิ้นท์',you:'บอส',nick:'ตัวเอง',stage:'แฟนกัน 2 ปี',problem:'บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อย',fix:'อยากมีเวลาเดตกันอาทิตย์ละครั้ง และคุยกันตรง ๆ มากขึ้น',habit:'ใจดี ขี้เกรงใจ แต่เก็บความรู้สึก ไม่ค่อยพูดเวลาไม่พอใจ',solve:'เงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'};
+let draft={};
+function form(errMsg){
+  view(`<h2>เล่าเรื่องของคุณสองคนหน่อย</h2>
+  <p class="muted">ยิ่งเล่าละเอียด คำถามยิ่งตรงกับชีวิตจริง อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้ เขาจะเห็นแค่คำถาม</p>
+  <form class="panel px" id="f" novalidate>
+   ${FIELDS.map(([k,l,ph,t])=>`<div class="field"><label for="f-${k}">${l}</label>${t==='area'?`<textarea id="f-${k}" maxlength="600" placeholder="${esc(ph)}">${esc(draft[k])}</textarea>`:`<input type="text" id="f-${k}" maxlength="60" placeholder="${esc(ph)}" value="${esc(draft[k])}">`}</div>`).join('')}
+   ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
+   <label class="consent"><input type="checkbox" id="f-ok"><span>ยินยอมให้ส่งข้อมูลนี้ให้ AI ตั้งคำถาม เราไม่เก็บสิ่งที่คุณพิมพ์ในฟอร์มนี้ เก็บแค่ชื่อ คำถาม และคำตอบ เพื่อเทียบผล แล้วลบทิ้งใน 30 วัน</span></label>
+   <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
+   <button class="btn px" type="submit">สร้างเกมของเรา</button>
+   <button class="btn ghost" type="button" id="ex">ใส่ข้อมูลตัวอย่าง (มิ้นท์ กับ บอส)</button>
+  </form>
+  <button class="btn ghost" id="back">← กลับ</button>`);
+  $('#back').onclick=()=>home();
+  $('#ex').onclick=()=>{for(const k in EX)$('#f-'+k).value=EX[k];};
+  $('#f').onsubmit=e=>{e.preventDefault();
+    const d={};FIELDS.forEach(([k])=>d[k]=$('#f-'+k).value.trim());draft=d;
+    const err=$('#ferr');
+    if(!d.me||!d.you||!d.problem){err.textContent='กรอกชื่อทั้งสองคน และปัญหาที่เจออยู่ก่อนนะ';err.hidden=false;return}
+    if(!$('#f-ok').checked){err.textContent='ติ๊กยินยอมก่อนนะ';err.hidden=false;return}
+    const pass=cfg.needPass?$('#f-pass').value.trim():undefined;if(pass)store.set('pass',pass);
+    generate(d,pass);
+  };
+}
+function errText(e){const c=e&&e.code;
+  if(c==='need_pass')return 'รหัสทดลองเล่นไม่ถูก';
+  if(c==='limit')return 'วันนี้สร้างเกมครบจำนวนแล้ว พรุ่งนี้มาใหม่นะ';
+  if(c==='busy')return 'ตอนนี้คนใช้เยอะ รอสักครู่แล้วลองใหม่';
+  if(c==='not_ready')return 'เว็บยังตั้งค่าไม่เสร็จ';
+  if(c==='refused')return 'AI ตั้งคำถามจากข้อมูลนี้ไม่ได้ ลองเล่าใหม่อีกแบบนะ';
+  return 'สร้างไม่สำเร็จ ลองอีกครั้ง';}
+async function generate(d,pass){
+  view(`<div class="loading"><img src="${SP.point}" alt=""><h2>กำลังตั้งคำถามจากเรื่องของ ${esc(d.me)} กับ ${esc(d.you)}...</h2><p class="muted">ใช้เวลาประมาณครึ่งนาทีถึง 1 นาที อย่าเพิ่งปิดหน้านี้นะ</p></div>`);
+  try{
+    const r=await api('/api/create',{form:d,consent:true,pass});
+    code=r.code;game=r.game;draft={};
+    store.set('role-'+code,'p1');setUrl(code);
+    play('p1');
+  }catch(e){form(errText(e))}
+}
+
+/* ---------- play ---------- */
+function play(r){
+  role=r;cur={i:0,picks:game.questions.map(()=>({c:null,r:[],other:''}))};
+  const name=r==='p1'?game.p1name:game.p2name;
+  view(`<h1>${esc(game.title)}</h1>
+  ${sprites(r==='p1'?['mascot']:['woman'])}
+  <p class="muted" style="text-align:center">สวัสดี ${esc(name)}<br>ตอบ ${game.questions.length} ข้อตามใจตัวเองจริง ๆ ไม่มีถูกผิด<br>${r==='p2'?esc(game.p1name)+' ตอบไว้แล้ว ตอบเสร็จจะได้เห็นผลเทียบกันทันที':'ตอบเสร็จแล้วส่งให้ '+esc(game.p2name)+' ตอบต่อ'}</p>
+  <button class="btn px" id="go">เริ่มเลย</button>`);
+  $('#go').onclick=()=>q();
+}
+function q(){
+  const i=cur.i,Q=game.questions[i],P=cur.picks[i],n=game.questions.length;
+  const reasons=P.c?(P.c==='A'?Q.ra:Q.rb):[];
+  view(`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i+1}"><i style="width:${(i+1)/n*100}%"></i></div>
+  <div class="qnum">ข้อ ${i+1}/${n}</div>
+  <h2>${esc(Q.q)}</h2>
+  <button class="opt a px ${P.c==='A'?'on':P.c?'dim':''}" id="oa"><span class="l">A</span><span>${esc(Q.a)}</span></button>
+  <button class="opt b px ${P.c==='B'?'on':P.c?'dim':''}" id="ob"><span class="l">B</span><span>${esc(Q.b)}</span></button>
+  <div class="panel px" ${P.c?'':'hidden'}>
+    <label>เพราะ... <small>(ติ๊กได้หลายข้อ)</small></label>
+    <div class="chips">${reasons.map((t,j)=>`<button class="chip ${P.r.includes(j)?'on':''}" data-j="${j}" aria-pressed="${P.r.includes(j)}"><span class="bx">${P.r.includes(j)?'✓':''}</span>${esc(t)}</button>`).join('')}</div>
+    <div class="field"><label for="oth">เหตุผลอื่นของฉัน <small>(ไม่ใส่ก็ได้)</small></label><input type="text" id="oth" maxlength="120" value="${esc(P.other)}"></div>
+  </div>
+  <div class="row">${i>0?'<button class="btn alt px" id="prev">ย้อนกลับ</button>':''}<button class="btn px" id="next" ${P.c?'':'disabled'}>${i===n-1?'ส่งคำตอบ':'ข้อต่อไป'}</button></div>`);
+  const keep=()=>{const o=$('#oth');if(o)P.other=o.value.trim()};
+  const pick=c=>{keep();if(P.c!==c){P.c=c;P.r=[]}q()};
+  $('#oa').onclick=()=>pick('A');$('#ob').onclick=()=>pick('B');
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{keep();const j=+b.dataset.j;P.r=P.r.includes(j)?P.r.filter(x=>x!==j):[...P.r,j];q()});
+  if($('#prev'))$('#prev').onclick=()=>{keep();cur.i--;q()};
+  $('#next').onclick=()=>{keep();if(i<n-1){cur.i++;q()}else submit()};
+}
+async function submit(){
+  view(`<div class="loading"><img src="${SP.happy}" alt=""><h2>กำลังบันทึกคำตอบ...</h2><p class="muted">ถ้าอีกคนตอบครบแล้ว AI จะสรุปผลให้ด้วย รอแป๊บนะ</p></div>`);
+  try{await api('/api/answer',{code,role,picks:cur.picks})}
+  catch(e){if(e.code!=='already_answered'){view(`<div class="err">บันทึกไม่สำเร็จ ลองอีกครั้ง</div><button class="btn px" id="b">ลองใหม่</button>`);$('#b').onclick=submit;return}}
+  store.set('done-'+code+'-'+role,'1');
+  openGame(code);
+}
+
+/* ---------- open / route ---------- */
+async function openGame(c){
+  code=c;setUrl(c);
+  view(`<div class="loading"><img src="${SP.mascot}" alt=""><h2>กำลังเปิดเกม...</h2></div>`);
+  let s;try{s=await api('/api/game?code='+c)}catch(e){home(e.code==='not_found'?'ไม่เจอเกมรหัสนี้ (เกมจะถูกลบหลัง 30 วัน)':'เปิดเกมไม่ได้ ลองใหม่อีกครั้ง');return}
+  game=s.game;
+  if(s.answers){results(s);return}
+  const mine=store.get('role-'+c);
+  if(mine==='p1'&&s.done.p1){share();return}
+  if(mine==='p1'&&!s.done.p1){play('p1');return}
+  if(!s.done.p1){home(game.p1name+' ยังตอบไม่เสร็จ รอแป๊บแล้วลองใหม่นะ');return}
+  store.set('role-'+c,'p2');
+  if(!s.done.p2)play('p2');else share();
+}
+function share(){
+  const url=link(code);
+  const msg=`${game.p1name} ส่งเกม "${game.title}" มาให้ ลองตอบดูว่าเราคิดตรงกันไหม ${url}`;
+  const other=role==='p2'||store.get('role-'+code)==='p2'?game.p1name:game.p2name;
+  view(`<h1>ตอบครบแล้ว!</h1>${sprites(['happy'])}
+  <div class="panel px"><p><b>ส่งให้ ${esc(other)} ตอบต่อ</b></p>
+  <a class="btn px" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
+  <button class="btn alt px" id="cp">คัดลอกลิงก์</button>
+  <p class="muted" style="color:var(--brown);text-align:center">หรือบอกรหัสเกมนี้ให้กรอกในหน้าแรก</p>
+  <div class="code" id="cd">${esc(code)}</div></div>
+  <p class="note" id="st">พอ ${esc(other)} ตอบเสร็จ หน้านี้จะเปลี่ยนเป็นผลเทียบให้เอง</p>
+  <button class="btn ghost" id="h">กลับหน้าแรก</button>`);
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
+  $('#h').onclick=()=>home();
+  poll=setInterval(async()=>{if(document.hidden)return;try{const s=await api('/api/game?code='+code);if(s.answers)results(s)}catch(e){}},6000);
+}
+
+/* ---------- results ---------- */
+function results(s){
+  const a=s.answers,Qs=game.questions;let same=0;
+  const rows=Qs.map((Q,i)=>{const x=a.p1[i]||{},y=a.p2[i]||{};const eq=x.c&&x.c===y.c;if(eq)same++;
+    const why=p=>{const rs=(p.c==='A'?Q.ra:Q.rb)||[];const t=(p.r||[]).map(j=>rs[j]).filter(Boolean);if(p.other)t.push(p.other);return t.length?t.map(esc).join(', '):'-'};
+    const opt=p=>p.c?`${p.c}: ${esc(p.c==='A'?Q.a:Q.b)}`:'-';
+    return `<div class="res px"><span class="tag ${eq?'same':'diff'}">${eq?'ตรงกัน':'คิดต่างกัน'}</span><b>${i+1}. ${esc(Q.q)}</b>
+    <div class="who"><div><b>${esc(game.p1name)}</b>${opt(x)}<br><span style="color:var(--brown)">เพราะ ${why(x)}</span></div><div><b>${esc(game.p2name)}</b>${opt(y)}<br><span style="color:var(--brown)">เพราะ ${why(y)}</span></div></div></div>`});
+  view(`<h1>${esc(game.title)}</h1>${sprites(['mascot','woman'])}
+  <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(game.p1name)} กับ ${esc(game.p2name)} เลือกตรงกัน</p>
+  <div class="panel px" id="sum"><b>สรุปจาก AI</b><p style="color:var(--brown)" id="sumt">กำลังสรุปว่าควรคุยกันเรื่องไหน...</p></div>
+  ${rows.join('')}
+  <button class="btn ghost" id="h">กลับหน้าแรก</button>`);
+  $('#h').onclick=()=>home();
+  if(s.summary)drawSum(s.summary);else fetchSum(0);
+}
+function drawSum(s){
+  const t=$('#sumt');if(!t)return;t.hidden=true;const el=$('#sum');
+  el.insertAdjacentHTML('beforeend',`<p><b>${esc(s.headline)}</b></p>
+  ${s.same&&s.same.length?`<p>เรื่องที่คิดเหมือนกัน</p><ul>${s.same.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${s.talk&&s.talk.length?`<p>เรื่องที่น่าคุยกันต่อ</p><ul>${s.talk.map(x=>`<li>${esc(x.topic)}<br><i>ลองถามกันว่า: ${esc(x.ask)}</i></li>`).join('')}</ul>`:''}`);
+}
+async function fetchSum(n){
+  try{const r=await api('/api/summary',{code});if(r.summary){drawSum(r.summary);return}}
+  catch(e){if(n>=2){const t=$('#sumt');if(t)t.textContent='สรุปไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง';return}}
+  setTimeout(()=>fetchSum(n+1),8000);
+}
+
+/* boot */
+(async()=>{
+  try{cfg=await api('/api/config')}catch(e){}
+  const m=new URLSearchParams(location.search).get('g');
+  if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
+})();
+</script>
+</body>
+</html>
