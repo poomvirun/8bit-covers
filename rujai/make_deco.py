@@ -47,6 +47,10 @@ ART = {
  'flowerR': ['.R.R.', 'RRYRR', '.RRR.', '..W..', '..WW.', '..W..', '..W..'],
  'mail': ['KKKKKKKKKKK', 'KIKIIIIIKIK', 'KIIKIIIKIIK', 'KIIIKRKIIIK', 'KIIIIRIIIIK', 'KIIIIIIIIIK', 'KKKKKKKKKKK'],
  'mush': ['..KKKK..', '.KRRIRK.', 'KRIRRRRK', 'KRRRRIRK', 'KKKKKKKK', '..KBBK..', '..KBBK..', '..KKKK..'],
+ 'icoStory': ['.KKKKKKKKK....', '.KIIIIIIIK....', 'KKIBBBBBIK....', '.KIIIIIIIK..K.', 'KKIBBBBIIK.KOK', '.KIIIIIIIKKOK.', 'KKIBBBIIIKOK..', '.KIIIIIIKOK...', 'KKIBBIIKWK....', '.KIIIIIKKK....', '.KKKKKKKKK....'],
+ 'icoAsk': ['..KKKKKKKKK..', '.KIIIIIIIIIK.', 'KIIIIOOOIIIIK', 'KIIIOIIIOIIIK', 'KIIIIIIIOIIIK', 'KIIIIIOOIIIIK', 'KIIIIIOIIIIIK', 'KIIIIIIIIIIIK', 'KIIIIIOIIIIIK', '.KIIIIIIIIIK.', '..KKKIKKKKK..', '....KIK......', '....KK.......'],
+ 'icoSend': ['............KK', '..........KKIK', '........KKIIK.', '......KKIIIIK.', '....KKIIIIBK..', '..KKIIIIIBBK..', 'KKIIIIIIBBK...', '.KKKKIIBBBK...', '.....KIBBK....', '.....KBBK.....', '......KK......'],
+ 'icoResult': ['.KKKKKKKKKK.', 'KYKYYYYYYKYK', 'KYKYYIYYYKYK', '.KKYYIYYYKK.', '..KYYYYYYK..', '...KYYYYK...', '....KYYK....', '.....KK.....', '....KOOK....', '...KKKKKK...', '...KOOOOK...', '...KKKKKK...'],
  'gift': ['...K.K...', '..KYKYK..', 'KKKKYKKKK', 'KOOOYOOOK', 'KKKKYKKKK', 'KOOOYOOOK', 'KOOOYOOOK', 'KKKKKKKKK'],
 }
 random.seed(8)
