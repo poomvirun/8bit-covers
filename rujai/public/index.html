@@ -169,6 +169,31 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .how-btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
 dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:20px 14px;width:min(460px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
 dialog.how::backdrop{background:rgba(12,14,26,.75)}
+dialog.how{position:fixed;overflow-y:auto}
+dialog.how[open]{animation:popin .32s cubic-bezier(.2,.8,.2,1)}
+dialog.how[open]::backdrop{animation:fadein .32s ease}
+dialog.how.closing{animation:popout .2s ease-in forwards}
+.xbtn{width:40px;height:40px;border-radius:50%;background:var(--red);border:0;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);cursor:pointer;position:relative;flex:none;padding:0}
+.xbtn::before,.xbtn::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:4px;background:var(--ivory);border-radius:1px}
+.xbtn::before{transform:translate(-50%,-50%) rotate(45deg)}.xbtn::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.xbtn:active{transform:translateY(2px);box-shadow:0 0 0 3px var(--ink),0 2px 0 3px var(--ink)}
+.xbtn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.how-x{position:sticky;top:0;float:right;margin:-6px -4px 0 8px;z-index:2}
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(12,14,26,.78);display:flex;align-items:flex-end;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) 8px 0}
+.sheet-bg[hidden]{display:none}
+.sheet{position:relative;width:min(520px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet>.wrap{background:var(--ink);border-radius:26px 26px 0 0;border-bottom:0;min-height:60dvh;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+.sheet-x{position:sticky;top:12px;float:right;margin:12px 12px -52px 0;z-index:3}
+.sheet-bg.in{animation:bgin .28s ease}.sheet-bg.in .sheet{animation:sheetup .36s cubic-bezier(.2,.8,.2,1)}
+.sheet-bg.out{animation:bgout .22s ease forwards}.sheet-bg.out .sheet{animation:sheetdown .22s cubic-bezier(.4,0,1,1) forwards}
+@keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetdown{from{transform:none}to{transform:translateY(100%)}}
+@keyframes bgin{from{background-color:rgba(12,14,26,0)}}
+@keyframes bgout{to{background-color:rgba(12,14,26,0)}}
+@keyframes popin{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes popout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px) scale(.96)}}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.sheet-bg.in,.sheet-bg.in .sheet,.sheet-bg.out,.sheet-bg.out .sheet,dialog.how[open],dialog.how.closing{animation:none}}
 dialog.how h2{color:var(--yellow);font-size:22px;margin:0 0 6px}
 dialog.how h3{color:var(--orange);font-size:18px;margin:16px 0 6px}
 dialog.how p{color:var(--beige)}
@@ -266,7 +291,8 @@ dialog.how .tl h3{color:var(--ivory);font-size:19px;margin:4px 0 2px}
 .tl-tag{color:var(--yellow)!important;font-weight:500;margin-bottom:6px}
 .tl p{font-size:15px;line-height:1.6}
 .tl-note{font-size:13px!important;color:var(--orange)!important;margin-top:6px}
-.tl-sub{margin-top:10px;background:rgba(41,69,117,.55);border-left:4px solid var(--orange);border-radius:10px;padding:10px 12px}
+.tl-sub{margin-top:14px}
+.tl-sub>b{display:block;color:var(--ivory);font-size:17px;line-height:1.3}
 .tl-sub b{color:var(--ivory)}
 .tl .ord{color:var(--yellow)}
 .fit{white-space:nowrap;display:block;overflow:hidden}
@@ -309,6 +335,7 @@ sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
 <button class="btn px" type="button" id="menu-close">ปิดเมนู</button>
 </dialog>
 <dialog class="how" id="how" aria-labelledby="how-t" tabindex="-1" autofocus>
+<button class="xbtn how-x" type="button" id="how-x" aria-label="ปิด"></button>
 <p class="how-k">HOW IT WORKS</p>
 <h2 id="how-t">เส้นทางสู่การรู้ใจกัน</h2>
 <p class="how-lead">จากเรื่องราวของคุณ สู่บทสนทนาที่คุณสองคนรอมานาน</p>
@@ -339,7 +366,8 @@ sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
 <p class="tl-foot">ข้อมูลทั้งหมดลบอัตโนมัติภายใน 30 วัน</p>
 <button class="btn px" type="button" id="how-close">เข้าใจแล้ว</button>
 </dialog>
-<div class="wrap" id="app" aria-live="polite"></div>
+<div class="wrap" id="hub"></div>
+<div class="sheet-bg" id="sheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="หน้าต่าง"><button class="xbtn sheet-x" type="button" id="sheet-x" aria-label="ปิด"></button><div class="wrap" id="app" aria-live="polite"></div></div></div>
 <script>
 const SP={"mascot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==", "woman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABB0lEQVR42mNkgAIePqn/DAwMDAZiTAyEwIVX/xi+fHrGyAjTSIwmdANI04EGBk4zCyEFO2Y1YIh5pDXg14xNE4bN6CFNjCai/SwRUIeTT1aAwRIJQc0vNjTh5LMQY1NL3TQ4u6YpizTNyBokAuoYvnx6xohV858/CxhkQu7hNAimEafNT9Yo4dQsE8LwH2YAEwMDA8OWaQqUpe0t0xQYLrz6h9fJMFfB8j4TAwMDAwtLAgMLSwJGtGBNkiwJxIX2hDl/UPgFKajKWb58esYoEVD3n5jAQo8qeDFU4iFHVCD17HiEEl3wApCHT+r/l31z/n/ZN+c/D5/U/68vTmKIIeuhyGaKiiEAPhhy0KmWTB4AAAAASUVORK5CYII=", "happy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABEElEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGov0sEVCHQqOzWfA598WGJgaJgDqcriIY2tgMRNH85dMzRmTnoIOWumkoNEoiQU8oxEQTSgqTNY+GK3h8cineDIHXz7Lm0Qyy5tEML2+tZ3hZwwXBt9YzyJpHo7iQCd1WsuP58cmleJ0McxXMdhYGBgaG05XqUKkmBoxQj0M17HSlOoNEAIGMwcDAwKBkU4nCF1I0xp+fkf3/7v5ZDM2PTy5FjSqYAdxiGlhd8PXVDQZuMQ2Gr69uYEYVMRqpVgzBbKeoGAIADVFxkc+IL+YAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABBklEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJtvnFhiaGlrppDC110zAsYIIlNXTnEQOwJk9iogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgD4GGuRCNwMegAAAABJRU5ErkJggg==", "point": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAYCAYAAAAcYhYyAAABD0lEQVR42mNkQAM8fFL/GYgAXz49Y4SxGXFp1jDwgLNvXNiB1yAWfAbg0owOGEnxAi6XMDFQAbDgknixoQmnJomAOpSAZSLVAGyAiVyNWA3B53R8fIwwIdc1BF2CbjA2i1hg8S0RUPcfl0ta6qbB2TVNWdgTG3qCIyV6UVKsrHk0XPDxyaVEZTy8YSJrHs0gax7N8PLWeoaXNVwQfGs9g6x5NNYswoTuCoqTPcwb+AyVNY9meHxy6X8MQ05XqkO5TZiJKW4pVoNg4HSlOu4MyMDAwKBkU4nCF1I0RuHDLMcoT5BteXf/LIYh2GIOJZ1wi2lgddHXVzcYuMU0GL6+uoE7iokxgOrFI7prqFI8AgCsEHN7EhyEewAAAABJRU5ErkJggg=="};
 const $=s=>document.querySelector(s);
@@ -354,7 +382,12 @@ async function api(path,body){
   return j;
 }
 let onHub=false;
-function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT สนิทใจ กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">สนิทใจ</span></div>')+h;if(!keepScroll)window.scrollTo(0,0);}
+const hubEl=$('#hub'),sheetEl=$('#sheet'),sheetBox=sheetEl.querySelector('.sheet');let sheetT=null;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openSheet(){clearTimeout(sheetT);sheetEl.classList.remove('out');if(sheetEl.hidden){sheetEl.hidden=false;document.body.classList.add('lock');if(!RM()){sheetEl.classList.remove('in');void sheetEl.offsetWidth;sheetEl.classList.add('in')}}}
+function closeSheet(){if(sheetEl.hidden)return;const done=()=>{sheetEl.hidden=true;sheetEl.classList.remove('in','out');document.body.classList.remove('lock');app.innerHTML=''};if(RM()){done();return}sheetEl.classList.add('out');sheetT=setTimeout(done,220)}
+function hubView(h,keepScroll){if(poll){clearInterval(poll);poll=null}hubEl.innerHTML=h;closeSheet();if(!keepScroll&&sheetEl.hidden)window.scrollTo(0,0)}
+function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;openSheet();app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT สนิทใจ กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">สนิทใจ</span></div>')+h;if(!keepScroll)sheetBox.scrollTop=0;}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -405,9 +438,9 @@ function drawHub(msg,top){
   const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
   const b=(id,txt,dis,cls='')=>`<button class="btn px sbtn ${cls}" id="${id}" ${dis?'disabled':''}>${txt}</button>`;
   const seen=store.get('howSeen')==='1';
-  view(`<h1 class="logo" aria-label="8BIT สนิทใจ"><span class="e">8BIT</span><span class="k">สนิทใจ</span></h1>
+  hubView(`<h1 class="logo" aria-label="8BIT สนิทใจ"><span class="e">8BIT</span><span class="k">สนิทใจ</span></h1>
   <p class="tagline">บางเรื่องพูดยาก ให้เราช่วยพูด</p>
-  <button class="howbig ${seen?'':'new'}" type="button" id="how-big">${seen?'':'<span class="tag">เริ่มที่นี่</span>'}<span class="ico"><i class="d icoAsk" style="--s:3"></i></span><span><b>เกมนี้เล่นยังไง?</b><small>กดดูก่อนเริ่มเล่น</small></span><span class="go">›</span></button>
+  <button class="howbig ${seen?'':'new'}" type="button" id="how-big">${seen?'':'<span class="tag">เริ่มที่นี่</span>'}<span class="ico"><i class="d icoAsk" style="--s:3"></i></span><span><b>How to play?</b><small>กดดูก่อนเริ่มเล่น</small></span><span class="go">›</span></button>
   <div class="panel px pick">
     <label for="topic">จะเล่นกับใคร</label>
     <div class="sel"><select id="topic" ${has||busy?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===(has&&game.topic||topicId)?'selected':''}>${t.name}</option>`).join('')}</select></div>
@@ -422,7 +455,7 @@ function drawHub(msg,top){
   </div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
   ${has?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
-  <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,true,!top);
+  <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,!top);
   onHub=true;fitTitles();
   $('#how-big').onclick=()=>window.openHow&&openHow();
   $('#topic').onchange=e=>{if(e.target.value!==topicId){topicId=e.target.value;draft={};formState='none';consentOK=false;drawHub('',false)}};
@@ -628,8 +661,14 @@ addEventListener('resize',()=>{if(onHub)fitTitles()});try{document.fonts.ready.t
 try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'}catch(e){}
 (function(){const d=document.getElementById('how');if(!d)return;
 window.openHow=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}d.scrollTop=0;d.querySelectorAll('.fit').forEach(fitEl);store.set('howSeen','1');const hb=document.getElementById('how-big');if(hb){hb.classList.remove('new');const t=hb.querySelector('.tag');if(t)t.remove()}};
-document.getElementById('how-close').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
-d.addEventListener('click',e=>{if(e.target===d){try{d.close()}catch(_){}}});})();
+const shutH=()=>{d.classList.remove('closing');try{d.close()}catch(e){d.removeAttribute('open')}};
+const closeH=()=>{if(!d.open||d.classList.contains('closing'))return;if(RM()){shutH();return}d.classList.add('closing');setTimeout(shutH,200)};
+d.addEventListener('cancel',e=>{e.preventDefault();closeH()});
+document.getElementById('how-close').onclick=closeH;document.getElementById('how-x').onclick=closeH;
+d.addEventListener('click',e=>{if(e.target===d)closeH()});})();
+$('#sheet-x').onclick=()=>home();
+sheetEl.addEventListener('click',e=>{if(e.target===sheetEl)home()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetEl.hidden&&!document.querySelector('dialog[open]'))home()});
 (function(){const m=document.getElementById('menu');const open=()=>{try{m.showModal()}catch(e){m.setAttribute('open','')}};const shut=()=>{m.classList.remove('closing');try{m.close()}catch(e){m.removeAttribute('open')}};
 const close=()=>{if(!m.open||m.classList.contains('closing'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){shut();return}m.classList.add('closing');setTimeout(shut,220)};
 m.addEventListener('cancel',e=>{e.preventDefault();close()});
