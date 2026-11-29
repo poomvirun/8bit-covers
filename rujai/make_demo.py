@@ -8,7 +8,7 @@ head=head.replace('<title>8BIT สนิทใจ</title>','<title>8BIT สน�
 mock=r'''<script>
 // DEMO MODE: no AI, no server. Questions are samples.
 (function(){
-const D={games:{},ans:{}};
+const D={games:{}};
 const Q=(me,you)=>[
  {q:'วันหยุดยาว 3 วัน เราจะทำอะไรดี',a:'ไปเที่ยวต่างจังหวัด',b:'นอนพักอยู่บ้านด้วยกัน',ra:['อยากเปลี่ยนบรรยากาศ','อยากมีความทรงจำใหม่'],rb:['ทำงานมาเหนื่อยแล้ว','แค่อยู่ด้วยกันก็พอ']},
  {q:'มื้อเย็นวันนี้ เธอจะเลือก',a:'ร้านเดิมที่รู้ว่าอร่อย',b:'ร้านใหม่ที่ไม่เคยลอง',ra:['ไม่อยากเสี่ยง','สบายใจกว่า'],rb:['อยากลองอะไรใหม่','ตื่นเต้นดี']},
@@ -20,24 +20,36 @@ const Q=(me,you)=>[
  {q:'ถ้าอีกคนเงียบไปหลังทะเลาะ เธอจะ',a:'เข้าไปง้อก่อน',b:'รอให้เขาพร้อมแล้วมาคุยเอง',ra:['ไม่อยากให้ห่างกัน','ใครง้อก่อนก็ได้'],rb:['เคารพพื้นที่ของเขา','ง้อตอนยังโกรธไม่ได้ผล']}];
 const json=(o,s)=>new Response(JSON.stringify(o),{status:s||200,headers:{'Content-Type':'application/json'}});
 const real=window.fetch.bind(window);
+const tok=()=>Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+window.DEMO=D;
 window.fetch=async(url,opt)=>{
   const u=new URL(url,location.href);if(!u.pathname.startsWith('/api/'))return real(url,opt);
   const b=opt&&opt.body?JSON.parse(opt.body):{};
-  await new Promise(r=>setTimeout(r,u.pathname==='/api/create'?1500:300));
   if(u.pathname==='/api/config')return json({needPass:false,ready:true});
-  if(u.pathname==='/api/create'){const code='DEMO'+String(Math.floor(Math.random()*90)+10);
-    D.games[code]={title:'เกมของ'+(b.form.nick||b.form.me),p1name:b.form.me,p2name:b.form.you,questions:Q(b.form.me,b.form.you)};D.ans[code]={};return json({code,game:D.games[code]})}
-  if(u.pathname==='/api/game'){const c=u.searchParams.get('code');const g=D.games[c];if(!g)return json({error:'not_found'},404);const a=D.ans[c];const both=a.p1&&a.p2;
-    return json({game:g,done:{p1:!!a.p1,p2:!!a.p2},answers:both?a:null,summary:both?{headline:'ตัวอย่างสรุป: สองคนคิดคล้ายกันเรื่องเวลาพัก แต่ต่างกันเรื่องวิธีจัดการตอนไม่พอใจ',same:['อยากมีเวลาอยู่ด้วยกันแบบสบาย ๆ'],talk:[{topic:'เวลาไม่พอใจ ใครอยากพูดเลย ใครอยากรอ',ask:'ถ้าเราไม่พอใจกัน อยากให้อีกคนทำยังไงก่อน'},{topic:'วันเดต',ask:'อาทิตย์นี้ว่างวันไหนบ้าง'}]}:null})}
-  if(u.pathname==='/api/answer'){D.ans[b.code][b.role]=b.picks;return json({ok:true})}
-  if(u.pathname==='/api/summary')return json({pending:true},202);
+  await new Promise(r=>setTimeout(r,b.action==='kit'?1800:250));
+  if(b.action==='create'){const code='DEMO'+String(Math.floor(Math.random()*90)+10);
+    D.games[code]={topic:b.topic,names:{a:b.nameA,b:b.nameB},keyA:tok(),keyB:null,claim:tok(),info:{},ans:{},game:null};return json({code,key:D.games[code].keyA,claim:D.games[code].claim})}
+  const g=D.games[b.code];if(!g)return json({error:'not_found'},404);
+  if(b.action==='claim'){if(g.keyB||b.claim!==g.claim)return json({error:'used'},409);g.keyB=tok();return json({key:g.keyB})}
+  const role=b.key===g.keyA?'a':g.keyB&&b.key===g.keyB?'b':null;if(!role)return json({error:'key'},403);
+  const both=!!(g.ans.a&&g.ans.b);
+  const S={headline:'ตัวอย่างสรุป: สองคนคิดคล้ายกันเรื่องเวลาพัก แต่ต่างกันเรื่องวิธีจัดการตอนไม่พอใจ',same:['อยากมีเวลาอยู่ด้วยกันแบบสบาย ๆ'],talk:[{topic:'เวลาไม่พอใจ ใครอยากพูดเลย ใครอยากรอ',ask:'ถ้าเราไม่พอใจกัน อยากให้อีกคนทำยังไงก่อน'},{topic:'วันเดต',ask:'อาทิตย์นี้ว่างวันไหนบ้าง'}],ideas:['ตกลงกันว่าถ้าไม่พอใจ ขอเวลาพักได้ 1 ชั่วโมง แล้วค่อยกลับมาคุย','ล็อกวันเดตไว้เดือนละ 2 ครั้ง ที่เหลือแล้วแต่ว่าง']};
+  if(b.action==='status')return json({role,topic:g.topic,names:g.names,claimed:!!g.keyB,info:{a:!!g.info.a,b:!!g.info.b},kit:!!g.game,kitBusy:false,done:{a:!!g.ans.a,b:!!g.ans.b},mine:g.game?null:g.info[role]||null,game:g.game,answers:both?g.ans:null,summary:both?S:null});
+  if(b.action==='relink'){if(g.info.b)return json({error:'b_done'},409);g.keyB=null;g.claim=tok();return json({claim:g.claim})}
+  if(b.action==='info'){if(g.game)return json({error:'locked'},409);g.info[role]=b.form;return json({ok:true})}
+  if(b.action==='kit'){g.game={title:'เกมของ'+g.names.a+'กับ'+g.names.b,questions:Q()};return json({ok:true})}
+  if(b.action==='answer'){if(g.ans[role])return json({error:'already_answered'},409);g.ans[role]=b.picks;return json({ok:true})}
+  if(b.action==='summary')return json({summary:S});
   return json({error:'x'},404)};
 })();
 </script>
 <div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: คำถามเป็นตัวอย่าง ไม่ได้ตั้งจากเรื่องของคุณจริง</div>
 '''
 # demo helper: let one person also answer as the partner (button under step 5 while waiting)
-mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{const w=document.getElementById('s5w');if(!w||!game)return;const b=document.createElement('button');b.className='btn ghost';b.style.cssText='padding:2px 0;font-size:13px;text-align:left';b.textContent='(ตัวอย่าง) ลองตอบแทน '+game.p2name;b.onclick=()=>{store.set('role-'+code,'p2');play('p2')};w.after(b)};
+mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{if(!R||!code)return;const g=DEMO.games[code];if(!g)return;const box=document.querySelector('.steps2');if(!box)return;
+ const b=document.createElement('button');b.className='btn ghost';b.style.cssText='font-size:14px;color:var(--yellow)';
+ b.textContent='(ตัวอย่าง) สลับไปเป็น '+(R.role==='a'?g.names.b:g.names.a);
+ b.onclick=()=>{if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;home()};box.after(b)};
 })();
 </script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')

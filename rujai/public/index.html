@@ -265,6 +265,22 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 .sbtn{width:auto!important;font-size:14px!important;padding:8px 12px!important;white-space:nowrap;margin:3px 3px 8px!important}
 .badge{align-self:flex-start;font-size:12px;font-weight:600;color:#fff;padding:1px 10px;border-radius:999px}
 .badge.ok{background:#2E9E5B}.badge.no{background:var(--red)}
+.poke{grid-area:b;grid-row:1/3;justify-self:end;align-self:center;font:600 15px var(--th);color:#fff;background:#2E9E5B;border:0;border-radius:12px;padding:8px 12px;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px #1B6B3C,0 5px 0 6px var(--ink);text-shadow:1px 1px 0 #1B6B3C;animation:pokebob 1.1s steps(2,jump-none) infinite;margin:0 3px 6px 0}
+.poke:active{animation:none;transform:translateY(4px);box-shadow:0 0 0 3px var(--ink),0 1px 0 3px #1B6B3C,0 1px 0 6px var(--ink)}
+.poke:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.poke:disabled{background:#9AA79F;box-shadow:0 0 0 3px var(--ink),0 5px 0 3px #6E7A72,0 5px 0 6px var(--ink);text-shadow:none;animation:none;cursor:default}
+@keyframes pokebob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+.qrows{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:8px}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ivory);border-radius:10px;padding:8px 6px 8px 10px;font-size:15px;font-weight:600;color:var(--ink)}
+.qrow .poke{animation-duration:1.1s;margin:0 4px 4px 0;font-size:14px;padding:6px 10px}
+.qrow .badge{align-self:center}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.names .field{margin:0}.names input{width:100%;box-sizing:border-box}
+.editb{grid-area:b;grid-row:1/3;justify-self:end;align-self:center;font:600 14px var(--th);color:var(--navy);background:transparent;border:2px solid var(--navy);border-radius:10px;padding:5px 12px;cursor:pointer;margin-right:3px}
+.editb:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.youare{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--brown)}
+.st .stx small{font-size:13px;color:var(--brown);line-height:1.35}
+@media (prefers-reduced-motion:reduce){.poke{animation:none}}
 .busy{font-size:13px;color:var(--navy);font-weight:500}
 .busy i{font-style:normal;animation:dot 1.2s infinite}.busy i:nth-child(2){animation-delay:.2s}.busy i:nth-child(3){animation-delay:.4s}
 @keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
@@ -341,26 +357,25 @@ sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
 <p class="how-lead">จากเรื่องราวของคุณ สู่บทสนทนาที่คุณสองคนรอมานาน</p>
 <ol class="tl">
 <li><span class="ico"><i class="d icoStory" style="--s:2.4"></i></span><div>
-<h3 class="fit">เล่าเรื่องของคุณ</h3>
-<p class="tl-tag">ทุกความสัมพันธ์มีเรื่องราวเป็นของตัวเอง</p>
-<p>เล่าในแบบของคุณได้เลย ทั้งจุดเริ่มต้นของความสัมพันธ์ เรื่องที่ยังค้างอยู่ในใจ สิ่งที่รู้สึกว่ายาก สิ่งที่อยากให้ดีขึ้น หรือคำถามที่อยากรู้คำตอบจากอีกฝ่าย ยิ่งเล่าละเอียด คำถามที่ได้ยิ่งตรงใจ</p>
-<p class="tl-note">เรื่องที่คุณเล่าเป็นความลับ อีกฝ่ายจะไม่ได้เห็น</p>
+<h3 class="fit">รู้จักคุณสองคน</h3>
+<p class="tl-tag fit">ต่างคนต่างเล่า ในมุมของตัวเอง</p>
+<p>ใส่ชื่อเล่นของคุณ (A) กับอีกคน (B) แล้วเล่าเรื่องในมุมของคุณ ทั้งเรื่องที่ค้างอยู่ในใจ สิ่งที่อยากให้ดีขึ้น หรือคำถามที่อยากรู้คำตอบ จากนั้นส่งลิงก์ให้อีกคนเล่าในมุมของเขาบ้าง</p>
+<p class="tl-note">สิ่งที่แต่ละคนกรอก เปิดได้เฉพาะในเครื่องของคนนั้นเท่านั้น</p>
 </div></li>
 <li><span class="ico"><i class="d icoAsk" style="--s:2.4"></i></span><div>
-<h3 class="fit">รับคำถามและตอบคำถาม</h3>
+<h3 class="fit">กดรับ Question Kit</h3>
 <p class="tl-tag fit">คำถามที่ออกแบบมาเพื่อคุณสองคนเท่านั้น</p>
-<p>เราร้อยเรียงเรื่องราวของคุณเป็นสถานการณ์ 2 ทางเลือก 8 ข้อ ที่สะท้อนชีวิตจริงของคุณสองคน ไม่มีคู่ไหนได้คำถามชุดเดียวกัน</p>
-<div class="tl-sub"><b class="fit">ตอบคำถามในมุมมองของคุณ<sup class="ord">(1)</sup></b><p class="tl-tag fit">ตาของคุณ</p><p>คุณได้ตอบเป็นคนแรก เลือกทางที่ตรงกับใจที่สุด พร้อมบอกเหตุผล ไม่มีคำตอบไหนถูกหรือผิด</p></div>
+<p>เราร้อยเรียงเรื่องราวจากทั้งสองมุม เป็นสถานการณ์ 2 ทางเลือก 8 ข้อ ทั้งเรื่องที่คิดตรงกัน และเรื่องที่มองต่างกัน ไม่มีคู่ไหนได้คำถามชุดเดียวกัน</p>
 </div></li>
 <li><span class="ico"><i class="d icoSend" style="--s:2.4"></i></span><div>
-<h3 class="fit">ส่งลิงก์ให้อีกคนตอบคำถาม<sup class="ord">(2)</sup></h3>
-<p class="tl-tag">ถึงตาของอีกฝ่าย</p>
-<p>ส่งลิงก์ทาง LINE หรือแชทไหนก็ได้ อีกฝ่ายจะได้ตอบคำถามชุดเดียวกัน โดยไม่เห็นคำตอบของคุณ ไม่ต้องสมัครสมาชิก และไม่มีค่าใช้จ่ายสำหรับอีกฝ่าย</p>
+<h3 class="fit">ต่างคนต่างตอบ</h3>
+<p class="tl-tag fit">ตาของคุณ และตาของอีกฝ่าย</p>
+<p>แต่ละคนเปิดคำถามของตัวเองในเครื่องตัวเอง เห็นว่าอีกคนตอบเสร็จหรือยัง แต่ไม่เห็นคำตอบจนกว่าจะตอบครบทั้งคู่ อีกฝ่ายไม่ต้องสมัครสมาชิก และไม่มีค่าใช้จ่าย</p>
 </div></li>
 <li><span class="ico"><i class="d icoResult" style="--s:2.4"></i></span><div>
 <h3>ดูผลลัพธ์และข้อเสนอแนะ</h3>
 <p class="tl-tag">เห็นใจกันชัดขึ้น ในทุกคำตอบ</p>
-<p>เมื่อตอบครบทั้งสองคน คำตอบจะเปิดพร้อมกัน เทียบกันทีละข้อว่าตรงกันหรือต่างกันเพราะอะไร พร้อมบทสรุปและหัวข้อชวนคุย ให้บทสนทนาที่สำคัญเริ่มต้นได้ง่ายขึ้น</p>
+<p>คำตอบของทั้งสองคนเปิดพร้อมกัน เทียบทีละข้อว่าตรงกันหรือต่างกันเพราะอะไร พร้อมบทสรุป หัวข้อชวนคุย และทางที่น่าจะโอเคทั้งคู่</p>
 </div></li>
 </ol>
 <p class="tl-foot">ข้อมูลทั้งหมดลบอัตโนมัติภายใน 30 วัน</p>
@@ -389,90 +404,127 @@ function closeSheet(){if(sheetEl.hidden)return;const done=()=>{sheetEl.hidden=tr
 function hubView(h,keepScroll){if(poll){clearInterval(poll);poll=null}hubEl.innerHTML=h;closeSheet();if(!keepScroll&&sheetEl.hidden)window.scrollTo(0,0)}
 function view(h,nobrand,keepScroll){if(poll){clearInterval(poll);poll=null}onHub=false;openSheet();app.innerHTML=(nobrand?'':'<div class="logo mini" role="button" tabindex="0" aria-label="8BIT สนิทใจ กลับหน้าแรก" onclick="home()" onkeydown="if(event.key===\'Enter\')home()"><span class="e">8BIT</span><span class="k">สนิทใจ</span></div>')+h;if(!keepScroll)sheetBox.scrollTop=0;}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
-function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
-function link(c){return location.origin+location.pathname+'?g='+c}
+
+/* ---------- room state ---------- */
+// A = the person who opened the site, B = the person who gets a link. Each has a secret key stored only on their own device.
+let R=null,busy=false,genErr='',passVal,lastS='';
+const curCode=()=>store.get('cur')||'';
+const keyOf=c=>store.get('k-'+c)||'';
+const room=(action,extra)=>api('/api/room',Object.assign({action,code,key:keyOf(code)},extra||{}));
+function setUrl(){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function bLink(){return location.origin+location.pathname+'?g='+code+'&c='+encodeURIComponent(store.get('claim-'+code)||'')}
+let pre={topic:'love',a:'',b:''};try{const p=JSON.parse(store.get('pre')||'null');if(p)pre=Object.assign(pre,p)}catch(e){}
+const savePre=()=>store.set('pre',JSON.stringify(pre));
+const nameOf=x=>R?R.names[x]:pre[x];
 
 /* ---------- my games (this device only) ---------- */
 function myList(){try{return JSON.parse(store.get('mygames')||'[]')}catch(e){return []}}
-function remember(){const r=store.get('role-'+code)||'p2';const other=r==='p1'?game.p2name:game.p1name;
-  const l=myList().filter(g=>g.code!==code);l.unshift({code,title:game.title,other,t:Date.now()});store.set('mygames',JSON.stringify(l.slice(0,20)));}
-function myGames(){setUrl(null);const l=myList();
+function remember(){if(!R)return;const other=R.names[R.role==='a'?'b':'a'];
+  const l=myList().filter(g=>g.code!==code);l.unshift({code,title:'เล่นกับ '+other,other,t:Date.now()});store.set('mygames',JSON.stringify(l.slice(0,20)));}
+function myGames(){setUrl();const l=myList().filter(g=>keyOf(g.code));
   view(`<h2>เกมของฉัน</h2>
-  ${l.length?l.map(g=>`<button class="topic px" data-c="${esc(g.code)}"><span class="ic">♥</span><span><b>${esc(g.title)}</b><small>เล่นกับ ${esc(g.other)} · ${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span></button>`).join(''):'<p class="muted">ยังไม่มีเกมในเครื่องนี้</p>'}
-  <p class="note">เกมจะจำไว้ในเครื่องที่ใช้เล่นเท่านั้น และถูกลบเองใน 30 วัน ถ้าเปลี่ยนเครื่อง ให้กดลิงก์เกมเดิมจากแชท</p>
+  ${l.length?l.map(g=>`<button class="topic px" data-c="${esc(g.code)}"><span class="ic">♥</span><span><b>เล่นกับ ${esc(g.other)}</b><small>${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span></button>`).join(''):'<p class="muted">ยังไม่มีเกมในเครื่องนี้</p>'}
+  <p class="note">เกมจะเปิดได้เฉพาะในเครื่องที่ใช้เล่นเท่านั้น และถูกลบเองใน 30 วัน</p>
   <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openGame(b.dataset.c));$('#h').onclick=()=>home();}
 const FAQ=[
- ['อีกคนจะเห็นสิ่งที่ฉันกรอกไหม','ไม่เห็น เขาเห็นแค่คำถามที่ตั้งจากเรื่องของคุณ'],
- ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไปแล้วเล่นได้เลย'],
+ ['อีกคนจะเห็นสิ่งที่ฉันกรอกไหม','ไม่เห็น สิ่งที่แต่ละคนกรอกเปิดได้เฉพาะในเครื่องของคนนั้นเท่านั้น'],
+ ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไป แล้วกรอกและตอบได้เลย'],
  ['ใช้เวลานานไหม','กรอกข้อมูลประมาณ 3 นาที ตอบ 8 ข้อประมาณ 5 นาที'],
  ['จะเห็นคำตอบของอีกคนเมื่อไหร่','เมื่อตอบครบทั้งสองคน ไม่มีใครแอบดูคำตอบก่อนได้'],
- ['ลิงก์เกมหาย ทำยังไง','เปิดเมนู แล้วกด "เกมของฉัน" ในเครื่องเดิม หรือขอลิงก์จากอีกคน'],
- ['ข้อมูลเก็บไว้นานแค่ไหน','เก็บแค่ชื่อ คำถาม และคำตอบ แล้วลบเองใน 30 วัน'],
+ ['อีกคนเปิดลิงก์แล้วขึ้นว่าลิงก์ถูกใช้แล้ว','ลิงก์ของแต่ละคนเปิดได้แค่เครื่องเดียว ถ้าอีกคนยังไม่ได้กรอก ให้กด "สร้างลิงก์ใหม่" ในหน้าส่งลิงก์ แล้วส่งให้อีกครั้ง'],
+ ['ข้อมูลเก็บไว้นานแค่ไหน','ลบเองทั้งหมดภายใน 30 วัน'],
 ];
-function faq(){setUrl(null);
+function faq(){setUrl();
   view(`<h2>คำถามที่พบบ่อย</h2>
   <div class="faq">${FAQ.map(([q,a])=>`<details class="panel px"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
   <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);$('#h').onclick=()=>home();}
 
 /* ---------- home = step list ---------- */
-let formState='none',busy=false,genErr='',hubS=null,consentOK=false,passVal;
-const curCode=()=>store.get('cur')||'';
 function home(msg){
-  setUrl(null);
+  setUrl();
   const c=curCode();
-  if(c){if(code!==c){code=c;hubS=null}refreshHub()}
+  if(c&&keyOf(c)){if(code!==c){code=c;R=null}refresh()}else{code=null;R=null}
   drawHub(msg,true);
 }
-async function refreshHub(){
-  const c=curCode();if(!c)return;
-  try{const s=await api('/api/game?code='+c);if(c!==curCode())return;hubS=s;game=s.game;code=c}
-  catch(e){if(e.code==='not_found'){store.set('cur','');hubS=null;game=null;code=null}}
-  if(onHub)drawHub('',false);
+async function refresh(){
+  const c=code;if(!c)return;
+  try{const s=await room('status');if(c!==code)return;R=s;remember()}
+  catch(e){if(e.code==='not_found'||e.code==='key'){if(curCode()===c)store.set('cur','');R=null;code=null}}
+  if(onHub){const j=JSON.stringify(R);if(j!==lastS)drawHub('',false)}
 }
 function badge(ok,txt){return `<span class="badge ${ok?'ok':'no'}">${txt||(ok?'เสร็จแล้ว':'ยังไม่เสร็จ')}</span>`}
+const poke=(id,txt,dis)=>`<button class="poke px" id="${id}" ${dis?'disabled':''}>${txt||'จิ้มเลย'}</button>`;
 function drawHub(msg,top){
-  const T=TOPICS[topicId];const has=!!(curCode()&&hubS);
-  const d1=formState==='done'||has, d2=has, d3=has&&hubS.done.p1, d4=has&&store.get('sent-'+code)==='1', d5=has&&hubS.done.p1&&hubS.done.p2;
-  const other=has?game.p2name:(draft.you||'');
-  const row=(n,title,sub,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${sub?`<small>${sub}</small>`:''}${st||''}${extra}</div>${btn}</div>`;
-  const b=(id,txt,dis,cls='')=>`<button class="btn px sbtn ${cls}" id="${id}" ${dis?'disabled':''}>${txt}</button>`;
+  lastS=JSON.stringify(R);
+  const has=!!R,me=has?R.role:'a',topic=has?R.topic:pre.topic;
+  const nm=x=>nameOf(x)?esc(nameOf(x)):x.toUpperCase();
+  const iA=has&&R.info.a,iB=has&&R.info.b,kit=has&&R.kit,dA=has&&R.done.a,dB=has&&R.done.b,both=dA&&dB;
+  const working=busy||(has&&R.kitBusy);
+  const row=(n,title,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${st||''}${extra}</div>${btn||''}</div>`;
+  const edit=id=>`<button class="editb" id="${id}">แก้ไข</button>`;
   const seen=store.get('howSeen')==='1';
+  // row 1: A tells their side
+  const r1=row(1,`รู้จักคุณ${nm('a')}`,iA?badge(true):'',me==='a'&&!kit?(iA?edit('pa'):poke('pa')):'',false,
+    me==='b'&&!iA?`<small>รอ ${nm('a')} กรอก</small>`:'');
+  // row 2: B tells their side (A sends the link, B fills on their own device)
+  const r2=row(2,`รู้จักคุณ${nm('b')}`,iB?badge(true):'',me==='b'?(!kit?(iB?edit('pb'):poke('pb')):''):(iB?'':poke('pb')),false,
+    me==='a'&&!iB?`<small>${has&&R.claimed?nm('b')+' เปิดลิงก์แล้ว รอกรอก':'ส่งลิงก์ให้ '+nm('b')+' กรอกเอง'}</small>`:'');
+  // row 3: question kit, then each person's own questions
+  const ready=iA&&iB;
+  const qrow=x=>{const d=x==='a'?dA:dB;const mine=x===me;
+    return `<div class="qrow"><span>คำถามของ${nm(x)}</span>${d?badge(true):mine?poke('qa'):'<span class="badge no">ยังไม่เสร็จ</span>'}</div>`};
+  const r3=row(3,'กดรับ Question Kit',kit?badge(true):'',
+    kit?'':working?'<span class="spin" aria-hidden="true"></span>':me==='a'?poke('pk','กดรับ',!ready):'',!ready&&!kit,
+    (working?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณสองคน<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+
+    (!kit&&!working&&ready&&me==='b'?`<small>รอ ${nm('a')} กดรับ</small>`:'')+
+    (!kit&&!ready?'<small>กดได้เมื่อทั้งสองคนกรอกเสร็จ</small>':'')+
+    (genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+
+    (kit?`<div class="qrows">${qrow('a')}${qrow('b')}</div>`:''));
+  const r4=row(4,'ดูผลลัพธ์และข้อเสนอแนะ',both?badge(true,'พร้อมแล้ว'):'',`<button class="btn px sbtn" id="s5" ${both?'':'disabled'}>ดูผล</button>`,!both,
+    kit&&!both&&(me==='a'?dA:dB)?`<small>รอ ${nm(me==='a'?'b':'a')} ตอบ หน้านี้จะอัปเดตเอง</small>`:'');
   hubView(`<h1 class="logo" aria-label="8BIT สนิทใจ"><span class="e">8BIT</span><span class="k">สนิทใจ</span></h1>
   <p class="tagline">บางเรื่องพูดยาก ให้เราช่วยพูด</p>
   <button class="howbig ${seen?'':'new'}" type="button" id="how-big">${seen?'':'<span class="tag">เริ่มที่นี่</span>'}<span class="ico"><i class="d icoAsk" style="--s:3"></i></span><span><b>How to play?</b><small>กดดูก่อนเริ่มเล่น</small></span><span class="go">›</span></button>
   <div class="panel px pick">
     <label for="topic">จะเล่นกับใคร</label>
-    <div class="sel"><select id="topic" ${has||busy?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===(has&&game.topic||topicId)?'selected':''}>${t.name}</option>`).join('')}</select></div>
+    <div class="sel"><select id="topic" ${has?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===topic?'selected':''}>${t.name}</option>`).join('')}</select></div>
+    <div class="names">
+      <div class="field"><label for="nA">ชื่อเล่น A</label><input type="text" id="nA" maxlength="40" placeholder="ชื่อเล่นของคุณ" value="${esc(nameOf('a')||'')}" ${has?'disabled':''}></div>
+      <div class="field"><label for="nB">ชื่อเล่น B</label><input type="text" id="nB" maxlength="40" placeholder="ชื่อเล่นของอีกคน" value="${esc(nameOf('b')||'')}" ${has?'disabled':''}></div>
+    </div>
+    ${has?`<p class="youare">คุณคือ ${nm(me)}</p>`:''}
   </div>
-  <div class="steps2">
-  ${row(1,'เล่าเรื่องของคุณ','',d1?badge(true):formState==='open'?badge(false):'',has?'':b('s1',d1?'แก้ไข':'เล่าเรื่อง',busy,d1?'alt':''),false)}
-  ${row(2,'กดรับ Question Kit','',d2?badge(true):'',busy?'<span class="spin" aria-hidden="true"></span>':d2?'':b('s2','รับคำถาม',!d1),!d1,
-    (busy?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณ<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+(genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+'')}
-  ${row(3,'ตอบคำถามในมุมมองของคุณ<sup class="ord">(1)</sup>','',d3?badge(true):'',d3?'':b('s3','คลิกเพื่อรับคำถาม',!d2),!d2)}
-  ${row(4,`ส่งลิงก์ให้${other?' '+esc(other)+' ':'อีกคน'}ตอบคำถาม<sup class="ord">(2)</sup>`,'',d4?badge(true):'',b('s4',d4?'ส่งอีกครั้ง':'ส่งลิงก์',!d3,d4?'alt':''),!d3)}
-  ${row(5,'ดูผลลัพธ์และข้อเสนอแนะ',d4&&!d5?`<span id="s5w">รอ ${esc(other)} ตอบ หน้านี้จะอัปเดตเอง</span>`:'',d5?badge(true,'พร้อมแล้ว'):'',b('s5','ดูผล',!d5),!d5)}
-  </div>
+  <div class="steps2">${r1}${r2}${r3}${r4}</div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  ${has?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
+  ${has&&me==='a'?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,!top);
   onHub=true;fitTitles();
   $('#how-big').onclick=()=>window.openHow&&openHow();
-  $('#topic').onchange=e=>{if(e.target.value!==topicId){topicId=e.target.value;draft={};formState='none';consentOK=false;drawHub('',false)}};
-  if($('#s1'))$('#s1').onclick=()=>form();
-  if($('#s2'))$('#s2').onclick=generate;
-  if($('#s3'))$('#s3').onclick=()=>play('p1');
-  $('#s4').onclick=()=>shareView();
-  $('#s5').onclick=async()=>{try{const s=await api('/api/game?code='+code);if(s.answers)results(s)}catch(e){}};
-  if($('#reset'))$('#reset').onclick=()=>{store.set('cur','');hubS=null;game=null;code=null;draft={};formState='none';consentOK=false;genErr='';drawHub('',true)};
-  if(d3&&!d5)poll=setInterval(async()=>{if(document.hidden)return;try{const s=await api('/api/game?code='+code);if(s.done.p2){hubS=s;drawHub('',false)}}catch(e){}},7000);
+  $('#topic').onchange=e=>{pre.topic=e.target.value;savePre()};
+  $('#nA').oninput=e=>{pre.a=e.target.value;savePre()};
+  $('#nB').oninput=e=>{pre.b=e.target.value;savePre()};
+  const needNames=()=>{if(R)return false;pre.a=$('#nA').value.trim();pre.b=$('#nB').value.trim();savePre();
+    if(!pre.a||!pre.b){drawHub('ใส่ชื่อเล่น A และ B ก่อนนะ',false);const el=$(!pre.a?'#nA':'#nB');el.focus();el.scrollIntoView({block:'center'});return true}return false};
+  if($('#pa'))$('#pa').onclick=()=>{if(needNames())return;form()};
+  if($('#pb'))$('#pb').onclick=async()=>{if(me==='b'){form();return}if(needNames())return;try{await ensureRoom()}catch(e){drawHub(errText(e),false);return}shareView()};
+  if($('#pk'))$('#pk').onclick=generate;
+  if($('#qa'))$('#qa').onclick=()=>play();
+  $('#s5').onclick=async()=>{try{await refresh();if(R&&R.answers)results()}catch(e){}};
+  if($('#reset'))$('#reset').onclick=()=>{store.set('cur','');R=null;code=null;genErr='';drawHub('',true)};
+  if(has&&!both)poll=setInterval(()=>{if(!document.hidden)refresh()},6000);
   if(window.demoHook)demoHook();
 }
+async function ensureRoom(){
+  if(R)return;
+  const r=await api('/api/room',{action:'create',topic:pre.topic,nameA:pre.a,nameB:pre.b});
+  code=r.code;store.set('k-'+code,r.key);store.set('claim-'+code,r.claim);store.set('cur',code);
+  R=await room('status');remember();
+}
 
-/* ---------- form ---------- */
-const TONES=[['light','เบา','สบาย ๆ ชวนยิ้ม'],['mid','กลาง','จริงใจ เปิดใจคุยกัน'],['deep','ลึก','ตรงประเด็น เรื่องสำคัญ']];
+/* ---------- form (each person fills their own side) ---------- */
 const STATUS=[['good','ดีอยู่แล้ว อยากรู้ใจกันมากขึ้น'],['some','มีเรื่องค้างคาใจนิดหน่อย'],['serious','มีเรื่องต้องคุยกันจริงจัง']];
-const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจเขา หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น';
+const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจอีกคน หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น';
 const TOPICS={
  love:{ic:'♥',name:'แฟน / คนคุย',who:'แฟน / คนคุย',
   ex:{me:'มิ้นท์',you:'บอส',status:'some',purpose:'อยากรู้ว่าเขาจริงจังกับเราแค่ไหน',help:'อยากให้คุยเรื่องอนาคตกันได้โดยไม่อึดอัด',story:'คบกัน 2 ปี บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อยแต่ไม่กล้าบอก เพราะกลัวเขาเหนื่อย เวลามีเรื่องกันบอสจะเงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
@@ -489,79 +541,70 @@ const TOPICS={
  roommate:{ic:'▣',name:'รูมเมท / คนที่จะอยู่ด้วยกัน',who:'รูมเมท',
   ex:{me:'ออม',you:'มายด์',status:'some',purpose:'อยากรู้ว่าเรามีมาตรฐานเรื่องห้องตรงกันแค่ไหน',help:'อยากตกลงเวลาเงียบ และการแบ่งค่าน้ำค่าไฟ',story:'อยู่ห้องเดียวกัน 6 เดือน มายด์ชอบพาเพื่อนมาห้องดึก ๆ ส่วนเราต้องตื่นเช้า มายด์ใจดีแต่ลืมเก็บของ เราไม่อยากทะเลาะเลยไม่เคยพูดตรง ๆ'}},
 };
-let topicId='love';
-let draft={};
+let draft={},consentOK=false;
 function form(errMsg){
-  const T=TOPICS[topicId],EX=T.ex;
-  if(formState!=='done')formState='open';
-  const tone=draft.tone||'mid',st=draft.status||'';
-  const area=(k,n,l,max,extra='')=>`<div class="field${k==='story'?' tipf':''}"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" role="dialog" aria-label="คำแนะนำ" hidden><button type="button" class="tipx" id="tipx" aria-label="ปิด">×</button>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(draft[k])}</textarea></div>`;
+  const me=R?R.role:'a',T=TOPICS[R?R.topic:pre.topic],EX=T.ex;
+  const d=Object.keys(draft).length?draft:(R&&R.mine)||{};
+  const st=d.status||'';
+  const area=(k,n,l,max,extra='')=>`<div class="field${k==='story'?' tipf':''}"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" role="dialog" aria-label="คำแนะนำ" hidden><button type="button" class="tipx" id="tipx" aria-label="ปิด">×</button>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(d[k])}</textarea></div>`;
   view(`<p class="playw">เล่นกับ : <span>${esc(T.name)}</span></p>
-  <h2>เล่าเรื่องของคุณสองคน</h2>
-  <p class="muted">อีกคนจะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้</p>
+  <h2>รู้จักคุณ${esc(nameOf(me))}</h2>
+  <p class="muted">${esc(nameOf(me==='a'?'b':'a'))} จะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้</p>
   <form class="panel px" id="f" novalidate>
-   <div class="field"><div class="flabel">โทนคำถาม</div><div class="tone" role="radiogroup" aria-label="โทนคำถาม">${TONES.map(([v,n,d])=>`<label><input type="radio" name="tone" value="${v}" ${v===tone?'checked':''}><b>${n}</b><small>${d}</small></label>`).join('')}</div></div>
-   <div class="field"><label for="f-me">1. ชื่อเล่นของคุณ <span class="req">*</span></label><input type="text" id="f-me" maxlength="40" value="${esc(draft.me)}"></div>
-   <div class="field"><label for="f-you">2. ชื่อเล่นของ${esc(T.who)} <span class="req">*</span></label><input type="text" id="f-you" maxlength="40" value="${esc(draft.you)}"></div>
-   <div class="field"><div class="flabel" id="st-l">3. ความสัมพันธ์คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
-   ${area('purpose',4,'จุดประสงค์ของการเล่นเกมนี้',300)}
-   ${area('help',5,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
-   ${area('story',6,'เพิ่มเติม เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
-   ${cfg.needPass?`<div class="field"><label for="f-pass">รหัสทดลองเล่น <small>(ช่วงทดสอบ)</small></label><input type="text" id="f-pass" value="${esc(store.get('pass')||'')}"></div>`:''}
-   <label class="consent"><input type="checkbox" id="f-ok" ${consentOK?'checked':''}><span>ยินยอมให้ใช้ข้อมูลนี้เพื่อตั้งคำถาม และลบทิ้งภายใน 30 วัน</span></label>
+   <div class="field"><div class="flabel" id="st-l">1. ความสัมพันธ์คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
+   ${area('purpose',2,'จุดประสงค์ของการเล่นเกมนี้',300)}
+   ${area('help',3,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
+   ${area('story',4,'เพิ่มเติม เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
+   <label class="consent"><input type="checkbox" id="f-ok" ${consentOK||(R&&R.mine)?'checked':''}><span>ยินยอมให้ใช้ข้อมูลนี้เพื่อตั้งคำถาม และลบทิ้งภายใน 30 วัน</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
-   <button class="btn px" type="submit">บันทึก</button>
+   <button class="btn px" type="submit" id="fsave">บันทึก</button>
    <button class="btn ghost back" type="button" id="back">← กลับ</button>
   </form>`);
-  $('#back').onclick=()=>home();
+  $('#back').onclick=()=>{draft={};home()};
   const tipSet=o=>{$('#tipbox').hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
   $('#tip').onclick=e=>{e.stopPropagation();tipSet($('#tipbox').hidden)};$('#tipx').onclick=()=>tipSet(false);
   $('#tipbox').onclick=e=>e.stopPropagation();$('#f').addEventListener('click',()=>{if(!$('#tipbox').hidden)tipSet(false)});
-  $('#f').onsubmit=e=>{e.preventDefault();
-    const v=n=>{const r=document.querySelector(`input[name=${n}]:checked`);return r?r.value:''};
-    const d={tone:v('tone')||'mid',status:v('status')};['me','you','purpose','help','story'].forEach(k=>d[k]=$('#f-'+k).value.trim());draft=d;
+  $('#f').onsubmit=async e=>{e.preventDefault();
+    const r=document.querySelector('input[name=status]:checked');
+    const f={status:r?r.value:''};['purpose','help','story'].forEach(k=>f[k]=$('#f-'+k).value.trim());draft=f;
     const err=$('#ferr'),bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
-    if(!d.me||!d.you)return bad('กรอกชื่อเล่นทั้งสองคนก่อนนะ');
-    if(!d.status)return bad('เลือกข้อ 3 ก่อนนะ ว่าตอนนี้คุณสองคนเป็นยังไงบ้าง');
-    if(!d.purpose&&!d.help&&!d.story)return bad('เล่าอย่างน้อย 1 ข้อในข้อ 4 ถึง 6 นะ จะได้คำถามที่ตรงกับคุณ');
+    if(!f.status)return bad('เลือกข้อ 1 ก่อนนะ ว่าตอนนี้คุณสองคนเป็นยังไงบ้าง');
+    if(!f.purpose&&!f.help&&!f.story)return bad('เล่าอย่างน้อย 1 ข้อในข้อ 2 ถึง 4 นะ จะได้คำถามที่ตรงกับคุณ');
     if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
-    passVal=cfg.needPass?$('#f-pass').value.trim():undefined;if(passVal)store.set('pass',passVal);
-    consentOK=true;formState='done';genErr='';home();
+    consentOK=true;const sb=$('#fsave');sb.disabled=true;sb.textContent='กำลังบันทึก...';
+    try{await ensureRoom();await room('info',{form:f,consent:true});draft={};await refresh();home()}
+    catch(e2){sb.disabled=false;sb.textContent='บันทึก';bad(e2.code==='locked'?'รับคำถามไปแล้ว แก้ไขไม่ได้แล้ว':errText(e2))}
   };
 }
 function errText(e){const c=e&&e.code;
   if(c==='need_pass')return 'รหัสทดลองเล่นไม่ถูก';
-  if(c==='limit')return 'วันนี้สร้างเกมครบจำนวนแล้ว พรุ่งนี้มาใหม่นะ';
+  if(c==='limit')return 'วันนี้ใช้ครบจำนวนแล้ว พรุ่งนี้มาใหม่นะ';
   if(c==='busy')return 'ตอนนี้คนใช้เยอะ รอสักครู่แล้วลองใหม่';
   if(c==='not_ready')return 'เว็บยังตั้งค่าไม่เสร็จ';
   if(c==='refused')return 'ตั้งคำถามจากข้อมูลนี้ไม่ได้ ลองเล่าใหม่อีกแบบนะ';
-  return 'สร้างไม่สำเร็จ ลองอีกครั้ง';}
+  return 'ทำไม่สำเร็จ ลองอีกครั้ง';}
 async function generate(){
-  if(busy||formState!=='done')return;
-  // TODO payment: take payment here, then continue.
+  if(busy||!R||!R.info.a||!R.info.b)return;
+  if(cfg.needPass&&!passVal){passVal=(store.get('pass')||prompt('รหัสทดลองเล่น')||'').trim();if(passVal)store.set('pass',passVal)}
+  // TODO payment: A pays here (the server has the same TODO before writing the questions).
   busy=true;genErr='';drawHub('',false);
-  try{
-    const r=await api('/api/create',{topic:topicId,form:draft,consent:consentOK,pass:passVal});
-    code=r.code;game=r.game;draft={};
-    store.set('role-'+code,'p1');store.set('cur',code);remember();
-    hubS={game,done:{p1:false,p2:false},answers:null};
-  }catch(e){genErr=errText(e)}
+  try{await room('kit',{pass:passVal});await refresh()}catch(e){genErr=errText(e)}
   busy=false;
   if(onHub)drawHub('',false);
 }
 
 /* ---------- play ---------- */
-function play(r){
-  role=r;cur={i:0,picks:game.questions.map(()=>({c:null,r:[],other:''}))};
-  const name=r==='p1'?game.p1name:game.p2name;
-  view(`<h1>${esc(game.title)}</h1>
-  ${sprites(r==='p1'?['mascot']:['woman'])}
-  <p class="muted" style="text-align:center">สวัสดี ${esc(name)}<br>ตอบ ${game.questions.length} ข้อตามใจตัวเองจริง ๆ ไม่มีถูกผิด<br>${r==='p2'?esc(game.p1name)+' ตอบไว้แล้ว ตอบเสร็จจะได้เห็นผลเทียบกันทันที':'ตอบเสร็จแล้วส่งให้ '+esc(game.p2name)+' ตอบต่อ'}</p>
+function play(){
+  const G=R.game,me=R.role,other=R.names[me==='a'?'b':'a'];
+  role=me;cur={i:0,picks:G.questions.map(()=>({c:null,r:[],other:''}))};
+  view(`<h1>${esc(G.title)}</h1>
+  ${sprites(me==='a'?['mascot']:['woman'])}
+  <p class="muted" style="text-align:center">สวัสดี ${esc(R.names[me])}<br>ตอบ ${G.questions.length} ข้อตามใจตัวเองจริง ๆ ไม่มีถูกผิด<br>${esc(other)} จะไม่เห็นคำตอบของคุณ จนกว่าจะตอบครบทั้งสองคน</p>
   <button class="btn px" id="go">เริ่มเลย</button>`);
   $('#go').onclick=()=>q();
 }
 function q(){
-  const i=cur.i,Q=game.questions[i],P=cur.picks[i],n=game.questions.length;
+  const G=R.game,i=cur.i,Q=G.questions[i],P=cur.picks[i],n=G.questions.length;
   const reasons=P.c?(P.c==='A'?Q.ra:Q.rb):[];
   view(`<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i+1}"><i style="width:${(i+1)/n*100}%"></i></div>
   <div class="qnum">ข้อ ${i+1}/${n}</div>
@@ -583,68 +626,67 @@ function q(){
 }
 async function submit(){
   view(`<div class="loading"><img src="${SP.happy}" alt=""><h2>กำลังบันทึกคำตอบ...</h2><p class="muted">ถ้าอีกคนตอบครบแล้ว จะสรุปผลให้ด้วย รอแป๊บนะ</p></div>`);
-  try{await api('/api/answer',{code,role,picks:cur.picks})}
+  try{await room('answer',{picks:cur.picks})}
   catch(e){if(e.code!=='already_answered'){view(`<div class="err">บันทึกไม่สำเร็จ ลองอีกครั้ง</div><button class="btn px" id="b">ลองใหม่</button>`);$('#b').onclick=submit;return}}
-  store.set('done-'+code+'-'+role,'1');
-  if(role==='p1'){store.set('cur',code);hubS=null;home();return}
-  openGame(code);
+  await refresh();
+  if(R&&R.answers)results();else home();
 }
 
 /* ---------- open / route ---------- */
 async function openGame(c){
-  code=c;setUrl(c);
-  view(`<div class="loading"><img src="${SP.mascot}" alt=""><h2>กำลังเปิดเกม...</h2></div>`);
-  let s;try{s=await api('/api/game?code='+c)}catch(e){home(e.code==='not_found'?'ไม่เจอเกมรหัสนี้ (เกมจะถูกลบหลัง 30 วัน)':'เปิดเกมไม่ได้ ลองใหม่อีกครั้ง');return}
-  game=s.game;
-  remember();
-  const mine0=store.get('role-'+c);
-  if(s.answers&&mine0!=='p1'){results(s);return}
-  const mine=store.get('role-'+c);
-  if(mine==='p1'){store.set('cur',c);hubS=s;home();return}
-  if(!s.done.p1){home(game.p1name+' ยังตอบไม่เสร็จ รอแป๊บแล้วลองใหม่นะ');return}
-  store.set('role-'+c,'p2');
-  if(!s.done.p2)play('p2');else home();
+  if(!keyOf(c)){home('เกมนี้เปิดได้เฉพาะในเครื่องที่ใช้เล่นเท่านั้น');return}
+  store.set('cur',c);code=c;R=null;
+  try{R=await room('status')}catch(e){home(e.code==='not_found'?'ไม่เจอเกมนี้แล้ว (เกมจะถูกลบหลัง 30 วัน)':'เปิดเกมไม่ได้ ลองใหม่อีกครั้ง');return}
+  home();
+}
+async function claim(c,t){
+  setUrl();
+  if(keyOf(c)){openGame(c);return}
+  code=c;
+  try{const r=await api('/api/room',{action:'claim',code:c,claim:t});store.set('k-'+c,r.key);store.set('cur',c);R=null;openGame(c)}
+  catch(e){code=null;home(e.code==='not_found'?'ไม่เจอเกมนี้แล้ว (เกมจะถูกลบหลัง 30 วัน)':e.code==='used'?'ลิงก์นี้ถูกเปิดในเครื่องอื่นไปแล้ว ถ้าคุณยังไม่เคยเปิด ขอให้อีกคนส่งลิงก์ใหม่มานะ':'เปิดลิงก์ไม่ได้ ลองใหม่อีกครั้ง')}
 }
 function shareView(){
-  const url=link(code);
-  const msg=`${game.p1name} ส่งเกม "${game.title}" มาให้ ลองตอบดูว่าเราคิดตรงกันไหม ${url}`;
-  const other=game.p2name;
-  const sent=()=>store.set('sent-'+code,'1');
+  const other=R.names.b,url=bLink();
+  const msg=`${R.names.a} ชวนเล่น 8BIT สนิทใจ กดลิงก์นี้แล้วเล่าเรื่องในมุมของ${other}ได้เลย (ลิงก์นี้เปิดได้เครื่องเดียว) ${url}`;
   view(`<h2>ส่งลิงก์ให้ ${esc(other)}</h2>${sprites(['happy'])}
-  <div class="panel px"><p><b>${esc(other)} กดลิงก์แล้วเล่นได้เลย</b></p>
+  <div class="panel px"><p><b>${esc(other)} จะได้กรอกเรื่องในมุมของตัวเอง คุณจะไม่เห็นสิ่งที่ ${esc(other)} กรอก</b></p>
+  <p class="muted" style="color:var(--brown)">ลิงก์นี้เปิดได้เครื่องเดียว อย่ากดเปิดเองนะ ส่งให้ ${esc(other)} อย่างเดียว</p>
   <a class="btn px" id="ln" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;background:#06C755;color:#fff" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
   <button class="btn alt px" id="cp">คัดลอกลิงก์</button>
+  ${R.claimed?`<p class="note" style="color:var(--brown)">${esc(other)} เปิดลิงก์แล้ว ถ้าไม่ใช่ ${esc(other)} เปิด กดสร้างลิงก์ใหม่ได้</p><button class="btn ghost" id="rl" style="color:var(--navy)">สร้างลิงก์ใหม่</button>`:''}
   </div>
   <button class="btn ghost back" id="h">← กลับไปที่ขั้นตอน</button>`);
-  $('#ln').onclick=sent;
-  $('#cp').onclick=async()=>{sent();try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#cp').textContent=url}};
+  if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh();shareView()}catch(e){$('#rl').textContent=e.code==='b_done'?other+' กรอกเสร็จแล้ว สร้างใหม่ไม่ได้':'ไม่สำเร็จ ลองอีกครั้ง'}};
   $('#h').onclick=()=>home();
 }
 
 /* ---------- results ---------- */
-function results(s){
-  const a=s.answers,Qs=game.questions;let same=0;
-  const rows=Qs.map((Q,i)=>{const x=a.p1[i]||{},y=a.p2[i]||{};const eq=x.c&&x.c===y.c;if(eq)same++;
+function results(){
+  const a=R.answers,G=R.game,Qs=G.questions,N=R.names;let same=0;
+  const rows=Qs.map((Q,i)=>{const x=a.a[i]||{},y=a.b[i]||{};const eq=x.c&&x.c===y.c;if(eq)same++;
     const why=p=>{const rs=(p.c==='A'?Q.ra:Q.rb)||[];const t=(p.r||[]).map(j=>rs[j]).filter(Boolean);if(p.other)t.push(p.other);return t.length?t.map(esc).join(', '):'-'};
     const opt=p=>p.c?`${p.c}: ${esc(p.c==='A'?Q.a:Q.b)}`:'-';
     return `<div class="res px"><span class="tag ${eq?'same':'diff'}">${eq?'ตรงกัน':'คิดต่างกัน'}</span><b>${i+1}. ${esc(Q.q)}</b>
-    <div class="who"><div><b>${esc(game.p1name)}</b>${opt(x)}<br><span style="color:var(--brown)">เพราะ ${why(x)}</span></div><div><b>${esc(game.p2name)}</b>${opt(y)}<br><span style="color:var(--brown)">เพราะ ${why(y)}</span></div></div></div>`});
-  view(`<h1>${esc(game.title)}</h1>${sprites(['mascot','woman'])}
-  <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(game.p1name)} กับ ${esc(game.p2name)} เลือกตรงกัน</p>
+    <div class="who"><div><b>${esc(N.a)}</b>${opt(x)}<br><span style="color:var(--brown)">เพราะ ${why(x)}</span></div><div><b>${esc(N.b)}</b>${opt(y)}<br><span style="color:var(--brown)">เพราะ ${why(y)}</span></div></div></div>`});
+  view(`<h1>${esc(G.title)}</h1>${sprites(['mascot','woman'])}
+  <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(N.a)} กับ ${esc(N.b)} เลือกตรงกัน</p>
   <div class="panel px" id="sum"><b>สรุปผลของคุณสองคน</b><p style="color:var(--brown)" id="sumt">กำลังสรุปว่าควรคุยกันเรื่องไหน...</p></div>
   ${rows.join('')}
   <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);
   $('#h').onclick=()=>home();
-  if(s.summary)drawSum(s.summary);else fetchSum(0);
+  if(R.summary)drawSum(R.summary);else fetchSum(0);
 }
 function drawSum(s){
   const t=$('#sumt');if(!t)return;t.hidden=true;const el=$('#sum');
   el.insertAdjacentHTML('beforeend',`<p><b>${esc(s.headline)}</b></p>
   ${s.same&&s.same.length?`<p>เรื่องที่คิดเหมือนกัน</p><ul>${s.same.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  ${s.talk&&s.talk.length?`<p>เรื่องที่น่าคุยกันต่อ</p><ul>${s.talk.map(x=>`<li>${esc(x.topic)}<br><i>ลองถามกันว่า: ${esc(x.ask)}</i></li>`).join('')}</ul>`:''}`);
+  ${s.talk&&s.talk.length?`<p>เรื่องที่น่าคุยกันต่อ</p><ul>${s.talk.map(x=>`<li>${esc(x.topic)}<br><i>ลองถามกันว่า: ${esc(x.ask)}</i></li>`).join('')}</ul>`:''}
+  ${s.ideas&&s.ideas.length?`<p>ทางที่น่าจะโอเคทั้งคู่</p><ul>${s.ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`);
 }
 async function fetchSum(n){
-  try{const r=await api('/api/summary',{code});if(r.summary){drawSum(r.summary);return}}
+  try{const r=await room('summary');if(r.summary){drawSum(r.summary);return}}
   catch(e){if(n>=2){const t=$('#sumt');if(t)t.textContent='สรุปไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง';return}}
   setTimeout(()=>fetchSum(n+1),8000);
 }
@@ -652,8 +694,10 @@ async function fetchSum(n){
 /* boot */
 (async()=>{
   try{cfg=await api('/api/config')}catch(e){}
-  const m=new URLSearchParams(location.search).get('g');
-  if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
+  const p=new URLSearchParams(location.search),g=(p.get('g')||'').toUpperCase(),c=p.get('c');
+  if(/^[A-Z0-9]{6}$/.test(g)&&c)claim(g,c);
+  else if(/^[A-Z0-9]{6}$/.test(g))openGame(g);
+  else home();
 })();
 function fitEl(b){b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);let n=0;while(b.scrollWidth>b.clientWidth+1&&f>11&&n<40){f-=.5;b.style.fontSize=f+'px';n++}}
 function fitTitles(){document.querySelectorAll('.st .t>b').forEach(b=>{b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);let n=0;while(b.scrollWidth>b.clientWidth+1&&f>11&&n<40){f-=.5;b.style.fontSize=f+'px';n++}})}
