@@ -4,7 +4,7 @@ src=open('public/index.html').read()
 head=re.search(r'<head>(.*?)</head>',src,re.S).group(1)
 body=re.search(r'<body>(.*?)</body>',src,re.S).group(1)
 head=re.sub(r'<meta charset[^>]*>|<meta name="viewport"[^>]*>','',head)
-head=head.replace('<title>8BIT คิดยังไง?</title>','<title>8BIT คิดยังไง? (ตัวอย่าง)</title>')
+head=head.replace('<title>8BIT สนิทใจ</title>','<title>8BIT สนิทใจ (ตัวอย่าง)</title>')
 mock=r'''<script>
 // DEMO MODE: no AI, no server. Questions are samples.
 (function(){
