@@ -1,6 +1,6 @@
 # 8Bitกระชับมิตร (rujai)
 
-Personalised "2 ทางเลือก" game: one person describes the relationship, Claude writes 8 questions, both people answer separately, then both see a side-by-side comparison and an AI summary.
+Personalised "2 ทางเลือก" game: player A opens the site and types both nicknames, each player fills in their own story on their own device (B via a one-time link), Claude writes 8 questions from both stories, both answer separately, then both see a side-by-side comparison and a summary with ideas that suit both.
 
 ## Deploy (Vercel)
 
@@ -13,9 +13,9 @@ Personalised "2 ทางเลือก" game: one person describes the relatio
 
 ## What is stored
 
-Only first names, the generated questions, both players' answers and the summary, each with a 30-day expiry. The free-text form answers are sent to Claude once and never stored.
+Room (names, topic, two device keys), each player's own form, the generated questions, both players' answers and the summary, each with a 30-day expiry. A player's form is only ever returned to that player's own key.
 
 ## Limits
 
-- 10 new games per IP per day (`api/create.js`).
+- 30 new rooms and 10 question kits per IP per day (`api/room.js`).
 - Each game uses two Claude calls (questions + summary).
