@@ -9,11 +9,11 @@
 <meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้แฟนตอบแล้วมาเทียบกัน">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Silkscreen&display=swap">
 <style>
 /* layout: one phone-width column, one screen at a time, chunky pixel frames like the channel's cards */
 :root{--ink:#0C0E1A;--navy:#172442;--blue:#294575;--orange:#F58A24;--yellow:#F0BA3C;--beige:#E2C4A0;--ivory:#F5E8C9;--brown:#805638;--red:#E82A2A;
---th:"Kanit",system-ui,sans-serif;--px:"Silkscreen","Kanit",monospace;color-scheme:dark}
+--th:"Mitr",system-ui,sans-serif;--px:"Silkscreen","Mitr",monospace;color-scheme:dark}
 html,body{background:var(--navy);color:var(--ivory)}
 body{font-family:var(--th);font-size:17px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(20px,env(safe-area-inset-top,0px)) 40px}
 .wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -119,6 +119,20 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 .chip,.err,.res,.code,input[type=text],textarea{border-radius:12px}
 .bar{border-radius:999px;overflow:hidden}
 .who>div{border-radius:8px}
+
+.how-btn{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:5;background:var(--yellow);color:var(--ink);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.how-btn:active{transform:translateY(2px)}
+.how-btn:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+dialog.how{border:3px solid var(--ivory);border-radius:22px;background:var(--navy);color:var(--ivory);padding:22px 18px;width:min(460px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 40px)}
+dialog.how::backdrop{background:rgba(12,14,26,.75)}
+dialog.how h2{color:var(--yellow);font-size:22px;margin:0 0 6px}
+dialog.how h3{color:var(--orange);font-size:18px;margin:16px 0 6px}
+dialog.how p{color:var(--beige)}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;counter-reset:st}
+.steps li{display:flex;gap:10px;align-items:flex-start;counter-increment:st}
+.steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:15px;margin-top:1px}
+.steps b{color:var(--ivory)}
+dialog.how .btn{margin-top:18px}
 /*DECO*/.d.moon{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAApElEQVR42qWSMQ7CMBAE905yh6gRSsUDIh6Tn/CO/ITHRDwgFbJSW+5SQLWStXYCiO1O2rmzb8/Q0OF4fpV1TtHUY1vA834BAHTD3GxgChFQsQFhVyj0I0I/ViAb0mssCK2PG/bUDTNyiua6CFWYFoRpqZZnnLYHrtdTNdVbxlIKUa4r3zKyIb3eClf/pc/NKZp9k2ErSy9DLZ/86QD+P7lfj/wNLCBfWAQIQbEAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(14px*var(--s,4));height:calc(14px*var(--s,4))}.d.heart{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAAZklEQVR42nWPMQ6AIBAEB2KJF2piSeWn/YkvsSTEkhD6syIhilNOZosFwElQJ0EZGN3iJOi1eQBiQlvN5u1sX67nwbV5xqBjZnIkpoJtNZuYym/QajYWYBb24LN0EvTe98/Tafh2D7JjMfHY3KBzAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.d.spark{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAMUlEQVR42mNgQAIfdtn8R+YzMRADPuyy+f/1xcn/yLoZYRxWvV64wt+XignrZCDbQQCKuh6TLoJH4wAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(7px*var(--s,4));height:calc(7px*var(--s,4))}.d.star{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAHklEQVR42mNgYGBg+LDL5j8DjPH1xcn/KAIMDAwMACmwDzoXy1PtAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(3px*var(--s,4));height:calc(3px*var(--s,4))}.d.cloud{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAGCAYAAADOic7aAAAAQElEQVR42mNkwAG+vjj5H5nPLWHOyIAHMBIyAB1wS5gzIquBWcBIrAGEDGek1BAYYKKGIXCvPTqygCLD5GwSGAHj2BtSXEpEfgAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(18px*var(--s,4));height:calc(6px*var(--s,4))}.d.tree{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAARCAYAAAACCvahAAAAvUlEQVR42mNkwAJ4+KT+o4t9+fSMEV2MEZumlzVcGAaKt3zDMIQRWSNM028DCQYGBgYG1gsvsBoCM4CJFI0wV8FcyIQsgU8jTA7Fz8i24gLYDBVv+cbAwkAEwOUFJkJOQwfdZ0Swa8ZlAzaN8Kgi5G+YplKTNyjRxYTPZBgoNXnDUGryBrvN2FIXum3YUhkjvnRd4iHH0LPjEc70zYIrAyAbgi1TYIQ2qYD6mnn4pP6XeMjB/Y0tfzMwMDAAABvtXFTqSOmyAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(15px*var(--s,4));height:calc(17px*var(--s,4))}.d.pine{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAANCAYAAAB7AEQGAAAAhklEQVR42mNgQAM8fFL/0cWY0BU8WaOEoZARWcHLGi64hHjLN4Yvn54xYpjEwMDA8NtAAl0IYhK6KeimMTEwMDB8+fSMUbzlG1YFcOtgJiFb9bKGC+4BRlxW/TaQYGC98IJBvOUbkW5CV4DNSkb0gCvxkGPo2fEIxUQWmA/QowRZHCMwsQEA6ZBDoVPv7YsAAAAASUVORK5CYII=) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(13px*var(--s,4))}.d.flowerY{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAOklEQVR42mNkYGBg+LDL5j8DFAi4HWFkhAmwXnjB8NtAgoGBgYGBEZtKGJuhIcwCLsGELoACMFSiAwCqURQUKqRglQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.flowerR{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAHCAYAAADAp4fuAAAAN0lEQVR42mNgYGBgeKGl9R+ZZoIxPuyygUswIqtgYGBgkLh2jRHGZmgIs4BLMDEgAWQJ/CphAABisRYAUVupzAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(5px*var(--s,4));height:calc(7px*var(--s,4))}.d.mail{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAHCAYAAADebrddAAAAXUlEQVR42mPk4ZP6z0As4OGT+v/1xcn/MBodI8szwTS9vLWeQVwtEMUgcbVAhpe31sP5LMiSMA13ZAQYVJ58QFHIwMDAwITuLJgCdIVYFTMwMDDw7puP1X+MpIQGAHWGNYKJ1pUiAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(11px*var(--s,4));height:calc(7px*var(--s,4))}.d.mush{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAZ0lEQVR42mNkgAIePqn/DEjgy6dnjAwMDAxMMMk7MgIMd2QEGF7eWs9wR0YAroERJsm7bz7DZ6dEZEMYVJ58gJjAwMCAIsm7bz6czYhuN07Awyf1/9GRBf8fHVnwH1kTEyGNjIS8CQAEfiRRxoKMjwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;width:calc(8px*var(--s,4));height:calc(8px*var(--s,4))}.d.gift{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAICAYAAAArzdW1AAAARUlEQVR42mNgQAI8fFL/kWkYYEJW8GSNEgoNk2NE1/VkjRKDTMg9ZCEGFgYGBoaXNVxwgd9ofPGWb1Q0iYmBCIBhHTYAAFPZHeBxEH35AAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat;width:calc(9px*var(--s,4));height:calc(8px*var(--s,4))}.ground{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAAyklEQVR42m2PoQ6CUBSGv+sk6Syy4Qwkkslg8BEYD+ADmEgmNJgMzqAEZyI45lMwHsCZDCSSiUSwYtHtGtxloP7tnP87/zlHFFtLPoc9ALQk559ai5tQnJbkKB6goYr98QVQmlWo2Fpyd9VrfS3J0ZIcsZqMJYAfZwB4tvlzwXTm0r2sUSEA89Gd3VVHZOeTDA9BCQKEh6AE/Dirhaq+4pvK+FwQ4McZabTBcJakkQsEtWBj/cCzPzMDZ4lod/rSs81yk3qlqqr/rTc+9FaiYw0W9gAAAABJRU5ErkJggg==) 0 0/64px 24px repeat-x;height:24px}/*/DECO*/
 </style>
 </head>
@@ -141,6 +155,23 @@ body{padding-top:max(104px,env(safe-area-inset-top,0px))!important;padding-botto
 <i class="walker"></i>
 <div class="ground"></div>
 </div><!--/SCENE-->
+<button class="how-btn" type="button" id="how-open">How it works</button>
+<dialog class="how" id="how" aria-labelledby="how-t">
+<h2 id="how-t">กระชับมิตร คืออะไร</h2>
+<h3>เล่นเพื่ออะไร</h3>
+<p>เกมทายใจสำหรับ 2 คน คำถามทุกข้อ AI ตั้งจากเรื่องจริงของพวกคุณ ตอบแล้วจะรู้ว่าอีกคนคิดยังไง ตรงไหนคิดเหมือนกัน ตรงไหนคิดต่าง และควรคุยเรื่องไหนต่อ</p>
+<h3>เล่นยังไง</h3>
+<ol class="steps">
+<li><span><b>เลือกประเภท แล้วกรอกเรื่องของคุณสองคน</b><br>ใช้เวลาประมาณ 3 นาที</span></li>
+<li><span><b>กดสร้างเกม</b></span></li>
+<li><span><b>ชำระเงิน</b></span></li>
+<li><span><b>ได้เกมทันที ตอบของคุณก่อน</b><br>เลือก A หรือ B แล้วติ๊กเหตุผล</span></li>
+<li><span><b>ได้ลิงก์ ส่งให้อีกคน</b><br>เขากดลิงก์แล้วเล่นได้เลย ไม่ต้องจ่าย ไม่ต้องสมัคร</span></li>
+<li><span><b>ดูผลพร้อมกัน</b><br>เทียบคำตอบทีละข้อ พร้อมสรุปจาก AI ว่าควรคุยเรื่องอะไรกัน</span></li>
+</ol>
+<p style="margin-top:14px;font-size:14px">อีกคนจะไม่เห็นสิ่งที่คุณกรอก เห็นแค่คำถาม ข้อมูลลบเองใน 30 วัน</p>
+<button class="btn px" type="button" id="how-close">เข้าใจแล้ว</button>
+</dialog>
 <div class="wrap" id="app" aria-live="polite"></div>
 <script>
 const SP={"mascot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==", "woman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABB0lEQVR42mNkgAIePqn/DAwMDAZiTAyEwIVX/xi+fHrGyAjTSIwmdANI04EGBk4zCyEFO2Y1YIh5pDXg14xNE4bN6CFNjCai/SwRUIeTT1aAwRIJQc0vNjTh5LMQY1NL3TQ4u6YpizTNyBokAuoYvnx6xohV858/CxhkQu7hNAimEafNT9Yo4dQsE8LwH2YAEwMDA8OWaQqUpe0t0xQYLrz6h9fJMFfB8j4TAwMDAwtLAgMLSwJGtGBNkiwJxIX2hDl/UPgFKajKWb58esYoEVD3n5jAQo8qeDFU4iFHVCD17HiEEl3wApCHT+r/l31z/n/ZN+c/D5/U/68vTmKIIeuhyGaKiiEAPhhy0KmWTB4AAAAASUVORK5CYII=", "happy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABEElEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGov0sEVCHQqOzWfA598WGJgaJgDqcriIY2tgMRNH85dMzRmTnoIOWumkoNEoiQU8oxEQTSgqTNY+GK3h8cineDIHXz7Lm0Qyy5tEML2+tZ3hZwwXBt9YzyJpHo7iQCd1WsuP58cmleJ0McxXMdhYGBgaG05XqUKkmBoxQj0M17HSlOoNEAIGMwcDAwKBkU4nCF1I0xp+fkf3/7v5ZDM2PTy5FjSqYAdxiGlhd8PXVDQZuMQ2Gr69uYEYVMRqpVgzBbKeoGAIADVFxkc+IL+YAAAAASUVORK5CYII=", "shock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABBklEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJtvnFhiaGlrppDC110zAsYIIlNXTnEQOwJk9iogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgD4GGuRCNwMegAAAABJRU5ErkJggg==", "point": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAYCAYAAAAcYhYyAAABD0lEQVR42mNkQAM8fFL/GYgAXz49Y4SxGXFp1jDwgLNvXNiB1yAWfAbg0owOGEnxAi6XMDFQAbDgknixoQmnJomAOpSAZSLVAGyAiVyNWA3B53R8fIwwIdc1BF2CbjA2i1hg8S0RUPcfl0ta6qbB2TVNWdgTG3qCIyV6UVKsrHk0XPDxyaVEZTy8YSJrHs0gax7N8PLWeoaXNVwQfGs9g6x5NNYswoTuCoqTPcwb+AyVNY9meHxy6X8MQ05XqkO5TZiJKW4pVoNg4HSlOu4MyMDAwKBkU4nCF1I0RuHDLMcoT5BteXf/LIYh2GIOJZ1wi2lgddHXVzcYuMU0GL6+uoE7iokxgOrFI7prqFI8AgCsEHN7EhyEewAAAABJRU5ErkJggg=="};
@@ -155,7 +186,7 @@ async function api(path,body){
   if(!r.ok){const e=new Error(j.error||'http');e.code=j.error||'http';e.status=r.status;throw e}
   return j;
 }
-function view(h){if(poll){clearInterval(poll);poll=null}app.innerHTML='<div class="brand">8bit.science · 2 ทางเลือก</div>'+h;window.scrollTo(0,0);}
+function view(h){if(poll){clearInterval(poll);poll=null}app.innerHTML='<div class="brand">8bit.science</div>'+h;window.scrollTo(0,0);}
 function sprites(list,sm){return `<div class="sprites${sm?' sm':''}">`+list.map(n=>`<img src="${SP[n]}" alt="">`).join('')+'</div>';}
 function setUrl(c){try{history.replaceState(null,'',c?'?g='+c:location.pathname)}catch(e){}}
 function link(c){return location.origin+location.pathname+'?g='+c}
@@ -165,12 +196,12 @@ function home(msg){
   setUrl(null);
   view(`<h1 class="title"><i class="d heart" style="--s:4"></i>กระชับมิตร</h1>
   <p class="tagline">เกมทายใจ เลือกเหมือนกันไหม</p>
-  <p class="muted" style="text-align:center">เกม 2 ทางเลือก ทำจากเรื่องของ<b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที<br>ส่งให้อีกคนเล่น แล้วมาเทียบกัน</p>
+  <p class="muted" style="text-align:center">เกม 2 ทางเลือก<br>ทำจากเรื่องของ<b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที<br>ส่งให้อีกคนเล่น แล้วมาเทียบกัน</p>
   ${sprites(['mascot','woman'])}
   <div class="topics">
-    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b><small>รู้ว่าเขาคิดยังไงกับเรื่องของเรา</small></span></button>
-    <button class="topic px" disabled><span class="ic">$</span><span><b>หุ้นส่วนธุรกิจ</b><small>เร็ว ๆ นี้</small></span></button>
-    <button class="topic px" disabled><span class="ic">★</span><span><b>เพื่อนสนิท</b><small>เร็ว ๆ นี้</small></span></button>
+    <button class="topic px" id="t-love"><span class="ic">♥</span><span><b>ส่งให้แฟน / คนคุย</b></span></button>
+    <button class="topic px" disabled><span class="ic">$</span><span><b>หุ้นส่วนธุรกิจ</b></span></button>
+    <button class="topic px" disabled><span class="ic">★</span><span><b>เพื่อนสนิท</b></span></button>
   </div>
   <div class="panel px"><label for="join">มีรหัสเกมจากอีกคนแล้ว?</label>
     <div class="row"><input type="text" id="join" maxlength="6" placeholder="เช่น K7Q2MX" autocapitalize="characters" style="font-family:var(--px);letter-spacing:.15em">
@@ -339,6 +370,10 @@ async function fetchSum(n){
   if(m&&/^[A-Z0-9]{6}$/i.test(m))openGame(m.toUpperCase());else home();
 })();
 try{document.querySelector('.walker').style.backgroundImage='url('+SP.mascot+')'}catch(e){}
+(function(){const d=document.getElementById('how');if(!d)return;const o=document.getElementById('how-open');
+o.onclick=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
+document.getElementById('how-close').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
+d.addEventListener('click',e=>{if(e.target===d){try{d.close()}catch(_){}}});})();
 </script>
 </body>
 </html>
