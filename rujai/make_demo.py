@@ -34,7 +34,7 @@ window.fetch=async(url,opt)=>{
   return json({error:'x'},404)};
 })();
 </script>
-<div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: คำถามเป็นตัวอย่าง ไม่ได้ใช้ AI จริง</div>
+<div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: คำถามเป็นตัวอย่าง ไม่ได้ตั้งจากเรื่องของคุณจริง</div>
 '''
 # demo helper: let one person also answer as the partner
 body=body.replace("<button class=\"btn ghost\" id=\"h\">กลับหน้าแรก</button>`);\n  $('#cp')","<button class=\"btn ghost\" id=\"demo2\">(ตัวอย่าง) ลองตอบแทน ${esc(other)}</button><button class=\"btn ghost\" id=\"h\">กลับหน้าแรก</button>`);\n  if($('#demo2'))$('#demo2').onclick=()=>{store.set('role-'+code,'p2');play('p2')};\n  $('#cp')")
