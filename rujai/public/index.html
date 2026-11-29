@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>รู้ใจกันแค่ไหน? · 8bit.science</title>
+<title>กระชับมิตร · 8bit.science</title>
 <meta name="description" content="เกม 2 ทางเลือกที่ AI ตั้งคำถามจากเรื่องของคุณสองคน ส่งให้แฟนตอบ แล้วมาเทียบกันว่าคิดตรงกันแค่ไหน">
-<meta property="og:title" content="รู้ใจกันแค่ไหน?">
+<meta property="og:title" content="กระชับมิตร: เกมทายใจ เลือกเหมือนกันไหม">
 <meta property="og:description" content="เกม 2 ทางเลือกจากเรื่องของพวกคุณเอง ส่งให้แฟนตอบแล้วมาเทียบกัน">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAYCAYAAAAlBadpAAABCUlEQVR42mNkQAM8fFL/GYgAXz49Y2TEpUnDwAPOvnFhB1YDGPFpxKUJr2ZiARMDBYAFl8SLDU04NUkE1DF8+fSMkYlUjVidTawGkvwsEVCHk89CjnOJthndQGQ+CyypSQTU/cdlc0vdNDi7pikLNZGgJxRiogklhcmaR8MVPD65FG+GwOtnWfNoBlnzaIaXt9YzvKzhguBb6xlkzaNRXMiEbivZof345FK8Toa5CmY7CwMDA8PpSnWoVBNGomCIQzXsdKU6g0QAgYzBwMDAoGRTicIXUjTGn5+R/f/u/lkMzY9PLkWNKpgB3GIaWF3w9dUNBm4xDYavr25gRhUxGqlWDMFsp6gYAgAT7G58EdKVEwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,7 @@ ul{margin:0;padding-left:20px}
 [hidden]{display:none!important}
 
 a.btn{display:block}
+.tag{text-align:center;font-weight:700;color:var(--orange);margin:-6px 0 8px;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -105,7 +106,8 @@ function link(c){return location.origin+location.pathname+'?g='+c}
 /* ---------- home ---------- */
 function home(msg){
   setUrl(null);
-  view(`<h1>รู้ใจกันแค่ไหน?</h1>
+  view(`<h1>กระชับมิตร</h1>
+  <p class="tag">เกมทายใจ เลือกเหมือนกันไหม</p>
   <p class="muted" style="text-align:center">เกม 2 ทางเลือกที่ทำจากเรื่องของ <b>พวกคุณเอง</b><br>กรอกครั้งเดียว ได้เกมทันที ส่งให้อีกคนเล่นแล้วมาเทียบกัน</p>
   ${sprites(['mascot','woman'])}
   <div class="topics">
