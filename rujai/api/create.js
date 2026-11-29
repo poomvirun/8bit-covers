@@ -34,7 +34,7 @@ export default async function handler(req, res) {
 
   // Only the generated questions and first names are stored. The form answers are not kept.
   const game = {
-    title: String(out.title || "รู้ใจกันแค่ไหน"),
+    title: String(out.title || "กระชับมิตร"),
     p1name: String(f.me).slice(0, 40),
     p2name: String(f.you).slice(0, 40),
     questions,

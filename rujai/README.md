@@ -1,4 +1,4 @@
-# รู้ใจกันแค่ไหน? (rujai)
+# กระชับมิตร (rujai)
 
 Personalised "2 ทางเลือก" game: one person describes the relationship, Claude writes 8 questions, both people answer separately, then both see a side-by-side comparison and an AI summary.
 
