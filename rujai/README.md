@@ -1,6 +1,6 @@
 # 8Bitกระชับมิตร (rujai)
 
-Personalised "2 ทางเลือก" game: player A opens the site and types both nicknames, each player fills in their own story on their own device (B via a one-time link), Claude writes 8 questions from both stories, both answer separately, then both see a side-by-side comparison and a summary with ideas that suit both.
+Personalised "2 ทางเลือก" game: player A opens the site and types both nicknames, each player fills in the same 10-question couple form (mostly taps, see api/_lib/form.js) on their own device (B via a one-time link), pressing step 3 has Claude write 8 cute questions from both forms, both answer separately, then both see a side-by-side comparison and a summary with ideas that suit both.
 
 ## Deploy (Vercel)
 
