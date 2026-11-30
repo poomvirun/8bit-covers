@@ -569,7 +569,7 @@ function form(errMsg){
     else if(Q.cat!==lastCat){sec=`<p class="fsec">${esc(Q.cat)}</p>`;lastCat=Q.cat}
     const v=d.a?d.a[Q.id]:undefined,hid=(d.hide||[]).includes(Q.id);
     const hb=`<label class="hidebox"><input type="checkbox" id="h-${Q.id}" ${hid?'checked':''}><span>ไม่ให้ ${O} เห็น</span></label>`;
-    const lab=`${n}. ${esc(Q.q)}${Q.kind==='two'?' <small>(เลือก 2)</small>':''}`;
+    const lab=`${n}. ${esc(Q.q.replace(/\s*\(เลือก 2\)$/,''))}${Q.kind==='two'?' <small>(เลือก 2)</small>':''}`;
     if(Q.kind==='text')return `${sec}<div class="field"><label class="flabel" for="f-${Q.id}">${lab}</label><textarea id="f-${Q.id}" maxlength="300" style="min-height:72px">${esc(v||'')}</textarea>${hb}</div>`;
     const type=Q.kind==='two'?'checkbox':'radio';
     const on=j=>Array.isArray(v)?v.includes(j):v===j;
@@ -645,7 +645,7 @@ function results(){
       if(Q.kind==='one'){const eq=x===y;if(eq)same++;tag=`<span class="tag ${eq?'same':'diff'}">${eq?'ใจตรงกัน':'คนละแบบ'}</span>`}
       else{const k=x.filter(j=>y.includes(j)).length;if(k)same++;tag=`<span class="tag ${k?'same':'diff'}">${k===2?'ใจตรงกัน':k?'ตรงกัน 1 อย่าง':'คนละแบบ'}</span>`}}
     let sec='';const c=Q.kind==='text'?'พิมพ์เอง':Q.cat;if(c!==lastCat){sec=`<p class="fsec rsec">${esc(c)}</p>`;lastCat=c}
-    return `${sec}<div class="res px">${tag}<b>${i+1}. ${esc(Q.q)}</b><div class="who">${cell('a',Q)}${cell('b',Q)}</div></div>`});
+    return `${sec}<div class="res px">${tag}<b>${i+1}. ${esc(Q.q.replace(/\s*\(เลือก 2\)$/,''))}</b><div class="who">${cell('a',Q)}${cell('b',Q)}</div></div>`});
   const pct=comp?same/comp:0;
   view(`<h1>ผลลัพธ์</h1><p style="text-align:center;margin-top:-6px"><span style="white-space:nowrap">${esc(N.a)}</span> กับ <span style="white-space:nowrap">${esc(N.b)}</span></p>${sprites(['mascot','woman'])}
   <div class="score">${same}/${comp}</div><p style="text-align:center">ใจตรงกัน ${same} จาก ${comp} ข้อ ${pct>=.75?'คู่นี้หวานใช้ได้':pct>=.5?'เข้าขากันดีเลย':'ต่างกันแบบเติมเต็มกัน'}${comp<R.questions.filter(Q=>Q.kind!=='text').length?'<br><small style="color:var(--beige)">(ไม่นับข้อที่มีคนซ่อนไว้)</small>':''}</p>
