@@ -19,3 +19,5 @@ Room (names, topic, two device keys), each player's own form, the generated ques
 
 - 30 new rooms and 10 question kits per IP per day (`api/room.js`).
 - Each game uses two Claude calls (questions + summary).
+
+Storage: Upstash Redis connected in Vercel on 2026-11-30 (free plan). Questions still need ANTHROPIC_API_KEY.
