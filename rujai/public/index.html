@@ -282,6 +282,14 @@ dialog.drawer::backdrop{background:rgba(12,14,26,.7)}
 .live.big{font-size:17px;margin:6px 0}
 @keyframes livepulse{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.live{animation:none}}
+.linkbox{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.linkbox label{font-weight:600;color:var(--navy)}
+.lkrow{display:flex;gap:8px}
+.lkrow input{flex:1;min-width:0;font-size:14px;color:var(--navy)}
+.cpb{font:600 15px var(--th);background:var(--blue);color:var(--ivory);border:0;border-radius:10px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.lineb{display:block;text-align:center;text-decoration:none;font:600 16px var(--th);background:#06C755;color:#fff;border-radius:999px;padding:10px}
+.linkbox small{font-size:13px;color:var(--brown)}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer}
 .youare{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--brown)}
 .st .stx small{font-size:13px;color:var(--brown);line-height:1.35}
 @media (prefers-reduced-motion:reduce){.poke{animation:none}}
@@ -361,25 +369,25 @@ sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
 <p class="how-lead">จากเรื่องราวของคุณ สู่บทสนทนาที่คุณสองคนรอมานาน</p>
 <ol class="tl">
 <li><span class="ico"><i class="d icoSend" style="--s:2.4"></i></span><div>
-<h3 class="fit">เริ่มเกม แล้วชวนอีกคน</h3>
-<p class="tl-tag fit">เล่นพร้อมกันสองคน ประมาณ 12 นาที</p>
-<p>ใส่ชื่อเล่นของคุณ (A) กับอีกคน (B) กดเริ่มเกม แล้วส่งลิงก์ทาง LINE ให้อีกคนเข้ามาเล่นพร้อมกัน นั่งข้างกันหรือคุยโทรศัพท์กันอยู่ก็ได้ อีกฝ่ายไม่ต้องสมัครสมาชิก และไม่มีค่าใช้จ่าย</p>
+<h3 class="fit">ใส่ชื่อเล่น แล้วส่งลิงก์ให้แฟน</h3>
+<p class="tl-tag fit">แฟนไม่ต้องสมัครสมาชิก</p>
+<p>ใส่ชื่อเล่นของคุณ (A) กับแฟน (B) กดสร้างลิงก์ แล้วคัดลอกหรือส่งทาง LINE ให้แฟนกดเข้ามา</p>
 </div></li>
 <li><span class="ico"><i class="d icoStory" style="--s:2.4"></i></span><div>
 <h3 class="fit">ต่างคนต่างกรอกข้อมูล</h3>
 <p class="tl-tag fit">เล่าในมุมของตัวเอง</p>
-<p>แต่ละคนกรอกข้อมูลในมือถือของตัวเอง ทั้งเรื่องที่ค้างอยู่ในใจ สิ่งที่อยากให้ดีขึ้น หรือคำถามที่อยากรู้คำตอบ เห็นได้ตลอดว่าอีกคนกรอกถึงไหนแล้ว</p>
+<p>แต่ละคนกรอกข้อมูลของตัวเองในมือถือของตัวเอง เห็นได้ตลอดว่าอีกคนกรอกเสร็จหรือยัง</p>
 <p class="tl-note">สิ่งที่แต่ละคนกรอก เปิดได้เฉพาะในเครื่องของคนนั้นเท่านั้น</p>
 </div></li>
 <li><span class="ico"><i class="d icoAsk" style="--s:2.4"></i></span><div>
-<h3 class="fit">ตอบคำถามพร้อมกัน</h3>
+<h3 class="fit">รับคำถามสำหรับคุณสองคน</h3>
 <p class="tl-tag fit">คำถามที่ออกแบบมาเพื่อคุณสองคนเท่านั้น</p>
-<p>พอกรอกครบทั้งคู่ เราร้อยเรียงเรื่องจากทั้งสองมุมเป็นสถานการณ์ 2 ทางเลือก 8 ข้อ แล้วพาทั้งคู่ไปตอบพร้อมกันเอง เห็นว่าอีกคนตอบไปกี่ข้อ แต่ไม่เห็นคำตอบ</p>
+<p>พอกรอกครบทั้งคู่ กดรับคำถาม เราจะร้อยเรียงเรื่องจากทั้งสองมุมเป็นสถานการณ์ 2 ทางเลือก 8 ข้อ ต่างคนต่างตอบ เห็นว่าอีกคนตอบไปกี่ข้อ แต่ไม่เห็นคำตอบ</p>
 </div></li>
 <li><span class="ico"><i class="d icoResult" style="--s:2.4"></i></span><div>
-<h3>ดูผลลัพธ์และข้อเสนอแนะ</h3>
+<h3>ดูผลลัพธ์</h3>
 <p class="tl-tag">เห็นใจกันชัดขึ้น ในทุกคำตอบ</p>
-<p>ตอบครบทั้งคู่ หน้าผลลัพธ์จะเปิดพร้อมกันทั้งสองเครื่อง เทียบทีละข้อว่าตรงกันหรือต่างกันเพราะอะไร พร้อมบทสรุป หัวข้อชวนคุย และทางที่น่าจะโอเคทั้งคู่</p>
+<p>ตอบครบทั้งคู่แล้วดูผลได้เลย เทียบทีละข้อว่าตรงกันหรือต่างกันเพราะอะไร พร้อมบทสรุป หัวข้อชวนคุย และทางที่น่าจะโอเคทั้งคู่</p>
 </div></li>
 </ol>
 <p class="tl-foot">ข้อมูลทั้งหมดลบอัตโนมัติภายใน 30 วัน</p>
@@ -434,10 +442,10 @@ function myGames(){setUrl();const l=myList().filter(g=>keyOf(g.code));
 const FAQ=[
  ['อีกคนจะเห็นสิ่งที่ฉันกรอกไหม','ไม่เห็น สิ่งที่แต่ละคนกรอกเปิดได้เฉพาะในเครื่องของคนนั้นเท่านั้น'],
  ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไป แล้วกรอกและตอบได้เลย'],
- ['ต้องเล่นพร้อมกันไหม','เล่นพร้อมกันจะสนุกและจบเร็วที่สุด ประมาณ 12 นาที แต่ถ้ามีคนปิดไปก่อน กลับมากดลิงก์เดิมก็เล่นต่อจากเดิมได้'],
+ ['ต้องเล่นพร้อมกันไหม','ไม่ต้องก็ได้ แต่เล่นพร้อมกันจะสนุกและจบเร็วที่สุด ถ้ามีคนปิดไปก่อน กลับมาเปิดเว็บในเครื่องเดิมก็เล่นต่อจากเดิมได้'],
  ['ใช้เวลานานไหม','กรอกข้อมูลประมาณ 3 นาที รอตั้งคำถาม 1 นาที ตอบ 8 ข้อประมาณ 5 นาที'],
  ['จะเห็นคำตอบของอีกคนเมื่อไหร่','เมื่อตอบครบทั้งสองคน ไม่มีใครแอบดูคำตอบก่อนได้'],
- ['อีกคนเปิดลิงก์แล้วขึ้นว่าลิงก์ถูกใช้แล้ว','ลิงก์ของแต่ละคนเปิดได้แค่เครื่องเดียว ถ้าอีกคนยังไม่ได้กรอก ให้กด "สร้างลิงก์ใหม่" ในหน้าส่งลิงก์ แล้วส่งให้อีกครั้ง'],
+ ['อีกคนเปิดลิงก์แล้วขึ้นว่าลิงก์ถูกใช้แล้ว','ลิงก์ของแต่ละคนเปิดได้แค่เครื่องเดียว ถ้าอีกคนยังไม่ได้กรอก ให้กด "สร้างลิงก์ใหม่" ใต้ลิงก์ในหน้าแรก แล้วส่งให้อีกครั้ง'],
  ['ข้อมูลเก็บไว้นานแค่ไหน','ลบเองทั้งหมดภายใน 30 วัน'],
 ];
 function faq(){setUrl();
@@ -465,76 +473,91 @@ const poke=(id,txt,dis)=>`<button class="poke px" id="${id}" ${dis?'disabled':''
 const live=x=>R&&R.live&&R.live[x]||{};
 function drawHub(msg,top){
   lastS=JSON.stringify(R);
-  const has=!!R,me=has?R.role:'a',topic=has?R.topic:pre.topic,oth=me==='a'?'b':'a';
+  const has=!!R,me=has?R.role:'a';
   const nm=x=>nameOf(x)?esc(nameOf(x)):x.toUpperCase();
-  const joined=has&&R.claimed,kit=has&&R.kit,both=has&&R.done.a&&R.done.b;
-  const working=has&&R.kitBusy;
+  const kit=has&&R.kit,both=has&&R.done.a&&R.done.b,infoBoth=has&&R.info.a&&R.info.b;
+  const working=has&&(R.kitBusy||kitFired);
   const row=(n,title,st,btn,lock,extra='')=>`<div class="st px ${lock?'lock':''}"><span class="n">${n}</span><div class="t"><b>${title}</b></div><div class="stx">${st||''}${extra}</div>${btn||''}</div>`;
   const seen=store.get('howSeen')==='1';
-  // row 1: A starts the game (payment will go here)
-  const r1=row(1,'เริ่มเกม',has?badge(true):'',has?'':poke('go1','เริ่มเลย'),false,has?'':'<small>ใส่ชื่อเล่นด้านบน แล้วกดเริ่ม</small>');
-  // row 2: invite B into the room
-  const r2=row(2,`ชวน${nm('b')}เข้าห้อง`,joined?badge(true,'เข้าห้องแล้ว'):'',me==='a'&&has&&!joined?poke('go2','ส่งลิงก์'):'',!has,
-    me==='a'&&has&&!joined?`<small>รอ ${nm('b')} เปิดลิงก์</small>`:'');
-  // row 3: each fills their own info, live status of the other
-  const infoRow=x=>{const d=R.info[x];const mine=x===me;let s;
-    if(d)s=badge(true);else if(mine)s=poke('go3');else s=live(x).stage==='form'?'<span class="live">กำลังกรอก...</span>':'<span class="badge no">ยังไม่เสร็จ</span>';
-    return `<div class="qrow"><span>ข้อมูลของ${nm(x)}</span>${s}</div>`};
-  const r3=row(3,'กรอกข้อมูลของตัวเอง',has&&R.info.a&&R.info.b?badge(true):'','',!has,
-    has?`<div class="qrows">${infoRow('a')}${infoRow('b')}</div>`:'');
-  // row 4: questions (made automatically once both have filled in)
-  const ansRow=x=>{const d=R.done[x];const mine=x===me;let s;
-    if(d)s=badge(true);else if(mine)s=poke('go4');else{const L=live(x);s=L.stage==='answer'?`<span class="live">ตอบแล้ว ${L.n||0}/${R.game.questions.length}</span>`:'<span class="badge no">ยังไม่เริ่ม</span>'}
-    return `<div class="qrow"><span>คำถามของ${nm(x)}</span>${s}</div>`};
-  const r4=row(4,'ตอบคำถาม',both?badge(true):'',working?'<span class="spin" aria-hidden="true"></span>':'',!kit&&!working,
+  // rows 1-2: each person's own info. Mine = bouncy "รอข้อมูล" button, the other's = live status only.
+  const infoRow=(n,x)=>{
+    if(!has)return row(n,`ข้อมูลคุณ ${nm(x)}`,'','',true,x==='a'?'<small>สร้างลิงก์ด้านบนก่อน</small>':'');
+    const d=R.info[x],mine=x===me;let st='',btn='';
+    if(d){st=badge(true);if(mine&&!kit)btn='<button class="editb" id="ed-info">แก้ไข</button>'}
+    else if(mine)btn=poke('go-info','รอข้อมูล');
+    else st=live(x).stage==='form'?'<span class="live">กำลังกรอก...</span>':x==='b'&&!R.claimed?'<span class="badge no">ยังไม่เปิดลิงก์</span>':'<span class="badge no">รอข้อมูล</span>';
+    return row(n,`ข้อมูลคุณ${nm(x)}${mine?' (คุณ)':''}`,st,btn,false)};
+  // row 3: lights up once both have saved; pressing it makes the questions
+  const ansRow=x=>{const d=R.done[x];let s;
+    if(d)s=badge(true);else{const L=live(x);s=L.stage==='answer'?`<span class="live">ตอบแล้ว ${L.n||0}/${R.game.questions.length}</span>`:'<span class="badge no">ยังไม่เริ่ม</span>'}
+    return `<div class="qrow"><span>คำตอบของ${nm(x)}</span>${s}</div>`};
+  let b3='';
+  if(working)b3='<span class="spin" aria-hidden="true"></span>';
+  else if(kit&&!R.done[me])b3=poke('go-play','เริ่มตอบ');
+  else if(infoBoth&&!kit)b3=poke('go-kit','กดรับ');
+  const r3=row(3,'รับคำถามสำหรับคุณสองคน',both?badge(true):'',b3,!infoBoth,
     (working?'<div class="busy" role="status">กำลังตั้งคำถามจากเรื่องของคุณสองคน<i>.</i><i>.</i><i>.</i><div class="busybar"><span></span></div></div>':'')+
-    (!kit&&!working?'<small>คำถามจะมาเองเมื่อทั้งสองคนกรอกเสร็จ</small>':'')+
-    (genErr?`<div class="err sm">${esc(genErr)}</div><button class="editb" id="retry" style="grid-area:auto;margin-top:4px">ลองอีกครั้ง</button>`:'')+
+    (!infoBoth?'<small>กดได้เมื่อกรอกข้อมูลครบทั้งสองคน</small>':'')+
+    (genErr?`<div class="err sm">${esc(genErr)}</div>`:'')+
     (kit?`<div class="qrows">${ansRow('a')}${ansRow('b')}</div>`:''));
-  const r5=row(5,'ดูผลลัพธ์และข้อเสนอแนะ',both?badge(true,'พร้อมแล้ว'):'',`<button class="btn px sbtn" id="s5" ${both?'':'disabled'}>ดูผล</button>`,!both);
+  const r4=row(4,'ดูผลลัพธ์',both?badge(true,'พร้อมแล้ว'):'',`<button class="btn px sbtn" id="s5" ${both?'':'disabled'}>ดูผล</button>`,!both);
+  // link box: A makes the partner's link right here, with copy + LINE
+  let linkBox='';
+  if(!has)linkBox='<button class="btn px" id="mk">สร้างลิงก์ส่งให้แฟน</button>';
+  else if(me==='a'&&!R.info.b){const url=bLink(),msg=`${R.names.a} ชวนเล่นเกม 8BIT สนิทใจ กดลิงก์แล้วกรอกข้อมูลของ${R.names.b}ได้เลย (ลิงก์นี้เปิดได้เครื่องเดียว) ${url}`;
+    linkBox=`<div class="linkbox"><label for="lk">ลิงก์สำหรับ ${nm('b')}</label>
+    <div class="lkrow"><input id="lk" type="text" readonly value="${esc(url)}"><button class="cpb" id="cp">คัดลอก</button></div>
+    <a class="lineb" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">ส่งทาง LINE</a>
+    <small>${R.claimed?`${nm('b')} เปิดลิงก์แล้ว ถ้าไม่ใช่ ${nm('b')} เปิด <button class="linkish" id="rl">สร้างลิงก์ใหม่</button>`:'ลิงก์นี้เปิดได้เครื่องเดียว อย่ากดเปิดเองนะ'}</small></div>`}
   hubView(`<h1 class="logo" aria-label="8BIT สนิทใจ"><span class="e">8BIT</span><span class="k">สนิทใจ</span></h1>
   <p class="tagline">บางเรื่องพูดยาก ให้เราช่วยพูด</p>
   <button class="howbig ${seen?'':'new'}" type="button" id="how-big">${seen?'':'<span class="tag">เริ่มที่นี่</span>'}<span class="ico"><i class="d icoAsk" style="--s:3"></i></span><span><b>How to play?</b><small>กดดูก่อนเริ่มเล่น</small></span><span class="go">›</span></button>
   <div class="panel px pick">
-    <label for="topic">จะเล่นกับใคร</label>
-    <div class="sel"><select id="topic" ${has?'disabled':''}>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===topic?'selected':''}>${t.name}</option>`).join('')}</select></div>
     <div class="names">
       <div class="field"><label for="nA">ชื่อเล่น A</label><input type="text" id="nA" maxlength="40" placeholder="ชื่อเล่นของคุณ" value="${esc(nameOf('a')||'')}" ${has?'disabled':''}></div>
-      <div class="field"><label for="nB">ชื่อเล่น B</label><input type="text" id="nB" maxlength="40" placeholder="ชื่อเล่นของอีกคน" value="${esc(nameOf('b')||'')}" ${has?'disabled':''}></div>
+      <div class="field"><label for="nB">ชื่อเล่น B</label><input type="text" id="nB" maxlength="40" placeholder="ชื่อเล่นของแฟน" value="${esc(nameOf('b')||'')}" ${has?'disabled':''}></div>
     </div>
-    ${has?`<p class="youare">คุณคือ ${nm(me)}</p>`:'<p class="youare">เล่นพร้อมกันสองคน ใช้เวลาประมาณ 12 นาที</p>'}
+    ${has?`<p class="youare">คุณคือ ${nm(me)}</p>`:''}
+    ${linkBox}
   </div>
-  <div class="steps2">${r1}${r2}${r3}${r4}${r5}</div>
+  <div class="steps2">${infoRow(1,'a')}${infoRow(2,'b')}${r3}${r4}</div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
   ${has&&me==='a'?'<button class="btn ghost" id="reset">เริ่มเกมใหม่</button>':''}
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,!top);
   onHub=true;fitTitles();
   $('#how-big').onclick=()=>window.openHow&&openHow();
-  $('#topic').onchange=e=>{pre.topic=e.target.value;savePre()};
   $('#nA').oninput=e=>{pre.a=e.target.value;savePre()};
   $('#nB').oninput=e=>{pre.b=e.target.value;savePre()};
-  if($('#go1'))$('#go1').onclick=startGame;
-  if($('#go2'))$('#go2').onclick=()=>shareView();
-  if($('#go3'))$('#go3').onclick=()=>form();
-  if($('#go4'))$('#go4').onclick=()=>play();
-  if($('#retry'))$('#retry').onclick=retryKit;
+  if($('#mk'))$('#mk').onclick=startGame;
+  if($('#cp'))$('#cp').onclick=async()=>{const u=$('#lk').value;try{await navigator.clipboard.writeText(u);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#lk').select()}};
+  if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh();drawHub('',false)}catch(e){drawHub(e.code==='b_done'?nameOf('b')+' กรอกเสร็จแล้ว สร้างลิงก์ใหม่ไม่ได้':'สร้างลิงก์ใหม่ไม่สำเร็จ ลองอีกครั้ง',false)}};
+  if($('#go-info'))$('#go-info').onclick=()=>form();
+  if($('#ed-info'))$('#ed-info').onclick=()=>form();
+  if($('#go-kit'))$('#go-kit').onclick=getKit;
+  if($('#go-play'))$('#go-play').onclick=()=>play();
   $('#s5').onclick=async()=>{try{await refresh();if(R&&R.answers)results()}catch(e){}};
   if($('#reset'))$('#reset').onclick=()=>{store.set('cur','');R=null;code=null;genErr='';drawHub('',true)};
   if(has&&!both)poll=setInterval(()=>{if(!document.hidden)refresh()},3000);
   if(window.demoHook)demoHook();
 }
 async function startGame(){
-  pre.a=$('#nA').value.trim();pre.b=$('#nB').value.trim();savePre();
+  pre.topic='love';pre.a=$('#nA').value.trim();pre.b=$('#nB').value.trim();savePre();
   if(!pre.a||!pre.b){drawHub('ใส่ชื่อเล่น A และ B ก่อนนะ',false);const el=$(!pre.a?'#nA':'#nB');el.focus();el.scrollIntoView({block:'center'});return}
-  // TODO payment: A pays here before the room is created (the server has the same TODO in "create").
-  const b=$('#go1');b.disabled=true;b.textContent='กำลังเริ่ม...';
+  const b=$('#mk');b.disabled=true;b.textContent='กำลังสร้างลิงก์...';
   try{
-    const r=await api('/api/room',{action:'create',topic:pre.topic,nameA:pre.a,nameB:pre.b,pass:passVal});
+    const r=await api('/api/room',{action:'create',topic:'love',nameA:pre.a,nameB:pre.b,pass:passVal});
     code=r.code;store.set('k-'+code,r.key);store.set('claim-'+code,r.claim);store.set('cur',code);
-    R=await room('status');remember();shareView();
+    R=await room('status');remember();drawHub('',false);
   }catch(e){drawHub(errText(e),false)}
 }
-async function retryKit(){genErr='';drawHub('',false);try{await room('kit');await refresh()}catch(e){genErr=errText(e);drawHub('',false)}}
+// step 3 button: make the questions for both (either person can press it, only one set is ever made)
+async function getKit(){
+  // TODO payment: decide with Poom whether payment goes here or before the link is made.
+  genErr='';kitFired=true;drawHub('',false);
+  try{for(let i=0;i<40;i++){const r=await room('kit');if(!r.pending)break;await new Promise(z=>setTimeout(z,3000))}
+    kitFired=false;await refresh();if(R&&R.kit)play();else drawHub('',false)}
+  catch(e){kitFired=false;genErr=errText(e);drawHub('',false)}
+}
 
 /* ---------- waiting screen: shows the other person's live status, moves on by itself ---------- */
 function waitFor(kind){waitKind=kind;myStage=kind==='info'?'wait-info':'wait-ans';drawWait();
@@ -542,17 +565,15 @@ function waitFor(kind){waitKind=kind;myStage=kind==='info'?'wait-info':'wait-ans
 function drawWait(){
   if(!R)return;const me=R.role,oth=me==='a'?'b':'a',O=esc(R.names[oth]),L=live(oth);
   if(waitKind==='info'){
-    if(R.kit){waitKind=null;play();return}
-    const making=R.kitBusy||(R.info.a&&R.info.b);
-    if(R.info.a&&R.info.b&&!R.kit&&!R.kitBusy&&!kitFired&&!genErr){kitFired=true;room('kit').then(()=>{kitFired=false;refresh()}).catch(e=>{kitFired=false;genErr=errText(e);drawWait()})}
-    if(genErr&&making){view(`<div class="err">${esc(genErr)}</div><button class="btn px" id="w-retry">ลองอีกครั้ง</button>`);$('#w-retry').onclick=()=>{genErr='';drawWait()};return}
+    if(R.kit||(R.info.a&&R.info.b)){waitKind=null;home();return}
+    const making=false;
     const line=making?'ครบสองคนแล้ว กำลังตั้งคำถามให้คุณสองคน...':!R.claimed?`${O} ยังไม่ได้เปิดลิงก์`:L.stage==='form'?`${O} กำลังกรอกข้อมูล...`:`รอ ${O} กรอกข้อมูล`;
     view(`<div class="loading"><img src="${SP[making?'happy':'mascot']}" alt=""><h2>${making?'กำลังตั้งคำถาม':'คุณกรอกเสร็จแล้ว'}</h2>
     <p class="live big">${line}</p><p class="muted">หน้านี้จะไปต่อเอง ไม่ต้องกดอะไร</p>
     ${making?'<div class="busybar"><span></span></div>':''}</div>
     ${!making&&me==='a'&&!R.claimed?'<button class="btn alt px" id="w-share">ส่งลิงก์ให้ '+O+' อีกครั้ง</button>':''}
     ${!making?'<button class="btn ghost back" id="w-edit">แก้ไขข้อมูลของฉัน</button>':''}`);
-    if($('#w-share'))$('#w-share').onclick=()=>{waitKind=null;shareView()};
+    if($('#w-share'))$('#w-share').onclick=()=>{waitKind=null;home()};
     if($('#w-edit'))$('#w-edit').onclick=()=>{waitKind=null;form()};
     return;
   }
@@ -616,7 +637,7 @@ function form(errMsg){
     if(!f.purpose&&!f.help&&!f.story)return bad('เล่าอย่างน้อย 1 ข้อในข้อ 2 ถึง 4 นะ จะได้คำถามที่ตรงกับคุณ');
     if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
     consentOK=true;const sb=$('#fsave');sb.disabled=true;sb.textContent='กำลังบันทึก...';
-    try{await room('info',{form:f,consent:true});draft={};myStage='wait-info';await refresh();if(R.kit){play();return}waitFor('info')}
+    try{await room('info',{form:f,consent:true});draft={};myStage='wait-info';await refresh();home()}
     catch(e2){sb.disabled=false;sb.textContent='บันทึก';bad(e2.code==='locked'?'รับคำถามไปแล้ว แก้ไขไม่ได้แล้ว':errText(e2))}
   };
 }
@@ -687,7 +708,7 @@ async function claim(c,t){
 }
 function shareView(){
   const other=R.names.b,url=bLink();
-  const msg=`${R.names.a} ชวนเล่นเกม 8BIT สนิทใจด้วยกันตอนนี้ กดลิงก์แล้วกรอกข้อมูลของ${other}ได้เลย ใช้เวลาประมาณ 12 นาที (ลิงก์นี้เปิดได้เครื่องเดียว) ${url}`;
+  const msg=`${R.names.a} ชวนเล่นเกม 8BIT สนิทใจ กดลิงก์แล้วกรอกข้อมูลของ${other}ได้เลย (ลิงก์นี้เปิดได้เครื่องเดียว) ${url}`;
   view(`<h2>ส่งลิงก์ให้ ${esc(other)}</h2>${sprites(['happy'])}
   <div class="panel px"><p><b>ชวน ${esc(other)} มาเล่นพร้อมกันตอนนี้ ต่างคนต่างกรอกข้อมูลในมือถือของตัวเอง และจะไม่เห็นสิ่งที่อีกคนกรอก</b></p>
   <p class="muted" style="color:var(--brown)">ลิงก์นี้เปิดได้เครื่องเดียว อย่ากดเปิดเองนะ ส่งให้ ${esc(other)} อย่างเดียว</p>

@@ -78,7 +78,7 @@ export default async function handler(req, res) {
     if (!nameA || !nameB) return send(res, 400, { error: "missing" });
     if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
     if (await overLimit(req, "room", ROOMS_PER_IP_PER_DAY)) return send(res, 429, { error: "limit" });
-    // TODO payment: A pays here, before the room exists. Questions are then made for free once both have filled in.
+    // TODO payment: not decided yet whether A pays here (before the link) or at "kit" (the step 3 button).
     const room = {
       topic: TOPICS[body.topic] ? body.topic : "love",
       names: { a: nameA, b: nameB },
@@ -152,7 +152,7 @@ export default async function handler(req, res) {
     return send(res, 200, { ok: true });
   }
 
-  // Called by either player's page as soon as both have filled in (paid for at "create").
+  // Step 3 button ("รับคำถามสำหรับคุณสองคน"): either player can press it once both have filled in; only one set is made.
   if (action === "kit") {
     if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "not_ready" });
     const existing = await redis.get(k.game);
