@@ -481,7 +481,7 @@ function drawHub(msg,top){
   const seen=store.get('howSeen')==='1';
   // rows 1-2: each person's own info. Mine = bouncy "รอข้อมูล" button, the other's = live status only.
   const infoRow=(n,x)=>{
-    if(!has)return row(n,`ข้อมูลคุณ ${nm(x)}`,'','',true,x==='a'?'<small>สร้างลิงก์ด้านบนก่อน</small>':'');
+    if(!has)return row(n,`ข้อมูลคุณ <span class="nm-${x}">${nm(x)}</span>`,'','',true,x==='a'?'<small>สร้างลิงก์ด้านบนก่อน</small>':'');
     const d=R.info[x],mine=x===me;let st='',btn='';
     if(d){st=badge(true);if(mine&&!kit)btn='<button class="editb" id="ed-info">แก้ไข</button>'}
     else if(mine)btn=poke('go-info','รอข้อมูล');
@@ -526,8 +526,9 @@ function drawHub(msg,top){
   <p class="note"><a href="/privacy.html" style="color:var(--beige)">ข้อมูลของคุณเก็บอย่างไร</a></p>`,!top);
   onHub=true;fitTitles();
   $('#how-big').onclick=()=>window.openHow&&openHow();
-  $('#nA').oninput=e=>{pre.a=e.target.value;savePre()};
-  $('#nB').oninput=e=>{pre.b=e.target.value;savePre()};
+  const live1=(x,v)=>document.querySelectorAll('.nm-'+x).forEach(el=>el.textContent=v.trim()||x.toUpperCase());
+  $('#nA').oninput=e=>{pre.a=e.target.value;savePre();live1('a',pre.a)};
+  $('#nB').oninput=e=>{pre.b=e.target.value;savePre();live1('b',pre.b)};
   if($('#mk'))$('#mk').onclick=startGame;
   if($('#cp'))$('#cp').onclick=async()=>{const u=$('#lk').value;try{await navigator.clipboard.writeText(u);$('#cp').textContent='คัดลอกแล้ว'}catch(e){$('#lk').select()}};
   if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh();drawHub('',false)}catch(e){drawHub(e.code==='b_done'?nameOf('b')+' กรอกเสร็จแล้ว สร้างลิงก์ใหม่ไม่ได้':'สร้างลิงก์ใหม่ไม่สำเร็จ ลองอีกครั้ง',false)}};
