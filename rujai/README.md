@@ -1,6 +1,6 @@
 # 8Bitกระชับมิตร (rujai)
 
-Personalised "2 ทางเลือก" game: player A opens the site and types both nicknames, each player fills in the same 10-question couple form (mostly taps, see api/_lib/form.js) on their own device (B via a one-time link), pressing step 3 has Claude write 8 cute questions from both forms, both answer separately, then both see a side-by-side comparison and a summary with ideas that suit both.
+Couples game: player A opens the site and types both nicknames, which picks 20 questions for this couple from the bank in api/_lib/bank.js (18 tap from 10 categories + 2 optional typed). Each player answers the same 20 about themselves on their own device (B via a one-time link) and can tick "hide from partner" per question. Once both are done, both see the answers side by side (hidden ones blanked on the server) and a summary from Claude that never mentions hidden answers.
 
 ## Deploy (Vercel)
 
@@ -13,11 +13,11 @@ Personalised "2 ทางเลือก" game: player A opens the site and type
 
 ## What is stored
 
-Room (names, topic, two device keys), each player's own form, the generated questions, both players' answers and the summary, each with a 30-day expiry. A player's form is only ever returned to that player's own key.
+Room (names, the couple's 20 question ids, two device keys), each player's answers and hidden list, and the summary, each with a 30-day expiry. Before both are done a player's answers are only returned to their own key; after that the partner gets them with hidden answers set to null.
 
 ## Limits
 
-- 30 new rooms and 10 question kits per IP per day (`api/room.js`).
-- Each game uses two Claude calls (questions + summary).
+- 30 new rooms per IP per day (`api/room.js`).
+- Each game uses one Claude call (the summary).
 
-Storage: Upstash Redis connected in Vercel on 2026-11-30 (free plan). Questions still need ANTHROPIC_API_KEY.
+Storage: Upstash Redis connected in Vercel on 2026-11-30 (free plan). The summary still needs ANTHROPIC_API_KEY.
