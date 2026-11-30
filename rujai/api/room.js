@@ -1,22 +1,21 @@
 // One endpoint for the whole game. A "room" holds two players: A (who opened the site) and B (who gets a link).
-// Each player has a secret key kept only on their own device. Every request must carry it, and the server
-// only returns that player's own form and questions. The other player's status (done / not done) is shared.
+// Each player has a secret key kept only on their own device. Every request must carry it.
+// Flow: A types both nicknames and makes the link (the room picks 20 questions from the bank) → each answers
+// the same 20 on their own phone → once both are done, both see the answers side by side (except answers a
+// player ticked "hide from partner") and a summary written by Claude.
 import crypto from "node:crypto";
 import { redis, TTL, newCode, send, validCode } from "./_lib/store.js";
-import { askJSON, AIError, QUESTIONS_SCHEMA, SUMMARY_SCHEMA, questionsPrompt, summaryPrompt } from "./_lib/ai.js";
-import { TOPICS } from "./_lib/topics.js";
-import { cleanForm } from "./_lib/form.js";
+import { askJSON, SUMMARY_SCHEMA, summaryPrompt } from "./_lib/ai.js";
+import { pickSet, qById } from "./_lib/bank.js";
 
 const ROOMS_PER_IP_PER_DAY = 30;
-const KITS_PER_IP_PER_DAY = 10;
-const STAGES = ["hub", "form", "wait-info", "answer", "wait-ans", "results"];
+const STAGES = ["hub", "form", "wait", "results"];
 
 const tok = () => crypto.randomBytes(18).toString("base64url");
 const same = (a, b) =>
   typeof a === "string" && typeof b === "string" && a.length === b.length &&
   crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const clip = (s, n) => String(s ?? "").trim().slice(0, n);
-const other = (r) => (r === "a" ? "b" : "a");
 
 async function overLimit(req, kind, max) {
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "x";
@@ -26,28 +25,49 @@ async function overLimit(req, kind, max) {
   return n > max;
 }
 
-function cleanPicks(picks, n) {
-  if (!Array.isArray(picks) || picks.length !== n) return null;
-  const out = [];
-  for (const p of picks) {
-    if (!p || (p.c !== "A" && p.c !== "B")) return null;
-    const r = Array.isArray(p.r) ? [...new Set(p.r.filter((j) => j === 0 || j === 1))] : [];
-    out.push({ c: p.c, r, other: clip(p.other, 120) });
+// The couple's 20 questions, as the page shows them.
+const questionsOf = (room) => room.qs.map((id) => {
+  const q = qById(id);
+  return { id, kind: q.kind, cat: q.cat || "", q: q.q, opts: q.opts || null };
+});
+
+// Keep only answers to this room's questions. Tap questions are required; typed ones are optional.
+function cleanAnswers(room, body) {
+  const a = (body && body.a) || {};
+  const out = { a: {}, hide: [] };
+  for (const id of room.qs) {
+    const q = qById(id), v = a[id];
+    if (q.kind === "one") {
+      if (!Number.isInteger(v) || v < 0 || v >= q.opts.length) return null;
+      out.a[id] = v;
+    } else if (q.kind === "two") {
+      const s = Array.isArray(v) ? [...new Set(v)].filter((j) => Number.isInteger(j) && j >= 0 && j < q.opts.length) : [];
+      if (s.length !== 2) return null;
+      out.a[id] = s.sort();
+    } else {
+      out.a[id] = clip(v, q.max);
+    }
   }
+  const hide = Array.isArray(body && body.hide) ? body.hide : [];
+  out.hide = room.qs.filter((id) => hide.includes(id));
   return out;
 }
 
+// What the partner may see of my answers: hidden ones are blanked.
+const forPartner = (x) => ({ a: Object.fromEntries(Object.entries(x.a).map(([id, v]) => [id, x.hide.includes(id) ? null : v])), hide: x.hide });
+
 const K = (code) => ({
-  room: `room:${code}`, claimed: `claimed:${code}`, game: `game:${code}`, kitlock: `kitlock:${code}`,
-  info: (r) => `info:${code}:${r}`, seen: (r) => `seen:${code}:${r}`, ans: (r) => `ans:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
+  room: `room:${code}`, claimed: `claimed:${code}`,
+  info: (r) => `info:${code}:${r}`, seen: (r) => `seen:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
 });
 
-async function makeSummary(k, room, game) {
-  const [ia, ib, aa, ab] = await redis.mget(k.info("a"), k.info("b"), k.ans("a"), k.ans("b"));
-  if (!aa || !ab) return null;
+async function makeSummary(k, room) {
+  const [ia, ib] = await redis.mget(k.info("a"), k.info("b"));
+  if (!ia || !ib) return null;
   if (!(await redis.set(k.sumlock, 1, { nx: true, ex: 600 }))) return null;
   try {
-    const summary = await askJSON(summaryPrompt(room, game, aa, ab, ia, ib), SUMMARY_SCHEMA);
+    // TODO payment: decide with Poom whether payment happens before the link or here (the only paid step).
+    const summary = await askJSON(summaryPrompt(room, ia, ib), SUMMARY_SCHEMA);
     await redis.set(k.sum, summary, { ex: TTL });
     return summary;
   } catch (e) {
@@ -68,10 +88,8 @@ export default async function handler(req, res) {
     if (!nameA || !nameB) return send(res, 400, { error: "missing" });
     if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
     if (await overLimit(req, "room", ROOMS_PER_IP_PER_DAY)) return send(res, 429, { error: "limit" });
-    // TODO payment: not decided yet whether A pays here (before the link) or at "kit" (the step 3 button).
     const room = {
-      topic: TOPICS[body.topic] ? body.topic : "love",
-      names: { a: nameA, b: nameB },
+      topic: "love", names: { a: nameA, b: nameB }, qs: pickSet(),
       keyA: tok(), keyB: null, claim: tok(), createdAt: Date.now(),
     };
     let code = null;
@@ -100,30 +118,26 @@ export default async function handler(req, res) {
 
   const role = same(body.key, room.keyA) ? "a" : room.keyB && same(body.key, room.keyB) ? "b" : null;
   if (!role) return send(res, 403, { error: "key" });
+  const other = role === "a" ? "b" : "a";
 
   if (action === "status") {
-    // Presence: what each player is doing right now (filling in, answering n of 8), so the other sees it live.
-    if (STAGES.includes(body.stage)) {
-      await redis.set(k.seen(role), { stage: body.stage, n: Math.max(0, Math.min(20, Number(body.n) || 0)), at: Date.now() }, { ex: 60 });
-    }
-    const [ia, ib, game, aa, ab, sum, kitlock, sa, sb] = await redis.mget(
-      k.info("a"), k.info("b"), k.game, k.ans("a"), k.ans("b"), k.sum, k.kitlock, k.seen("a"), k.seen("b"));
-    const on = (x) => (x && Date.now() - x.at < 15000 ? { stage: x.stage, n: x.n } : {});
-    const both = !!(aa && ab);
+    if (STAGES.includes(body.stage)) await redis.set(k.seen(role), { stage: body.stage, at: Date.now() }, { ex: 60 });
+    const [ia, ib, sum, sa, sb] = await redis.mget(k.info("a"), k.info("b"), k.sum, k.seen("a"), k.seen("b"));
+    const on = (x) => (x && Date.now() - x.at < 15000 ? { stage: x.stage } : {});
+    const both = !!(ia && ib);
+    const mine = role === "a" ? ia : ib, theirs = role === "a" ? ib : ia;
     return send(res, 200, {
-      role, topic: room.topic, names: room.names, claimed: !!room.keyB,
+      role, names: room.names, claimed: !!room.keyB,
+      questions: questionsOf(room),
       info: { a: !!ia, b: !!ib },
-      kit: !!game, kitBusy: !game && !!kitlock,
-      done: { a: !!aa, b: !!ab },
-      mine: game ? null : (role === "a" ? ia : ib) || null, // own form only, for editing before the kit
-      game: game ? { title: game.title, questions: game.questions } : null,
-      answers: both ? { a: aa, b: ab } : null,
+      mine: mine || null,
+      answers: both ? { [role]: mine, [other]: forPartner(theirs) } : null,
       summary: both ? sum || null : null,
       live: { a: on(sa), b: on(sb) },
     });
   }
 
-  // A makes a fresh link for B (only while B has not filled in yet), e.g. if the old one was opened by someone else.
+  // A makes a fresh link for B (only while B has not answered yet), e.g. if the old one was opened by someone else.
   if (action === "relink") {
     if (role !== "a") return send(res, 403, { error: "only_a" });
     if (await redis.get(k.info("b"))) return send(res, 409, { error: "b_done" });
@@ -134,68 +148,24 @@ export default async function handler(req, res) {
     return send(res, 200, { claim: room.claim });
   }
 
+  // Save my answers. Editable until both have answered.
   if (action === "info") {
-    if (await redis.get(k.game)) return send(res, 409, { error: "locked" });
-    const f = cleanForm(body.form);
-    if (!f || !body.consent) return send(res, 400, { error: "missing" });
-    await redis.set(k.info(role), f, { ex: TTL });
-    return send(res, 200, { ok: true });
-  }
-
-  // Step 3 button ("รับคำถามสำหรับคุณสองคน"): either player can press it once both have filled in; only one set is made.
-  if (action === "kit") {
-    if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "not_ready" });
-    const existing = await redis.get(k.game);
-    if (existing) return send(res, 200, { ok: true });
-    const [ia, ib] = await redis.mget(k.info("a"), k.info("b"));
-    if (!ia || !ib) return send(res, 409, { error: "need_info" });
-    if (!(await redis.set(k.kitlock, 1, { nx: true, ex: 300 }))) return send(res, 202, { pending: true });
-    if (await overLimit(req, "kit", KITS_PER_IP_PER_DAY)) {
-      await redis.del(k.kitlock);
-      return send(res, 429, { error: "limit" });
-    }
-    let out;
-    try {
-      out = await askJSON(questionsPrompt(room, ia, ib), QUESTIONS_SCHEMA);
-    } catch (e) {
-      await redis.del(k.kitlock);
-      const c = e instanceof AIError ? e.code : "upstream";
-      console.error("kit failed", c, e.message);
-      return send(res, c === "busy" ? 429 : 502, { error: c });
-    }
-    const questions = (out.questions || [])
-      .filter((q) => q && q.q && q.a && q.b)
-      .slice(0, 8)
-      .map((q) => ({ q: q.q, a: q.a, b: q.b, ra: (q.ra || []).slice(0, 2), rb: (q.rb || []).slice(0, 2) }));
-    if (questions.length < 4) {
-      await redis.del(k.kitlock);
-      return send(res, 502, { error: "upstream" });
-    }
-    await redis.set(k.game, { title: clip(out.title || "8BIT สนิทใจ", 80), questions, createdAt: Date.now() }, { ex: TTL });
-    await redis.del(k.kitlock);
-    return send(res, 200, { ok: true });
-  }
-
-  if (action === "answer") {
-    const game = await redis.get(k.game);
-    if (!game) return send(res, 409, { error: "no_kit" });
-    const picks = cleanPicks(body.picks, game.questions.length);
-    if (!picks) return send(res, 400, { error: "bad_picks" });
-    if (!(await redis.set(k.ans(role), picks, { nx: true, ex: TTL }))) return send(res, 409, { error: "already_answered" });
+    const [mine, theirs] = await redis.mget(k.info(role), k.info(other));
+    if (mine && theirs) return send(res, 409, { error: "locked" });
+    const x = cleanAnswers(room, body);
+    if (!x || !body.consent) return send(res, 400, { error: "missing" });
+    await redis.set(k.info(role), x, { ex: TTL });
     let summary = null;
-    if (await redis.get(k.ans(other(role)))) {
-      if (process.env.ANTHROPIC_API_KEY) summary = await makeSummary(k, room, game).catch(() => null);
-    }
+    if (theirs && process.env.ANTHROPIC_API_KEY) summary = await makeSummary(k, room).catch(() => null);
     return send(res, 200, { ok: true, summary });
   }
 
   if (action === "summary") {
-    const [game, existing] = await redis.mget(k.game, k.sum);
+    const existing = await redis.get(k.sum);
     if (existing) return send(res, 200, { summary: existing });
-    if (!game) return send(res, 409, { error: "no_kit" });
     if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "not_ready" });
     try {
-      const summary = await makeSummary(k, room, game);
+      const summary = await makeSummary(k, room);
       return summary ? send(res, 200, { summary }) : send(res, 202, { pending: true });
     } catch (e) {
       return send(res, 502, { error: e.code || "upstream" });
