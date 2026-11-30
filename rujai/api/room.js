@@ -5,10 +5,10 @@ import crypto from "node:crypto";
 import { redis, TTL, newCode, send, validCode } from "./_lib/store.js";
 import { askJSON, AIError, QUESTIONS_SCHEMA, SUMMARY_SCHEMA, questionsPrompt, summaryPrompt } from "./_lib/ai.js";
 import { TOPICS } from "./_lib/topics.js";
+import { cleanForm } from "./_lib/form.js";
 
 const ROOMS_PER_IP_PER_DAY = 30;
 const KITS_PER_IP_PER_DAY = 10;
-const STATUS_IDS = ["good", "some", "serious"];
 const STAGES = ["hub", "form", "wait-info", "answer", "wait-ans", "results"];
 
 const tok = () => crypto.randomBytes(18).toString("base64url");
@@ -24,16 +24,6 @@ async function overLimit(req, kind, max) {
   const n = await redis.incr(k);
   if (n === 1) await redis.expire(k, 60 * 60 * 26);
   return n > max;
-}
-
-function cleanForm(f) {
-  f = f || {};
-  return {
-    status: STATUS_IDS.includes(f.status) ? f.status : "",
-    purpose: clip(f.purpose, 300),
-    help: clip(f.help, 300),
-    story: clip(f.story, 1500),
-  };
 }
 
 function cleanPicks(picks, n) {
@@ -147,7 +137,7 @@ export default async function handler(req, res) {
   if (action === "info") {
     if (await redis.get(k.game)) return send(res, 409, { error: "locked" });
     const f = cleanForm(body.form);
-    if (!f.status || !(f.purpose || f.help || f.story) || !body.consent) return send(res, 400, { error: "missing" });
+    if (!f || !body.consent) return send(res, 400, { error: "missing" });
     await redis.set(k.info(role), f, { ex: TTL });
     return send(res, 200, { ok: true });
   }

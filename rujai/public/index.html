@@ -99,6 +99,14 @@ a.btn{display:block}
 .tone label:has(input:checked){background:var(--orange);box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
 .tone label:has(input:checked) b,.tone label:has(input:checked) small{color:var(--ink)}
 .tone label:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+.fsec{margin:14px 0 -4px;font-family:var(--th);font-weight:700;font-size:15px;color:var(--orange);letter-spacing:.02em}
+.fsec:first-child{margin-top:0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips2 label{display:flex;align-items:center;gap:6px;background:#fffaf0;border-radius:999px;padding:7px 12px;box-shadow:0 0 0 2px var(--beige);cursor:pointer;font-size:15px;color:var(--navy)}
+.chips2 input{position:absolute;opacity:0;pointer-events:none}
+.chips2 label:has(input:checked){background:var(--orange);color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-weight:600}
+.chips2 label:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:2px}
+.flabel small{font-weight:400;color:var(--brown)}
 .stat{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .stat label{display:flex;align-items:center;gap:10px;background:#fffaf0;border-radius:12px;padding:10px 12px;box-shadow:0 0 0 2px var(--beige);cursor:pointer;font-size:16px}
 .stat input{width:20px;height:20px;flex:none;accent-color:var(--orange)}
@@ -586,9 +594,6 @@ function drawWait(){
   <p class="muted">${O} ตอบเสร็จเมื่อไหร่ จะไปหน้าผลลัพธ์พร้อมกันเอง</p></div>`);
 }
 
-/* ---------- form (each person fills their own side) ---------- */
-const STATUS=[['good','ดีอยู่แล้ว อยากรู้ใจกันมากขึ้น'],['some','มีเรื่องค้างคาใจนิดหน่อย'],['serious','มีเรื่องต้องคุยกันจริงจัง']];
-const TIP='<b>ยิ่งเล่าละเอียด คำถามยิ่งตรงใจ</b>เล่าได้ทุกเรื่อง ทั้งปัญหาที่เจอ สิ่งที่อยากรู้จากใจอีกคน หรือสิ่งที่หวังจากเกมนี้ ยิ่งเราเข้าใจเรื่องของคุณมากเท่าไร คำถามทั้ง 8 ข้อก็ยิ่งเป็นของคุณสองคนจริง ๆ<br>สิ่งที่พิมพ์ตรงนี้ อีกคนจะไม่เห็น';
 const TOPICS={
  love:{ic:'♥',name:'แฟน / คนคุย',who:'แฟน / คนคุย',
   ex:{me:'มิ้นท์',you:'บอส',status:'some',purpose:'อยากรู้ว่าเขาจริงจังกับเราแค่ไหน',help:'อยากให้คุยเรื่องอนาคตกันได้โดยไม่อึดอัด',story:'คบกัน 2 ปี บอสทำงานดึก ไม่ค่อยมีเวลาคุย เราน้อยใจบ่อยแต่ไม่กล้าบอก เพราะกลัวเขาเหนื่อย เวลามีเรื่องกันบอสจะเงียบไปก่อน แล้วค่อยกลับมาง้อเหมือนไม่มีอะไร'}},
@@ -605,37 +610,63 @@ const TOPICS={
  roommate:{ic:'▣',name:'รูมเมท / คนที่จะอยู่ด้วยกัน',who:'รูมเมท',
   ex:{me:'ออม',you:'มายด์',status:'some',purpose:'อยากรู้ว่าเรามีมาตรฐานเรื่องห้องตรงกันแค่ไหน',help:'อยากตกลงเวลาเงียบ และการแบ่งค่าน้ำค่าไฟ',story:'อยู่ห้องเดียวกัน 6 เดือน มายด์ชอบพาเพื่อนมาห้องดึก ๆ ส่วนเราต้องตื่นเช้า มายด์ใจดีแต่ลืมเก็บของ เราไม่อยากทะเลาะเลยไม่เคยพูดตรง ๆ'}},
 };
+/* ---------- form (each person fills their own side): same 10 questions for both. Ids must match api/_lib/form.js ---------- */
+const DAYS=[['home','นอนอยู่บ้านด้วยกัน'],['cafe','ไปคาเฟ่ เดินเล่น'],['trip','ทริปต่างจังหวัด'],['apart','ต่างคนต่างพักแล้วค่อยเจอ']];
+const FORM=[
+ {sec:'เรื่องของเราสองคน'},
+ {id:'len',kind:'one',ask:()=>'คบกันมานานแค่ไหนแล้ว',opts:[['talk','ยังคุยๆ'],['lt1','ไม่ถึงปี'],['y13','1-3 ปี'],['y3','3 ปีขึ้นไป']]},
+ {id:'now',kind:'one',ask:()=>'ตอนนี้เราสองคนเป็นแบบไหน',opts:[['close','ตัวติดกันตลอด'],['busy','ต่างคนต่างยุ่งแต่ยังหวาน'],['far','อยู่ไกลกัน'],['plan','กำลังวางแผนอนาคต']]},
+ {sec:'เรื่องของเรา'},
+ {id:'dayMe',kind:'one',ask:()=>'วันหยุดในฝันของเรา',opts:DAYS},
+ {id:'sulk',kind:'one',ask:o=>`เวลางอน เราอยากให้${o}ทำอะไร`,opts:[['now','มาง้อทันที'],['space','ให้เวลาเงียบๆ ก่อน'],['food','ซื้อของกินมาง้อ'],['ask','ถามตรงๆ ว่าเป็นอะไร']]},
+ {id:'tired',kind:'one',ask:o=>`เวลาเหนื่อยๆ เราอยากได้อะไรจาก${o}`,opts:[['hug','กอดเฉยๆ'],['listen','ฟังเราบ่น'],['eat','พาไปกินของอร่อย'],['alone','ขอพักคนเดียวสักแป๊บ']]},
+ {id:'joy',kind:'two',ask:()=>'อะไรทำให้เราใจฟูที่สุด',opts:[['words','คำพูดหวานๆ'],['touch','กอด จับมือ'],['gift','ของขวัญเล็กๆ'],['acts','ทำอะไรให้'],['time','มีเวลาให้กันเต็มที่']]},
+ {secf:o=>`เรื่องของ${o} (มุมที่เรามอง)`},
+ {id:'dayYou',kind:'one',ask:o=>`คิดว่าวันหยุดในฝันของ${o}คือแบบไหน`,opts:DAYS},
+ {id:'more',kind:'one',ask:o=>`คิดว่า${o}อยากให้เราทำอะไรมากขึ้น`,opts:[['time','มีเวลาให้'],['chat','ตอบแชตไวขึ้น'],['trip','พาไปเที่ยว'],['love','บอกรักบ่อยขึ้น'],['calm','ใจเย็นขึ้น']]},
+ {id:'cute',kind:'text',max:200,ask:o=>`${o}น่ารักที่สุดตอนไหน`},
+ {sec:'ไม่บังคับ'},
+ {id:'know',kind:'text',max:500,ask:o=>`อยากให้${o}รู้อะไรเกี่ยวกับเราสักเรื่อง`},
+];
 let draft={},consentOK=false;
+function readForm(){const f={};FORM.forEach(q=>{if(!q.id)return;
+  if(q.kind==='one'){const r=document.querySelector(`input[name="f-${q.id}"]:checked`);f[q.id]=r?r.value:''}
+  else if(q.kind==='two')f[q.id]=[...document.querySelectorAll(`input[name="f-${q.id}"]:checked`)].map(x=>x.value);
+  else f[q.id]=$('#f-'+q.id).value.trim()});return f}
 function form(errMsg){
   myStage='form';
-  const me=R?R.role:'a',T=TOPICS[R?R.topic:pre.topic],EX=T.ex;
+  const me=R?R.role:'a',O=esc(nameOf(me==='a'?'b':'a')||'แฟน');
   const d=Object.keys(draft).length?draft:(R&&R.mine)||{};
-  const st=d.status||'';
-  const area=(k,n,l,max,extra='')=>`<div class="field${k==='story'?' tipf':''}"><div class="flabel"><label for="f-${k}">${n}. ${l}</label>${extra}</div>${k==='story'?`<div class="tipbox" id="tipbox" role="dialog" aria-label="คำแนะนำ" hidden><button type="button" class="tipx" id="tipx" aria-label="ปิด">×</button>${TIP}</div>`:''}<textarea id="f-${k}" maxlength="${max}" ${k==='story'?'':`placeholder="Example : ${esc(EX[k])}"`}${k==='story'?' style="min-height:130px"':''}>${esc(d[k])}</textarea></div>`;
-  view(`<p class="playw">เล่นกับ : <span>${esc(T.name)}</span></p>
-  <h2>รู้จักคุณ${esc(nameOf(me))}</h2>
-  <p class="muted">${esc(nameOf(me==='a'?'b':'a'))} จะไม่เห็นสิ่งที่คุณพิมพ์ตรงนี้</p>
+  let n=0;
+  const body=FORM.map(q=>{
+    if(q.sec||q.secf)return `<p class="fsec">${q.sec?q.sec:q.secf(O)}</p>`;
+    n++;const opt=q.kind!=='text'&&n<=8;
+    const lab=`${n}. ${q.ask(O)}${q.kind==='two'?' <small>(เลือก 2)</small>':''}${q.kind==='text'&&q.id==='cute'?' <small>(ไม่บังคับ)</small>':''}${opt?' <span class="req">*</span>':''}`;
+    if(q.kind==='text')return `<div class="field"><label class="flabel" for="f-${q.id}">${lab}</label><textarea id="f-${q.id}" maxlength="${q.max}" style="min-height:${q.id==='know'?96:64}px" placeholder="${q.id==='cute'?'เช่น ตอนง่วงแล้วพูดไม่รู้เรื่อง':'เรื่องที่อยากให้รู้ แต่ยังไม่เคยบอก'}">${esc(d[q.id]||'')}</textarea></div>`;
+    const type=q.kind==='two'?'checkbox':'radio';const cur=d[q.id];
+    return `<div class="field"><div class="flabel" id="l-${q.id}">${lab}</div><div class="chips2" role="${type==='radio'?'radiogroup':'group'}" aria-labelledby="l-${q.id}">${q.opts.map(([v,t])=>`<label><input type="${type}" name="f-${q.id}" value="${v}" ${(Array.isArray(cur)?cur.includes(v):cur===v)?'checked':''}>${t}</label>`).join('')}</div></div>`;
+  }).join('');
+  view(`<h2>ข้อมูลคุณ${esc(nameOf(me))}</h2>
+  <p class="muted">ติ๊กเป็นหลัก ประมาณ 1 นาที</p>
   <form class="panel px" id="f" novalidate>
-   <div class="field"><div class="flabel" id="st-l">1. ความสัมพันธ์คุณสองคนเป็นยังไงบ้าง <span class="req">*</span></div><div class="stat" role="radiogroup" aria-labelledby="st-l">${STATUS.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${v===st?'checked':''}>${l}</label>`).join('')}</div></div>
-   ${area('purpose',2,'จุดประสงค์ของการเล่นเกมนี้',300)}
-   ${area('help',3,'ถ้าเกมนี้ช่วยได้ 1 อย่าง อยากให้ช่วยอะไร',300)}
-   ${area('story',4,'เพิ่มเติม เล่าเรื่องของคุณได้เต็มที่',1500,'<button type="button" class="tip" id="tip" aria-expanded="false" aria-controls="tipbox" aria-label="อ่านคำแนะนำ">!</button>')}
+   ${body}
+   <p class="note" style="color:var(--brown);text-align:left">ข้อ 9-10 ${O} จะไม่เห็นสิ่งที่คุณพิมพ์ ส่วนข้อที่ติ๊ก บางข้ออาจถูกหยิบมาเล่าในผลลัพธ์แบบน่ารักๆ เช่น ใครเดาใจใครถูก</p>
    <label class="consent"><input type="checkbox" id="f-ok" ${consentOK||(R&&R.mine)?'checked':''}><span>ยินยอมให้ใช้ข้อมูลนี้เพื่อตั้งคำถาม และลบทิ้งภายใน 30 วัน</span></label>
    <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
    <button class="btn px" type="submit" id="fsave">บันทึก</button>
    <button class="btn ghost back" type="button" id="back">← กลับ</button>
   </form>`);
-  $('#back').onclick=()=>{draft={};home()};
+  $('#back').onclick=()=>{draft=readForm();home()};
   if(!R){home();return}
-  const tipSet=o=>{$('#tipbox').hidden=!o;$('#tip').setAttribute('aria-expanded',String(o))};
-  $('#tip').onclick=e=>{e.stopPropagation();tipSet($('#tipbox').hidden)};$('#tipx').onclick=()=>tipSet(false);
-  $('#tipbox').onclick=e=>e.stopPropagation();$('#f').addEventListener('click',()=>{if(!$('#tipbox').hidden)tipSet(false)});
+  $('#f').addEventListener('change',()=>{$('#ferr').hidden=true});
+  // pick-two: stop at two
+  app.querySelectorAll('input[name="f-joy"]').forEach(x=>x.onchange=()=>{const on=[...app.querySelectorAll('input[name="f-joy"]:checked')];if(on.length>2)x.checked=false});
   $('#f').onsubmit=async e=>{e.preventDefault();
-    const r=document.querySelector('input[name=status]:checked');
-    const f={status:r?r.value:''};['purpose','help','story'].forEach(k=>f[k]=$('#f-'+k).value.trim());draft=f;
-    const err=$('#ferr'),bad=m=>{err.textContent=m;err.hidden=false;err.scrollIntoView({block:'center'})};
-    if(!f.status)return bad('เลือกข้อ 1 ก่อนนะ ว่าตอนนี้คุณสองคนเป็นยังไงบ้าง');
-    if(!f.purpose&&!f.help&&!f.story)return bad('เล่าอย่างน้อย 1 ข้อในข้อ 2 ถึง 4 นะ จะได้คำถามที่ตรงกับคุณ');
+    const f=readForm();draft=f;
+    const err=$('#ferr'),bad=(m,id)=>{err.textContent=m;err.hidden=false;const el=id&&$('#l-'+id);(el||err).scrollIntoView({block:'center'})};
+    let k=0;for(const q of FORM){if(!q.id)continue;k++;
+      if(q.kind==='one'&&!f[q.id])return bad(`ยังไม่ได้เลือกข้อ ${k} นะ`,q.id);
+      if(q.kind==='two'&&f[q.id].length!==2)return bad(`ข้อ ${k} เลือก 2 อย่างนะ`,q.id)}
     if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
     consentOK=true;const sb=$('#fsave');sb.disabled=true;sb.textContent='กำลังบันทึก...';
     try{await room('info',{form:f,consent:true});draft={};myStage='wait-info';await refresh();home()}
@@ -732,11 +763,11 @@ function results(){
   const rows=Qs.map((Q,i)=>{const x=a.a[i]||{},y=a.b[i]||{};const eq=x.c&&x.c===y.c;if(eq)same++;
     const why=p=>{const rs=(p.c==='A'?Q.ra:Q.rb)||[];const t=(p.r||[]).map(j=>rs[j]).filter(Boolean);if(p.other)t.push(p.other);return t.length?t.map(esc).join(', '):'-'};
     const opt=p=>p.c?`${p.c}: ${esc(p.c==='A'?Q.a:Q.b)}`:'-';
-    return `<div class="res px"><span class="tag ${eq?'same':'diff'}">${eq?'ตรงกัน':'คิดต่างกัน'}</span><b>${i+1}. ${esc(Q.q)}</b>
+    return `<div class="res px"><span class="tag ${eq?'same':'diff'}">${eq?'ใจตรงกัน':'คนละแบบ'}</span><b>${i+1}. ${esc(Q.q)}</b>
     <div class="who"><div><b>${esc(N.a)}</b>${opt(x)}<br><span style="color:var(--brown)">เพราะ ${why(x)}</span></div><div><b>${esc(N.b)}</b>${opt(y)}<br><span style="color:var(--brown)">เพราะ ${why(y)}</span></div></div></div>`});
   view(`<h1>${esc(G.title)}</h1>${sprites(['mascot','woman'])}
-  <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ข้อที่ ${esc(N.a)} กับ ${esc(N.b)} เลือกตรงกัน</p>
-  <div class="panel px" id="sum"><b>สรุปผลของคุณสองคน</b><p style="color:var(--brown)" id="sumt">กำลังสรุปว่าควรคุยกันเรื่องไหน...</p></div>
+  <div class="score">${same}/${Qs.length}</div><p style="text-align:center">ใจตรงกัน ${same} จาก ${Qs.length} ข้อ ${same>=Math.ceil(Qs.length*.75)?'คู่นี้หวานใช้ได้':same>=Math.ceil(Qs.length/2)?'เข้าขากันดีเลย':'ต่างกันแบบเติมเต็มกัน'}</p>
+  <div class="panel px" id="sum"><b>สรุปผลของคุณสองคน</b><p style="color:var(--brown)" id="sumt">กำลังสรุปผลให้คู่นี้...</p></div>
   ${rows.join('')}
   <button class="btn ghost back" id="h">← กลับหน้าแรก</button>`);
   $('#h').onclick=()=>home();
@@ -744,10 +775,12 @@ function results(){
 }
 function drawSum(s){
   const t=$('#sumt');if(!t)return;t.hidden=true;const el=$('#sum');
+  const L=(title,arr,f)=>arr&&arr.length?`<p>${title}</p><ul>${arr.map(f).join('')}</ul>`:'';
   el.insertAdjacentHTML('beforeend',`<p><b>${esc(s.headline)}</b></p>
-  ${s.same&&s.same.length?`<p>เรื่องที่คิดเหมือนกัน</p><ul>${s.same.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  ${s.talk&&s.talk.length?`<p>เรื่องที่น่าคุยกันต่อ</p><ul>${s.talk.map(x=>`<li>${esc(x.topic)}<br><i>ลองถามกันว่า: ${esc(x.ask)}</i></li>`).join('')}</ul>`:''}
-  ${s.ideas&&s.ideas.length?`<p>ทางที่น่าจะโอเคทั้งคู่</p><ul>${s.ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`);
+  ${L('ใจตรงกัน',s.same,x=>`<li>${esc(x)}</li>`)}
+  ${L('รู้ใจกันแค่ไหน',s.know,x=>`<li>${esc(x)}</li>`)}
+  ${L('เรื่องที่ควรรู้ไว้',s.talk,x=>`<li>${esc(x.topic)}<br><i>ลองถามกันว่า: ${esc(x.ask)}</i></li>`)}
+  ${L('ไอเดียสำหรับเดตครั้งหน้า',s.ideas,x=>`<li>${esc(x)}</li>`)}`);
 }
 async function fetchSum(n){
   try{const r=await room('summary');if(r.summary){drawSum(r.summary);return}}
