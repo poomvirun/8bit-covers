@@ -28,13 +28,15 @@ window.fetch=async(url,opt)=>{
   if(u.pathname==='/api/config')return json({needPass:false,ready:true});
   await new Promise(r=>setTimeout(r,b.action==='kit'?1800:250));
   if(b.action==='create'){const code='DEMO'+String(Math.floor(Math.random()*90)+10);
-    D.games[code]={topic:b.topic,names:{a:b.nameA,b:b.nameB},keyA:tok(),keyB:null,claim:tok(),info:{},ans:{},game:null};return json({code,key:D.games[code].keyA,claim:D.games[code].claim})}
+    D.games[code]={topic:b.topic,names:{a:b.nameA,b:b.nameB},keyA:tok(),keyB:null,claim:tok(),info:{},ans:{},game:null,seen:{}};return json({code,key:D.games[code].keyA,claim:D.games[code].claim})}
   const g=D.games[b.code];if(!g)return json({error:'not_found'},404);
   if(b.action==='claim'){if(g.keyB||b.claim!==g.claim)return json({error:'used'},409);g.keyB=tok();return json({key:g.keyB})}
   const role=b.key===g.keyA?'a':g.keyB&&b.key===g.keyB?'b':null;if(!role)return json({error:'key'},403);
   const both=!!(g.ans.a&&g.ans.b);
   const S={headline:'ตัวอย่างสรุป: สองคนคิดคล้ายกันเรื่องเวลาพัก แต่ต่างกันเรื่องวิธีจัดการตอนไม่พอใจ',same:['อยากมีเวลาอยู่ด้วยกันแบบสบาย ๆ'],talk:[{topic:'เวลาไม่พอใจ ใครอยากพูดเลย ใครอยากรอ',ask:'ถ้าเราไม่พอใจกัน อยากให้อีกคนทำยังไงก่อน'},{topic:'วันเดต',ask:'อาทิตย์นี้ว่างวันไหนบ้าง'}],ideas:['ตกลงกันว่าถ้าไม่พอใจ ขอเวลาพักได้ 1 ชั่วโมง แล้วค่อยกลับมาคุย','ล็อกวันเดตไว้เดือนละ 2 ครั้ง ที่เหลือแล้วแต่ว่าง']};
-  if(b.action==='status')return json({role,topic:g.topic,names:g.names,claimed:!!g.keyB,info:{a:!!g.info.a,b:!!g.info.b},kit:!!g.game,kitBusy:false,done:{a:!!g.ans.a,b:!!g.ans.b},mine:g.game?null:g.info[role]||null,game:g.game,answers:both?g.ans:null,summary:both?S:null});
+  if(b.action==='status'&&b.stage)g.seen[role]={stage:b.stage,n:b.n||0,at:Date.now()};
+  const on=x=>x&&Date.now()-x.at<15000?{stage:x.stage,n:x.n}:{};
+  if(b.action==='status')return json({live:{a:on(g.seen.a),b:on(g.seen.b)},role,topic:g.topic,names:g.names,claimed:!!g.keyB,info:{a:!!g.info.a,b:!!g.info.b},kit:!!g.game,kitBusy:false,done:{a:!!g.ans.a,b:!!g.ans.b},mine:g.game?null:g.info[role]||null,game:g.game,answers:both?g.ans:null,summary:both?S:null});
   if(b.action==='relink'){if(g.info.b)return json({error:'b_done'},409);g.keyB=null;g.claim=tok();return json({claim:g.claim})}
   if(b.action==='info'){if(g.game)return json({error:'locked'},409);g.info[role]=b.form;return json({ok:true})}
   if(b.action==='kit'){g.game={title:'เกมของ'+g.names.a+'กับ'+g.names.b,questions:Q()};return json({ok:true})}
@@ -46,10 +48,10 @@ window.fetch=async(url,opt)=>{
 <div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: คำถามเป็นตัวอย่าง ไม่ได้ตั้งจากเรื่องของคุณจริง</div>
 '''
 # demo helper: let one person also answer as the partner (button under step 5 while waiting)
-mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{if(!R||!code)return;const g=DEMO.games[code];if(!g)return;const box=document.querySelector('.steps2');if(!box)return;
- const b=document.createElement('button');b.className='btn ghost';b.style.cssText='font-size:14px;color:var(--yellow)';
- b.textContent='(ตัวอย่าง) สลับไปเป็น '+(R.role==='a'?g.names.b:g.names.a);
- b.onclick=()=>{if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;home()};box.after(b)};
+mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{};
+addEventListener('load',()=>{const b=document.createElement('button');b.id='demo-sw';b.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99;background:#F0BA3C;color:#0C0E1A;border:0;border-radius:999px;padding:8px 14px;font:600 13px Mitr,sans-serif;box-shadow:0 0 0 3px #0C0E1A';
+ b.textContent='(ตัวอย่าง) สลับเป็นอีกคน';b.onclick=()=>{if(!R||!code)return;const g=DEMO.games[code];if(!g)return;
+ if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;waitKind=null;home()};document.body.appendChild(b)});
 })();
 </script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')
