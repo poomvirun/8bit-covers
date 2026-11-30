@@ -9,6 +9,7 @@ import { TOPICS } from "./_lib/topics.js";
 const ROOMS_PER_IP_PER_DAY = 30;
 const KITS_PER_IP_PER_DAY = 10;
 const STATUS_IDS = ["good", "some", "serious"];
+const STAGES = ["hub", "form", "wait-info", "answer", "wait-ans", "results"];
 
 const tok = () => crypto.randomBytes(18).toString("base64url");
 const same = (a, b) =>
@@ -48,7 +49,7 @@ function cleanPicks(picks, n) {
 
 const K = (code) => ({
   room: `room:${code}`, claimed: `claimed:${code}`, game: `game:${code}`, kitlock: `kitlock:${code}`,
-  info: (r) => `info:${code}:${r}`, ans: (r) => `ans:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
+  info: (r) => `info:${code}:${r}`, seen: (r) => `seen:${code}:${r}`, ans: (r) => `ans:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
 });
 
 async function makeSummary(k, room, game) {
@@ -75,7 +76,9 @@ export default async function handler(req, res) {
   if (action === "create") {
     const nameA = clip(body.nameA, 40), nameB = clip(body.nameB, 40);
     if (!nameA || !nameB) return send(res, 400, { error: "missing" });
+    if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
     if (await overLimit(req, "room", ROOMS_PER_IP_PER_DAY)) return send(res, 429, { error: "limit" });
+    // TODO payment: A pays here, before the room exists. Questions are then made for free once both have filled in.
     const room = {
       topic: TOPICS[body.topic] ? body.topic : "love",
       names: { a: nameA, b: nameB },
@@ -109,8 +112,13 @@ export default async function handler(req, res) {
   if (!role) return send(res, 403, { error: "key" });
 
   if (action === "status") {
-    const [ia, ib, game, aa, ab, sum, kitlock] = await redis.mget(
-      k.info("a"), k.info("b"), k.game, k.ans("a"), k.ans("b"), k.sum, k.kitlock);
+    // Presence: what each player is doing right now (filling in, answering n of 8), so the other sees it live.
+    if (STAGES.includes(body.stage)) {
+      await redis.set(k.seen(role), { stage: body.stage, n: Math.max(0, Math.min(20, Number(body.n) || 0)), at: Date.now() }, { ex: 60 });
+    }
+    const [ia, ib, game, aa, ab, sum, kitlock, sa, sb] = await redis.mget(
+      k.info("a"), k.info("b"), k.game, k.ans("a"), k.ans("b"), k.sum, k.kitlock, k.seen("a"), k.seen("b"));
+    const on = (x) => (x && Date.now() - x.at < 15000 ? { stage: x.stage, n: x.n } : {});
     const both = !!(aa && ab);
     return send(res, 200, {
       role, topic: room.topic, names: room.names, claimed: !!room.keyB,
@@ -121,6 +129,7 @@ export default async function handler(req, res) {
       game: game ? { title: game.title, questions: game.questions } : null,
       answers: both ? { a: aa, b: ab } : null,
       summary: both ? sum || null : null,
+      live: { a: on(sa), b: on(sb) },
     });
   }
 
@@ -143,10 +152,9 @@ export default async function handler(req, res) {
     return send(res, 200, { ok: true });
   }
 
+  // Called by either player's page as soon as both have filled in (paid for at "create").
   if (action === "kit") {
-    if (role !== "a") return send(res, 403, { error: "only_a" });
     if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "not_ready" });
-    if (process.env.PLAY_PASS && body.pass !== process.env.PLAY_PASS) return send(res, 401, { error: "need_pass" });
     const existing = await redis.get(k.game);
     if (existing) return send(res, 200, { ok: true });
     const [ia, ib] = await redis.mget(k.info("a"), k.info("b"));
@@ -156,7 +164,6 @@ export default async function handler(req, res) {
       await redis.del(k.kitlock);
       return send(res, 429, { error: "limit" });
     }
-    // TODO payment: take payment from A here, then continue.
     let out;
     try {
       out = await askJSON(questionsPrompt(room, ia, ib), QUESTIONS_SCHEMA);
