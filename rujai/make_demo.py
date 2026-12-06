@@ -4,7 +4,7 @@ src=open('public/index.html').read()
 head=re.search(r'<head>(.*?)</head>',src,re.S).group(1)
 body=re.search(r'<body>(.*?)</body>',src,re.S).group(1)
 head=re.sub(r'<meta charset[^>]*>|<meta name="viewport"[^>]*>','',head)
-head=head.replace('<title>8BIT สนิทใจ</title>','<title>8BIT สนิทใจ (ตัวอย่าง)</title>')
+head=head.replace('<title>Better Together</title>','<title>Better Together (ตัวอย่าง)</title>')
 bank=open('api/_lib/bank.js').read().replace('export const ','const ').replace('export function ','function ')
 mock=r'''<script>
 // DEMO MODE: no AI, no server. Same question bank as the real site; the summary is a fixed sample.
@@ -35,9 +35,11 @@ window.fetch=async(url,opt)=>{
    advice:[{title:'(ตัวอย่าง) คำแนะนำเล็กๆ',body:'คำแนะนำที่ทำได้จริง เฉพาะกับคู่นี้',refs:['w_try']}],
    notes:[{qid:'c_give',note:'(ตัวอย่าง) โน้ตสั้นๆ จะขึ้นใต้ข้อที่น่าสนใจ'}],analysis_metadata:{data_quality:'enough',limits:''}};
   if(b.action==='status'&&b.stage)g.seen[role]={stage:b.stage,at:Date.now()};
+  if(b.action==='status'&&Number.isInteger(b.n))(g.prog=g.prog||{})[role]=b.n;
+  const cnt=x=>g.info[x]?g.qs.length:((g.prog||{})[x]||0);
   const on=x=>x&&Date.now()-x.at<15000?{stage:x.stage}:{};
   if(b.action==='status')return json({role,names:g.names,claimed:!!g.keyB,questions:qs(g),info:{a:!!g.info.a,b:!!g.info.b},mine:g.info[role]||null,
-    answers:both?{[role]:g.info[role],[other]:forPartner(g.info[other])}:null,summary:both?S:null,live:{a:on(g.seen.a),b:on(g.seen.b)}});
+    answers:both?{[role]:g.info[role],[other]:forPartner(g.info[other])}:null,summary:both?S:null,live:{a:on(g.seen.a),b:on(g.seen.b)},progress:{a:cnt('a'),b:cnt('b'),total:g.qs.length}});
   if(b.action==='relink'){if(g.info.b)return json({error:'b_done'},409);g.keyB=null;g.claim=tok();return json({claim:g.claim})}
   if(b.action==='info'){if(both)return json({error:'locked'},409);if(!b.consent||g.qs.some(id=>b.a[id]===undefined||b.a[id]===''))return json({error:'missing'},400);g.info[role]={a:b.a,hide:(b.hide||[]).filter(id=>g.qs.includes(id))};return json({ok:true})}
   if(b.action==='summary'){await new Promise(r=>setTimeout(r,1500));return json({summary:S})}
@@ -50,7 +52,7 @@ window.fetch=async(url,opt)=>{
 mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{};
 addEventListener('load',()=>{const b=document.createElement('button');b.id='demo-sw';b.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99;background:#F0BA3C;color:#0C0E1A;border:0;border-radius:999px;padding:8px 14px;font:600 13px Mitr,sans-serif;box-shadow:0 0 0 3px #0C0E1A';
  b.textContent='(ตัวอย่าง) สลับเป็นอีกคน';b.onclick=()=>{if(!R||!code)return;const g=DEMO.games[code];if(!g)return;
- if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;home()};document.body.appendChild(b)});
+ if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;resetDraft();openGame(code)};document.body.appendChild(b)});
 })();
 </script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')
