@@ -384,7 +384,7 @@ sup.ord{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
 .item p{margin:0;line-height:1.7}
 .views>div{font-size:15px;line-height:1.6}
 .lbl{display:inline-block;font-size:12px;font-weight:700;background:var(--beige);color:var(--ink);padding:0 8px;border-radius:6px;margin-right:6px}
-.bridge .lbl{background:var(--green);color:#fff}
+.bridge .lbl{background:var(--navy);color:var(--yellow)}
 .ask{background:rgba(240,186,60,.15);border-left:4px solid var(--yellow);padding:8px 10px;border-radius:6px;color:var(--ivory)}
 .adv{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}.adv li::marker{font-family:var(--px);color:var(--orange)}
 .adv h3{margin:0 0 4px;font-size:17px}.adv p{margin:0;line-height:1.7}
@@ -744,7 +744,7 @@ function results(){
   if(R.summary&&R.summary.v===2)drawSum(R.summary);else fetchSum(0);
 }
 function aiLoading(msg){return `<section class="chap px loadchap"><div class="loading"><img src="${SP.happy}" alt=""><h2>กำลังอ่านคำตอบของคุณสองคน</h2>
-  <p class="muted" id="sumt">${esc(msg||'ใช้เวลาประมาณ 30-60 วินาที ระหว่างนี้เลื่อนลงไปดูคำตอบของกันและกันก่อนได้')}</p><div class="busybar"><span></span></div></div></section>`}
+  <p class="muted" id="sumt">${esc(msg||'ใช้เวลาประมาณ 1 นาที ระหว่างนี้เลื่อนลงไปดูคำตอบของกันและกันก่อนได้')}</p><div class="busybar"><span></span></div></div></section>`}
 function answersHTML(){
   const A=R.answers,N=R.names,notes={};
   ((R.summary&&R.summary.notes)||[]).forEach(n=>notes[n.qid]=n.note);

@@ -118,7 +118,10 @@ export function cleanSummary(room, s) {
   const hidden = new Set([...(room._hidden || [])]);
   const ok = (id) => room.qs.includes(id) && !hidden.has(id);
   const fix = (arr, n) => (Array.isArray(arr) ? arr : []).slice(0, n).map((x) => ({ ...x, refs: (x.refs || []).filter(ok) }));
-  return {
+  // the model sometimes writes raw ids ("ข้อ c_contact") into text: show them as question numbers
+  const num = (t) => String(t).replace(/(ข้อ\s*)?\b([cw]_[a-z]+)\b/g, (m, pre, id) => { const i = room.qs.indexOf(id); return i < 0 ? m : "ข้อ " + (i + 1); });
+  const txt = (v) => (typeof v === "string" ? num(v) : Array.isArray(v) ? v.map(txt) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "refs" || k === "qid" ? x : txt(x)])) : v);
+  return txt({
     v: 2,
     big_picture: s.big_picture || { title: "", body: "" },
     connections: fix(s.connections, 3),
@@ -127,5 +130,5 @@ export function cleanSummary(room, s) {
     advice: fix(s.advice, 3),
     notes: (s.notes || []).filter((n) => ok(n.qid)).slice(0, 8),
     analysis_metadata: s.analysis_metadata || { data_quality: "enough", limits: "" },
-  };
+  });
 }
