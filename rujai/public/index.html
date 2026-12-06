@@ -693,6 +693,7 @@ dialog.b-how.closing{animation:bpopout .2s ease-in forwards}
 .b-deco i svg{width:100%;height:auto;display:block}
 .b-deco i *{animation:none!important}
 @keyframes bdeco{50%{transform:rotate(var(--r)) translateY(-6px)}}
+.b-desc .ln{display:block;white-space:nowrap}.b-desc .b-ls.wrap .ln{white-space:normal}
 </style>
 </head>
 <body>
@@ -1105,12 +1106,13 @@ function page(idx){
   <div class="b-scene">${B_BG[["rb","arch","sun","moon","rb"][L[idx].ci]]}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
   <div class="b-sheet b-rp" style="--hg:${B_HG[idx%B_HG.length]}">${bDeco(p.icon||'heart')}<img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}><span class="b-pill">${c.t}</span>${n>1?`<span class="b-pn">${i+1}/${n}</span>`:''}</p>
   <h2 class="b-h big up" ${bD()}>${String(p.headline||'').split('\n').map((l,j,a)=>`<span class="hl hl${j}">${rich(l.replace(/\*\*/g,''))}${j===a.length-1?`<img class="hlh" src="${IMG.heart}" alt="">`:''}</span>`).join('<br>')}</h2>
-  <div class="b-desc">${p.paras.map(t=>`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
+  <div class="b-desc">${p.paras.map(t=>String(t).includes('\n')?`<p class="up b-ls" ${bD()}>${String(t).split('\n').map(l=>`<span class="ln">${rich(l)}</span>`).join('')}</p>`:`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
   <div class="b-nav"><button class="b-pv sq" id="pv" type="button" aria-label="กลับหน้าหัวข้อ">‹</button><button class="b-ig" id="sh" type="button">${B_IG}<span>แชร์ลงสตอรี่</span></button><button class="b-btn nx" id="nx" type="button">${last?'จบ ♡':'ถัดไป ›'}</button></div></div>`);
   $('#x').onclick=()=>results();
   $('#pv').onclick=()=>results();
   $('#nx').onclick=()=>last?results():page(idx+1);
   $('#sh').onclick=()=>btStory(L[idx]);
+  bLineFit();setTimeout(bLineFit,350);setTimeout(bLineFit,1200);
   bNames($('#bt .b-desc'),[[N.a,pre.av.a],[N.b,pre.av.b]]);
   bStoryNav($('#bt'),()=>idx>0?page(idx-1):results(),()=>last?results():page(idx+1));
 }
@@ -1121,6 +1123,10 @@ const B_THEME={heart:['heart','gift','star'],bowl:['bowl','cup','glass'],house:[
 function bDeco(icon){const t=B_THEME[icon]||[icon,'heart','star'];
   const spots=[[80,3,15,-10,0],[71,27,11,8,1],[83,42,19,6,0],[69,62,15,-6,2],[86,66,12,10,1],[4,76,15,-8,2],[44,80,12,0,0]];
   return `<div class="b-deco" aria-hidden="true">${spots.map(([x,y,w,r,k],i)=>`<i style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;animation-delay:${i*.7}s">${iconSVG(t[k]||icon)}</i>`).join('')}</div>`}
+// paragraphs written as lines: keep each line whole; if one is too wide, shrink that paragraph a little, and only as a last resort let it wrap
+function bLineFit(){document.querySelectorAll('#bt .b-ls').forEach(p=>{p.style.fontSize='';p.classList.remove('wrap');
+  const over=()=>[...p.children].some(l=>l.scrollWidth>p.clientWidth+1);let f=parseFloat(getComputedStyle(p).fontSize);
+  while(over()&&f>13){f-=.5;p.style.fontSize=f+'px'}if(over())p.classList.add('wrap')})}
 // colour each nickname in the text like its character (boy blue, girl pink)
 function bNames(root,list){if(!root)return;list=list.filter(([n])=>n&&n.trim()).sort((x,y)=>y[0].length-x[0].length);if(!list.length)return;
   const re=new RegExp(list.map(([n])=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
@@ -1173,7 +1179,7 @@ async function btStory(P){
     const FN=`400 ${46*k|0}px Mitr`,FB=`600 ${46*k|0}px Mitr`,mw=tk=>tk.reduce((a,q)=>{x.font=q.b?FB:FN;return a+x.measureText(q.t).width},0);
     for(const para of P.p.paras){x.font=FN;const spc=x.measureText(' ').width;let line=[],lw=0;
       const flush=()=>{let cx=90;for(const tk of line){for(const q of tk){x.font=q.b?FB:FN;x.fillStyle=q.b?'#D81B60':'#4A3A60';if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}cx+=spc}y+=80*k;line=[];lw=0};
-      for(const tk of bTok(para)){const w=mw(tk);if(line.length&&lw+spc+w>900)flush();lw+=(line.length?spc:0)+w;line.push(tk)}if(line.length)flush();y+=36*k}
+      for(const ln of String(para).split('\n')){for(const tk of bTok(ln)){const w=mw(tk);if(line.length&&lw+spc+w>900)flush();lw+=(line.length?spc:0)+w;line.push(tk)}if(line.length)flush()}y+=36*k}
     return y};
   let k=1;while(k>.6&&draw(k,true)>H-300)k-=.05;draw(k,false);
   x.textAlign='center';x.font='500 40px Mitr';x.fillStyle='#FFE9F2';x.fillText('Better Together',W/2,150);
