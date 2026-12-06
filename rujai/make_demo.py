@@ -25,7 +25,7 @@ window.fetch=async(url,opt)=>{
   if(b.action==='create'){const code='DEMO'+String(Math.floor(Math.random()*90)+10);
     D.games[code]={names:{a:b.nameA,b:b.nameB},qs:pickSet(),keyA:tok(),keyB:null,claim:tok(),info:{},seen:{}};return json({code,key:D.games[code].keyA,claim:D.games[code].claim})}
   const g=D.games[b.code];if(!g)return json({error:'not_found'},404);
-  if(b.action==='claim'){if(g.keyB||b.claim!==g.claim)return json({error:'used'},409);g.keyB=tok();return json({key:g.keyB})}
+  if(b.action==='claim'){if(b.claim!==g.claim)return json({error:'used'},403);if(!g.keyB)g.keyB=tok();return json({key:g.keyB})}
   const role=b.key===g.keyA?'a':g.keyB&&b.key===g.keyB?'b':null;if(!role)return json({error:'key'},403);
   const other=role==='a'?'b':'a',both=!!(g.info.a&&g.info.b);
   const S={v:3,

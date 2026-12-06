@@ -111,8 +111,14 @@ export default async function handler(req, res) {
 
   // B opens the link for the first time: the link's one-time token is swapped for B's own key.
   if (action === "claim") {
+    // The partner's link works every time it is opened (in-app browsers like LINE/IG often forget what they stored).
+    // "สร้างลิงก์ใหม่" (relink) changes the claim, so an old link stops working.
     if (!same(body.claim, room.claim)) return send(res, 403, { error: "used" });
-    if (!(await redis.set(k.claimed, 1, { nx: true, ex: TTL }))) return send(res, 409, { error: "used" });
+    if (room.keyB) return send(res, 200, { key: room.keyB });
+    if (!(await redis.set(k.claimed, 1, { nx: true, ex: TTL }))) {
+      const again = await redis.get(k.room); // two opens at the same moment: hand back the key the first one made
+      return again && again.keyB ? send(res, 200, { key: again.keyB }) : send(res, 409, { error: "busy" });
+    }
     room.keyB = tok();
     await redis.set(k.room, room, { keepTtl: true });
     return send(res, 200, { key: room.keyB });
