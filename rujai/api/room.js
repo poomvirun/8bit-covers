@@ -59,7 +59,7 @@ const forPartner = (x) => ({ a: Object.fromEntries(Object.entries(x.a).map(([id,
 
 const K = (code) => ({
   room: `room:${code}`, claimed: `claimed:${code}`,
-  info: (r) => `info:${code}:${r}`, seen: (r) => `seen:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
+  info: (r) => `info:${code}:${r}`, seen: (r) => `seen:${code}:${r}`, prog: (r) => `prog:${code}:${r}`, sum: `sum:${code}`, sumlock: `sumlock:${code}`,
 });
 
 async function makeSummary(k, room) {
@@ -124,7 +124,11 @@ export default async function handler(req, res) {
 
   if (action === "status") {
     if (STAGES.includes(body.stage)) await redis.set(k.seen(role), { stage: body.stage, at: Date.now() }, { ex: 60 });
-    const [ia, ib, sum, sa, sb] = await redis.mget(k.info("a"), k.info("b"), k.sum, k.seen("a"), k.seen("b"));
+    // how many questions I have answered so far (shown to my partner while they wait)
+    const n = Number(body.n);
+    if (Number.isInteger(n) && n >= 0 && n <= room.qs.length) await redis.set(k.prog(role), n, { ex: TTL });
+    const [ia, ib, sum, sa, sb, pa, pb] = await redis.mget(k.info("a"), k.info("b"), k.sum, k.seen("a"), k.seen("b"), k.prog("a"), k.prog("b"));
+    const cnt = (info, p) => (info ? room.qs.length : Number(p) || 0);
     const on = (x) => (x && Date.now() - x.at < 15000 ? { stage: x.stage } : {});
     const both = !!(ia && ib);
     const mine = role === "a" ? ia : ib, theirs = role === "a" ? ib : ia;
@@ -136,6 +140,7 @@ export default async function handler(req, res) {
       answers: both ? { [role]: mine, [other]: forPartner(theirs) } : null,
       summary: both ? sum || null : null,
       live: { a: on(sa), b: on(sb) },
+      progress: { a: cnt(ia, pa), b: cnt(ib, pb), total: room.qs.length },
     });
   }
 
