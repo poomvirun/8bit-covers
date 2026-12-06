@@ -615,6 +615,61 @@ body.btm .scr>.in{padding:0!important;gap:0!important;min-height:0}
 @keyframes sshine{0%,50%{left:-50%}100%{left:140%}}
 @media (prefers-reduced-motion:reduce){.bigstart,.bigstart:after,.howbtn{animation:none!important}}
 @media(max-height:620px){.land .ttl{margin-top:42px;font-size:clamp(40px,12vw,52px)}.bigstart{padding:14px 18px!important}.land .lart img{height:clamp(180px,38vh,300px)}}
+/* names, players, share, wait, faq */
+.b-tl{flex:none;border:0;background:#ffffff2e;color:#fff;font:500 13px Mitr,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
+.b-names{display:flex;flex-direction:column;gap:10px;margin-top:clamp(12px,2vh,18px)}
+.b-lab{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#6A5A80;font-weight:500}
+.b-lab input{font:16px Mitr,sans-serif;border:0;border-radius:14px;padding:12px 14px;background:#fff;box-shadow:inset 0 0 0 1.5px #D9C6EE;color:var(--ink2);width:100%}
+.b-lab input:focus{outline:0;box-shadow:inset 0 0 0 2px #E0447C}
+.b-swap{position:relative;border:0;background:none;padding:0;cursor:pointer;display:block}
+.b-swap i{position:absolute;right:-6px;top:-4px;width:22px;height:22px;border-radius:50%;background:#fff;color:#D81B60;font:700 12px Mitr;font-style:normal;display:grid;place-items:center;box-shadow:0 2px 0 #B02C5F55}
+.b-players{display:flex;flex-direction:column;gap:8px;margin-top:clamp(12px,2vh,16px)}
+.b-prow{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.62);border-radius:14px;padding:8px 12px;box-shadow:inset 0 0 0 1.5px #ffffffcc}
+.b-prow img{width:34px;height:auto;image-rendering:pixelated;flex:none}
+.b-prow>div{flex:1}.b-prow b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}.b-prow small{display:block;font-size:13px;color:#7A6A90}
+.b-prow.ok small{color:#2E9B5F;font-weight:500}.b-prow.on small{color:#D81B60;font-weight:500}
+.b-prow .you{font-size:11px;font-weight:500;background:#F1E6FF;color:#5B45A6;padding:1px 7px;border-radius:999px;vertical-align:2px}
+.b-prow .mb{height:5px;border-radius:5px;background:#EADCF6;margin-top:4px;overflow:hidden}.b-prow .mb i{display:block;height:100%;background:#E0447C;border-radius:5px}
+.b-share{margin-top:14px}
+.b-share .row{display:flex;gap:8px;margin-top:8px}
+.b-chip.big{flex:1;justify-content:center;padding:10px 12px;font-size:14.5px;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 1.5px #D9C6EE}
+.b-chip.line{background:#06C755;color:#fff;box-shadow:none}.b-chip.line svg{width:18px;height:18px}
+.b-lk{margin-top:8px;width:100%;font:13px Mitr,sans-serif;border:0;border-radius:10px;padding:8px 10px;background:#fff;box-shadow:inset 0 0 0 1.5px #D9C6EE}
+.b-wbar{display:flex;align-items:center;gap:10px;margin-top:16px}.b-wbar .bar{flex:1;height:10px;border-radius:10px;background:#ffffffaa;overflow:hidden;box-shadow:inset 0 0 0 1.5px #ffffffcc}
+.b-wbar .bar i{display:block;height:100%;background:linear-gradient(90deg,#FF6FA0,#E0447C);border-radius:10px;transition:width .5s}.b-wbar b{font-weight:600;color:var(--ink2);font-size:15px}
+.b-live{margin:10px 0 0;font-size:15px;color:#4A3A60;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.b-live .dot{width:9px;height:9px;border-radius:50%;background:#B79BD8;flex:none}.b-live.on .dot{background:#2EC46F;animation:bpulse 1.2s ease-in-out infinite}
+.b-faq{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.b-faq details{background:rgba(255,255,255,.62);border-radius:14px;padding:9px 13px;box-shadow:inset 0 0 0 1.5px #ffffffcc}
+.b-faq summary{cursor:pointer;font-weight:500;font-size:15px;color:var(--ink2);list-style:none}.b-faq summary::-webkit-details-marker{display:none}
+.b-faq summary:after{content:"+";float:right;color:#D81B60;font-weight:600}.b-faq details[open] summary:after{content:"−"}
+.b-faq p{margin:6px 0 2px;font-size:14px;line-height:1.65;color:#4A3A60}
+.b-sheet.b-scroll{overflow-y:auto}
+.bt{text-align:left}.bt .b-sm{text-align:center}
+/* how to play pop-up */
+dialog.b-how{border:0;padding:0;margin:auto;border-radius:26px;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;background:transparent;box-shadow:0 18px 50px #1E153899}
+dialog.b-how::backdrop{background:rgba(30,21,56,.72)}
+dialog.b-how[open]{animation:bpopin .34s cubic-bezier(.2,.8,.2,1)}
+dialog.b-how[open]::backdrop{animation:bfade .3s ease}
+dialog.b-how.closing{animation:bpopout .2s ease-in forwards}
+@keyframes bpopin{from{opacity:0;transform:scale(.86) translateY(14px)}}
+@keyframes bpopout{to{opacity:0;transform:scale(.9) translateY(10px)}}
+.b-howin{display:block;overflow:visible;min-height:0;border-radius:26px}
+.b-howin .b-x{position:absolute;right:12px;top:12px;z-index:5!important}
+.b-howin .b-scene{height:150px;padding-top:12px}
+.b-howin .b-sheet{flex:none;overflow:visible;border-radius:26px 26px 0 0;padding-bottom:0}
+.b-howin .b-nav{padding-bottom:20px}
+.b-emo{position:absolute;font-size:20px;line-height:1;animation:bbob 2.6s ease-in-out infinite;z-index:3}
+.b-tl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+.b-tl>li{display:grid;grid-template-columns:44px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.b-tl>li:last-child{padding-bottom:4px}
+.b-tl>li:not(:last-child)::before{content:"";position:absolute;left:20px;top:46px;bottom:2px;width:4px;background:repeating-linear-gradient(#E0447C 0 6px,transparent 6px 11px);opacity:.75}
+.b-tl .ico{width:44px;height:44px;border-radius:13px;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #F4C3D8,0 3px 0 #E0447C55}
+.b-tl .ico svg{width:30px;height:auto;overflow:visible}
+.b-tl .tag{margin:2px 0 2px;font-size:13px;font-weight:600;color:#D81B60}
+.b-foot{margin:6px 0 0;text-align:center;font-size:13.5px;color:#6A5A80}
+@media (prefers-reduced-motion:reduce){dialog.b-how[open],dialog.b-how.closing,.b-emo{animation:none}}
+@media(max-height:640px){.b-howin .b-scene{height:96px}.b-howin .b-spr{width:40px}.b-howin .b-prop{width:48px}.b-howin .b-cat{display:none}.b-howin .b-sheet{padding-top:14px}.b-tl{margin-top:8px}.b-tl>li{padding-bottom:8px;grid-template-columns:38px 1fr;gap:10px}.b-tl .ico{width:38px;height:38px}.b-tl>li:not(:last-child)::before{left:17px;top:40px}.b-howin .b-p{font-size:14.5px;line-height:1.55}.b-howin .b-nav{padding:10px 0 14px}.b-howin .b-h{font-size:21px}}
 </style>
 </head>
 <body>
@@ -699,71 +754,6 @@ async function refresh(stage){
   catch(e){refreshErr=(e&&e.code)||'net';if(e.code==='not_found'||e.code==='key'||e.code==='old'){if(curCode()===c)store.set('cur','');R=null;code=null}}
 }
 
-/* ---------- 2. names + link + each person's answer button (a page, not a popup) ---------- */
-async function game(msg){
-  setUrl();myStage='hub';
-  const c=curCode();
-  if(c&&keyOf(c)){if(code!==c){code=c;R=null}
-    if(!R){show('names','night',`<div class="npanel"><div class="ld"><b>กำลังตรวจสอบสถานะผู้เล่น...</b><div class="busy"><i></i></div></div></div>`);await refresh('hub');if(screen!=='names')return;if(!R)return gameErr(refreshErr)}}
-  else{code=null;R=null}
-  drawGame(msg);
-  if(R&&!(R.info.a&&R.info.b))poll=setInterval(async()=>{if(document.hidden||screen!=='names')return;await refresh('hub');const j=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);if(j!==lastS)drawGame()},3000);
-}
-const PENCIL='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#7D6293" d="M11 1h2v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H1v-4h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1z"/><path fill="#FFD27E" d="M11 3h1v1h1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1z"/></svg>';
-function drawGame(msg){
-  const has=!!R,me=has?R.role:'a',both=has&&R.info.a&&R.info.b;
-  lastS=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);
-  const nm=x=>esc(nameOf(x)||(x==='a'?'คุณ':'แฟน'));
-  const pimg=x=>ART[pre.av[x]==='girl'?'girlP':'boyP'];
-  const card=x=>{const lab=has?(x===me?'คุณ':'แฟน'):(x==='a'?'ชื่อเล่นของคุณ':'ชื่อเล่นของแฟน'),id='n'+x.toUpperCase();
-    return `<div class="pl"><button class="pf" type="button" data-av="${x}" aria-label="เปลี่ยนตัวละคร"><img src="${pimg(x)}" alt=""></button>
-    <label class="nlab" for="${id}">${lab}</label>
-    <div class="nfield"><input type="text" id="${id}" maxlength="40" placeholder="${x==='a'?'เช่น พีช':'เช่น มินนี่'}" value="${esc(nameOf(x)||'')}" ${has?'disabled':''}>${has?'':PENCIL}</div>
-    ${has&&R.info[x]?'<span class="chip">✓ ตอบครบแล้ว</span>':''}</div>`};
-  let link='';
-  if(has&&me==='a'&&!R.info.b){const url=bLink(),m=`${R.names.a} ชวนเล่นเกม Better Together กดลิงก์แล้วตอบคำถามของ${R.names.b}ได้เลย ${url}`;
-    link=`<section class="share" aria-label="แชร์ลิงก์"><div class="shh"><b>แชร์เกมให้แฟน ♡</b><small>ส่งลิงก์ให้ ${nm('b')} กดแล้วตอบคำถามในเครื่องตัวเองได้เลย</small></div>
-    <div class="row"><button class="btn cp" id="cp">คัดลอกลิงก์</button><a class="btn line" href="https://line.me/R/msg/text/?${encodeURIComponent(m)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>
-    <input id="lk" type="text" readonly value="${esc(url)}" hidden aria-label="ลิงก์">
-    ${R.claimed?`<small>${nm('b')} เปิดลิงก์แล้ว · ถ้าไม่ใช่ ${nm('b')} <button class="linkish" id="rl">สร้างลิงก์ใหม่</button></small>`:''}</section>`}
-  // one box, one row per player: avatar, name, status, progress
-  const row=x=>{const done=R.info[x],n=progOf(x),T=total(),on=!done&&(n>0||live(x).stage==='form');
-    const st=done?['ok','ตอบครบแล้ว ✓',`${T}/${T}`]:on?['on','กำลังตอบ',`${n}/${T}`]:['idle','ยังไม่ได้ตอบ',''];
-    return `<div class="prow ${st[0]}"><img class="pav" src="${pimg(x)}" alt=""><div class="pinfo"><div class="pline"><b>${nm(x)}</b>${x===me?'<span class="you">คุณ</span>':''}</div>
-    <div class="pst"><span class="stc">${st[1]}</span>${st[2]?`<span class="cnt">${st[2]}</span>`:''}</div>${on?`<div class="mini-bar"><i style="width:${n/T*100}%"></i></div>`:''}</div></div>`};
-  let act='',cap='';
-  if(!has)act='<button class="btn" id="mk">เริ่มตอบคำถาม</button>';
-  else if(both)act='<button class="btn" id="s5">ดูผลลัพธ์ของเรา ♡</button>';
-  else if(!R.info[me]){act=`<button class="btn" id="go-info">${progOf(me)?'ตอบคำถามต่อ':'เริ่มตอบคำถาม'}</button>`;cap=`สำหรับ ${nm(me)}`}
-  else act=`<div class="waitnote"><span class="dotlive"></span>รอ ${nm(other())} ตอบคำถาม</div>`;
-  show('names','night',`<div class="npanel"><div class="crown"><i style="left:22px;top:22px"></i><i class="p" style="left:40px;top:2px"></i><img src="${IMG.heart}" alt=""><i class="p" style="right:38px;top:0"></i><i style="right:20px;top:26px"></i></div>
-  <div><h2 class="h">มาเริ่มเล่นกันเถอะ!</h2><p class="hsub">${has?'ต่างคนต่างตอบในเครื่องตัวเอง แล้วมาดูผลลัพธ์ด้วยกัน ♡':'กรอกชื่อเล่นของทั้งสองคน เพื่อเข้าสู่เกมกันเลย ♡'}</p></div>
-  ${has?`<div class="players">${row('a')}${row('b')}</div>`:`<div class="duo">${card('a')}<img class="hrt px8" src="${IMG.heart}" alt="">${card('b')}</div>`}</div>
-  ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  <div class="act">${act}${cap?`<small class="cap">${cap}</small>`:''}</div>
-  ${link}
-  <nav class="subnav">${has&&me==='a'?'<button class="lnk" id="reset">สร้างเกมใหม่</button><span aria-hidden="true">·</span>':''}<button class="lnk" id="h">กลับหน้าหลัก</button></nav>
-  <div class="ground bleed"><img src="${ART.groundK}" alt=""></div>`);
-  app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const x=b.dataset.av;pre.av[x]=pre.av[x]==='girl'?'boy':'girl';savePre();drawGame()});
-  if(!has){$('#nA').oninput=e=>{pre.a=e.target.value;savePre()};$('#nB').oninput=e=>{pre.b=e.target.value;savePre()};$('#mk').onclick=startGame}
-  if($('#cp'))$('#cp').onclick=async()=>{const u=$('#lk').value;try{await navigator.clipboard.writeText(u);$('#cp').textContent='คัดลอกแล้ว ✓'}catch(e){const i=$('#lk');i.hidden=false;i.select()}};
-  if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh('hub');drawGame()}catch(e){drawGame(e.code==='b_done'?nameOf('b')+' ตอบเสร็จแล้ว สร้างลิงก์ใหม่ไม่ได้':'สร้างลิงก์ใหม่ไม่สำเร็จ ลองอีกครั้ง')}};
-  if($('#go-info'))$('#go-info').onclick=()=>{if(!R.info[me])form()};
-  if($('#s5'))$('#s5').onclick=()=>results();
-  if($('#reset'))$('#reset').onclick=async()=>{if(!await ask('สร้างเกมใหม่?','จะเริ่มใหม่ตั้งแต่ใส่ชื่อ และต้องส่งลิงก์ใหม่ให้แฟน เกมเดิมยังเปิดดูได้จากเมนู ≡ > เกมทั้งหมดในเครื่องนี้','สร้างเกมใหม่'))return;store.set('cur','');R=null;code=null;game()};
-  $('#h').onclick=()=>home();
-  if(window.demoHook)demoHook();
-}
-function gameErr(c){
-  const t=c==='key'?'ระบุไม่ได้ว่าคุณเป็นผู้เล่นคนไหนในเกมนี้':c==='not_found'?'ไม่เจอเกมนี้แล้ว':c==='old'?'เกมนี้เป็นเวอร์ชันเก่า':'ตรวจสอบสถานะไม่สำเร็จ';
-  const b=c==='key'?'เครื่องนี้ไม่มีรหัสผู้เล่นของเกมนี้ ถ้าคุณเป็นแฟน ให้เปิดจากลิงก์ที่ได้รับอีกครั้ง หรือสร้างเกมใหม่':c==='not_found'?'เกมจะถูกลบหลัง 30 วัน สร้างเกมใหม่ได้เลย':c==='old'?'สร้างเกมใหม่เพื่อเล่นเวอร์ชันล่าสุด':'เช็กอินเทอร์เน็ตแล้วลองอีกครั้งนะ';
-  show('names','night',`<div class="npanel"><div><h2 class="h">${t}</h2><p class="hsub" style="margin-top:6px">${b}</p></div></div>
-  <div class="act">${c==='net'||c===''?'<button class="btn" id="retry">ลองอีกครั้ง</button>':'<button class="btn" id="new">สร้างเกมใหม่</button>'}</div>
-  <nav class="subnav"><button class="lnk" id="h">กลับหน้าหลัก</button></nav>`);
-  if($('#retry'))$('#retry').onclick=()=>game();
-  if($('#new'))$('#new').onclick=()=>{store.set('cur','');R=null;code=null;game()};
-  $('#h').onclick=()=>home();
-}
 async function startGame(){
   pre.a=$('#nA').value.trim();pre.b=$('#nB').value.trim();savePre();
   if(!pre.a||!pre.b){drawGame('ใส่ชื่อเล่นของทั้งสองคนก่อนนะ');const el=$(!pre.a?'#nA':'#nB');el.focus();return}
@@ -818,55 +808,6 @@ function errText(e){const c=e&&e.code;
 // while I answer, tell the server how far I am (my partner sees it live)
 setInterval(async()=>{if(!code||document.hidden||myStage!=='form')return;
   try{const s=await room('status',{stage:'form',n:answeredCount()});R=Object.assign(R||{},s)}catch(e){}},4000);
-
-/* ---------- 4. waiting for the other person (image 4), live count ---------- */
-function wait(){
-  myStage='wait';drawWait();
-  poll=setInterval(async()=>{if(document.hidden||screen!=='wait')return;await refresh('wait');if(!R||screen!=='wait')return;if(R.info.a&&R.info.b){clearInterval(poll);poll=null;results();return}
-    const j=JSON.stringify([R.progress,R.live,R.claimed]);if(j!==lastS)drawWait()},3000);
-}
-function drawWait(){
-  const o=other(),n=progOf(o),T=total(),O=esc(nameOf(o)),left=T-n;
-  lastS=JSON.stringify([R.progress,R.live,R.claimed]);
-  const notOpen=o==='b'&&!R.claimed;
-  const st=notOpen?`${O} ยังไม่ได้เปิดลิงก์`:live(o).stage==='form'?`${O} กำลังตอบอยู่ เหลืออีก ${left} ข้อ`:n?`${O} ตอบไปแล้ว ${n} ข้อ เหลืออีก ${left} ข้อ`:`${O} ยังไม่ได้เริ่มตอบ`;
-  const keep=poll;
-  show('wait','night',`<h2 class="h" style="margin-top:6px">อีกนิดเดียวเท่านั้น!</h2>
-  <p class="hsub">รอ ${O} ตอบคำถามให้ครบทั้ง ${T} ข้อ<br>แล้วเรามาเปิดผลลัพธ์ไปด้วยกันนะ ✨</p>
-  ${mixed()?`<div class="wart bleed"><img class="art" src="${ART.wait}" alt=""></div>`:`<div class="pair"><span class="bub"><img class="px8" src="${IMG.heart}" alt=""></span><img src="${av(R.role)}" alt=""><img src="${av(o)}" alt=""></div>`}
-  <div class="wbar"><div class="prog"><i style="width:${n/T*100}%"></i></div><b>${n} / ${T}</b></div>
-  <p><span class="live ${live(o).stage==='form'?'on':''}">${st}</span></p>
-  <p class="wnote">หน้านี้อัปเดตเองอัตโนมัติ ${O} ตอบครบเมื่อไหร่ ผลลัพธ์จะเริ่มทำทันที</p>
-  ${R.role==='a'&&!R.info.b?'<button class="btn alt sm" id="lnk">ดูลิงก์ / ส่งลิงก์ให้อีกครั้ง</button>':''}
-  <button class="btn alt sm" id="ed">แก้คำตอบของฉัน</button>
-  <button class="lnk" id="h">← กลับหน้าหลัก</button>`);
-  poll=keep;
-  if($('#lnk'))$('#lnk').onclick=()=>game();
-  $('#ed').onclick=()=>form(0);
-  $('#h').onclick=()=>home();
-}
-
-/* ---------- menu pages ---------- */
-function myGames(){setUrl();myStage='hub';const l=myList().filter(g=>keyOf(g.code));
-  show('names','night',`<h2 class="h">เกมของฉัน</h2>
-  <div class="glist">${l.length?l.map(g=>`<button class="pbtn" data-c="${esc(g.code)}"><span style="flex:1"><b>เล่นกับ ${esc(g.other)}</b><small>${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span><span class="go">เปิด</span></button>`).join(''):'<p class="hsub">ยังไม่มีเกมในเครื่องนี้</p>'}</div>
-  <p class="note">เกมจะเปิดได้เฉพาะในเครื่องที่ใช้เล่นเท่านั้น และถูกลบเองใน 30 วัน</p>
-  <button class="lnk" id="h">← กลับหน้าหลัก</button>`);
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openGame(b.dataset.c));$('#h').onclick=()=>home();}
-const FAQ=[
- ['อีกคนจะเห็นคำตอบของฉันไหม','เห็นในหน้าผลลัพธ์ หลังจากตอบครบทั้งสองคนแล้ว ยกเว้นข้อที่คุณติ๊ก "ไม่ให้แฟนเห็น" ระหว่างที่ยังตอบไม่ครบ อีกคนจะไม่เห็นคำตอบของคุณเลย'],
- ['คำถามมีกี่ข้อ','20 ข้อ เลือกตอบ 10 ข้อ และเขียนเอง 10 ข้อ คุณกับแฟนได้คำถามชุดเดียวกัน'],
- ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไป แล้วตอบได้เลย'],
- ['ต้องเล่นพร้อมกันไหม','ไม่ต้องก็ได้ ถ้ามีคนปิดไปก่อน กลับมาเปิดเว็บในเครื่องเดิมก็ตอบต่อได้ แก้คำตอบได้จนกว่าจะตอบครบทั้งคู่'],
- ['ใช้เวลานานไหม','ประมาณ 10 นาที ตอบไปครึ่งทางแล้วพักไว้ก่อนได้ เปิดเว็บในเครื่องเดิมจะตอบต่อจากข้อเดิม'],
- ['มีการให้คะแนนความรักไหม','ไม่มี เว็บนี้ไม่ได้วัดว่าใครรักใครมากกว่า แต่ช่วยให้เห็นมุมของกันและกันชัดขึ้น'],
- ['อีกคนเปิดลิงก์แล้วขึ้นว่าลิงก์ถูกใช้แล้ว','ลิงก์ของแต่ละคนเปิดได้แค่เครื่องเดียว ถ้าอีกคนยังไม่ได้ตอบ ให้กด "สร้างลิงก์ใหม่" ใต้ลิงก์ในหน้าเกม แล้วส่งให้อีกครั้ง'],
- ['ข้อมูลเก็บไว้นานแค่ไหน','ลบเองทั้งหมดภายใน 30 วัน'],
-];
-function faq(){setUrl();myStage='hub';
-  show('names','night',`<h2 class="h">คำถามที่พบบ่อย</h2>
-  <div class="faq">${FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  <button class="lnk" id="h">← กลับหน้าหลัก</button>`);$('#h').onclick=()=>home();}
 
 /* menu */
 (function(){const m=$('#menu');const open=()=>{try{m.showModal()}catch(e){m.setAttribute('open','')}};const shut=()=>{try{m.close()}catch(e){m.removeAttribute('open')}};
@@ -932,6 +873,19 @@ note:[{x:9,y:0,a:'twk',g:["y.y",".y.","y.y"]},
 });
 
 const B_RB=(()=>{const C=['#FF4D6D','#FF9F43','#FFE45E','#5EE08A','#4DB8FF','#9B7BFF'];let r='';for(let y=0;y<32;y++)for(let x=0;x<64;x++){const d=Math.hypot(x+.5-32,y+.5-32);const b=Math.floor((30-d)/3);if(d<=30&&b>=0&&b<6)r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[b]}"/>`}return `<svg class="b-rb" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`})();
+// other backdrops behind the scene (same 64x32 pixel grid, so the story image can draw any of them)
+const bSvg=r=>`<svg class="b-rb" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+const bPx=(x,y,c)=>`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
+const B_SUN=(()=>{let r='';const C=['#FFF27A','#FFE45E','#FFC94D','#FFA94D','#FF8A5C','#FF6B7A','#FF4D8D'];const gap=[20,23,26,28,30];
+ for(let y=4;y<32;y++){if(gap.includes(y))continue;for(let x=0;x<64;x++){if(Math.hypot(x+.5-32,y+.5-32)<=26)r+=bPx(x,y,C[Math.min(6,Math.floor((y-4)/4))])}}
+ [[6,10],[56,7],[12,3],[50,16],[3,20],[60,24]].forEach(([x,y])=>{r+=bPx(x,y,'#FFFFFF')+bPx(x-1,y,'#ffffff88')+bPx(x+1,y,'#ffffff88')+bPx(x,y-1,'#ffffff88')+bPx(x,y+1,'#ffffff88')});return bSvg(r)})();
+const B_ARCH=(()=>{const H=[".kk.kk.","kppkppk","kpwpppk","kpppppk",".kpppk.","..kpk..","...k..."];let r='';const n=7;
+ for(let i=0;i<n;i++){const a=Math.PI*(1-i/(n-1)),cx=Math.round(32+25*Math.cos(a))-3,cy=Math.round(29-23*Math.sin(a))-3,alt=i%2;
+  H.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='.')return;r+=bPx(cx+x,cy+y,ch==='k'?'#B0154D':ch==='w'?'#FFFFFF':alt?'#FFD1E4':'#FF6FA0')}))}
+ for(let x=10;x<54;x++){const y=Math.round(31-1.6*Math.sin(Math.PI*(x-10)/44));if(x%3)r+=bPx(x,y,'#FFF27A')}return bSvg(r)})();
+const B_MOON=(()=>{let r='';for(let y=0;y<32;y++)for(let x=0;x<64;x++){const d=Math.hypot(x+.5-32,y+.5-15);if(d<=12&&Math.hypot(x+.5-38,y+.5-11)>9.5)r+=bPx(x,y,d>10.5?'#FFE08A':'#FFF3C4')}
+ [[8,6],[18,14],[48,4],[56,14],[12,24],[52,26],[24,3],[42,22]].forEach(([x,y],i)=>{const c=i%2?'#FFF27A':'#FFFFFF';r+=bPx(x,y,c);if(i%3===0)r+=bPx(x-1,y,c+'99')+bPx(x+1,y,c+'99')+bPx(x,y-1,c+'99')+bPx(x,y+1,c+'99')});return bSvg(r)})();
+const B_BG={rb:B_RB,sun:B_SUN,arch:B_ARCH,moon:B_MOON},B_CYCLE=['rb','sun','arch','moon'];
 const B_DEC=`<div class="b-dec" aria-hidden="true">${[[6,30,22,7],[84,22,18,9],[12,62,16,8],[88,58,26,10],[70,80,14,7],[22,86,20,9],[48,70,12,8],[92,40,12,6]].map(([x,y,s,d])=>`<i class="b-dh" style="--h:url(${IMG.heart});--s:${s}px;--d:${d}s;left:${x}%;top:${y}%"></i>`).join('')}${[[18,14,12],[78,10,10],[40,48,9],[64,36,11],[8,46,9],[94,74,10],[34,94,11],[58,90,9]].map(([x,y,s],i)=>`<i class="b-dsp" style="--s:${s}px;left:${x}%;top:${y}%;animation-delay:${i*.27}s"></i>`).join('')}<i class="b-dcl" style="--cl:url(${IMG.cloud});top:19%;animation-delay:-20s"></i><i class="b-dcl" style="--cl:url(${IMG.cloud});top:66%;animation-delay:-55s"></i></div>`;
 const B_HOME='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H9v-4H7v4H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z"/></svg>';
 const B_IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="#fff"/></svg>';
@@ -946,7 +900,7 @@ function bTok(t){let on=false;return String(t??'').split(' ').filter(w=>w!=='').
 // a chunk longer than ~16 letters (text written without spaces) may break anywhere, so it never runs off the screen
 const rich=t=>bTok(t).map(w=>{const h=w.map(q=>q.b?`<b>${esc(q.t)}</b>`:esc(q.t)).join('');return w.reduce((a,q)=>a+q.t.length,0)>16?h:`<span class="nw">${h}</span>`}).join(' ');
 const nwl=t=>String(t??'').split('\n').map(l=>rich(l.replace(/\*\*/g,''))).join('<br>');
-const bScene=(icon,who,cls='')=>`<div class="b-scene ${cls}">${B_RB}${who.map((w,i)=>`${i===1?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<img class="b-spr" src="${w}" alt="">`).join('')}${who.length<2?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>`;
+const bScene=(icon,who,cls='',bg='rb')=>`<div class="b-scene ${cls}">${B_BG[bg]||B_RB}${who.map((w,i)=>`${i===1?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<img class="b-spr" src="${w}" alt="">`).join('')}${who.length<2?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>`;
 const bHearts=()=>[[12,55,0],[26,35,1.6],[72,45,.8],[86,30,2.4],[50,22,3.2],[40,60,4]].map(([x,y,d])=>`<i class="b-ht" style="--h:url(${IMG.heart});left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
 function btShow(name,h){bT=.25;show(name,'bt',`<div class="bt" id="bt">${B_DEC}${h}</div>`);btFit();setTimeout(btFit,350);setTimeout(btFit,1200)}
 // squeeze until the page fits the phone without scrolling; last resort lets the sheet scroll
@@ -971,14 +925,26 @@ function home(msg){
   $('#how2').onclick=()=>how();
 }
 
-/* ---------- how to play ---------- */
-function how(){setUrl();myStage='hub';
-  btShow('how',`<div class="b-top"><button class="b-ib" id="bk" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>How to play</span></div>
-  ${bScene('heart',[IMG.girl,IMG.boy])}
-  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>เล่นยังไง</p><h2 class="b-h up" ${bD()}>${nwl('รู้ใจกันมากขึ้น\nใน 3 ขั้นตอน')}</h2>
-  <div class="b-steps">${['ใส่ชื่อเล่นเรา กับแฟน แล้ว**ส่งลิงก์**ให้เขา ไม่ต้องสมัครสมาชิก','ต่างคนต่างตอบ **คำถาม 20 ข้อ** ในมือถือของตัวเอง ใช้เวลาประมาณ 10 นาที','ตอบครบทั้งคู่ แล้วมาอ่าน**เรื่องของเรา** ด้วยกัน แชร์ลงสตอรี่ได้ทุกหน้า'].map((t,i)=>`<div class="b-step up" ${bD()}><span class="n">${i+1}</span><p class="b-p">${rich(t)}</p></div>`).join('')}</div>
-  <div class="b-nav up" ${bD()}><button class="b-pv" id="bk2" type="button">‹ กลับ</button><button class="b-btn" id="g" type="button">▶ เริ่มเล่นเลย</button></div></div>`);
-  $('#bk').onclick=$('#bk2').onclick=()=>home();$('#g').onclick=()=>game();
+/* ---------- how to play: a pop-up with a dotted timeline ---------- */
+function how(){
+  let d=$('#bhow');if(d)d.remove();
+  d=document.createElement('dialog');d.id='bhow';d.className='b-how';d.setAttribute('aria-labelledby','bhow-t');
+  const steps=[['letter','💌','ใส่ชื่อเล่นเรา กับแฟน แล้ว**ส่งลิงก์**ให้เขา ไม่ต้องสมัครสมาชิก'],['talk','✍️','ต่างคนต่างตอบ **คำถาม 20 ข้อ** ในมือถือของตัวเอง'],['heart','📖','ตอบครบทั้งคู่ แล้วมาอ่าน**เรื่องของเรา** ด้วยกัน แชร์ลงสตอรี่ได้ทุกหน้า']];
+  bT=.2;
+  d.innerHTML=`<div class="bt b-howin">${B_DEC}
+   <button class="b-ib b-x" id="bhx" type="button" aria-label="ปิด">✕</button>
+   <div class="b-scene">${B_RB}${bHearts()}<img class="b-spr" src="${IMG.girl}" alt=""><div class="b-prop">${iconSVG('heart')}</div><img class="b-spr" src="${IMG.boy}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i><span class="b-emo" style="left:8%;top:18%">💕</span><span class="b-emo" style="right:9%;top:10%;animation-delay:.8s">✨</span><span class="b-emo" style="right:24%;top:46%;animation-delay:1.6s">💖</span></div>
+   <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>How to play ✨</p><h2 class="b-h up" id="bhow-t" ${bD()}>${nwl('รู้ใจกันมากขึ้น\nใน 3 ขั้นตอน')}</h2>
+   <ol class="b-tl">${steps.map(([ic,em,t],i)=>`<li class="up" ${bD()}><span class="ico">${iconSVG(ic)}</span><div><p class="tag">ขั้นที่ ${i+1} <span aria-hidden="true">${em}</span></p><p class="b-p">${rich(t)}</p></div></li>`).join('')}</ol>
+   <p class="b-foot up" ${bD()}>ไม่มีคะแนน ไม่มีใครถูกหรือผิด 💞</p>
+   <div class="b-nav up" ${bD()}><button class="b-btn" id="bhg" type="button">▶ เริ่มเล่นเลย</button></div></div></div>`;
+  document.body.appendChild(d);
+  const close=then=>{if(!d.open){d.remove();if(then)then();return}d.classList.add('closing');setTimeout(()=>{try{d.close()}catch(e){}d.remove();if(then)then()},200)};
+  d.querySelector('#bhx').onclick=()=>close();
+  d.querySelector('#bhg').onclick=()=>close(()=>game());
+  d.addEventListener('click',e=>{if(e.target===d)close()});
+  d.oncancel=e=>{e.preventDefault();close()};
+  try{d.showModal()}catch(e){d.setAttribute('open','')}
 }
 
 /* ---------- 3. questions, one per screen ---------- */
@@ -999,7 +965,7 @@ function form(startAt,errMsg){
     :`<textarea class="b-ta up" id="wt" maxlength="${Q.max||300}" placeholder="${esc(Q.placeholder||'พิมพ์ตรงนี้')}" aria-labelledby="qq" ${bD()}>${esc(typeof v==='string'?v:'')}</textarea><p class="b-cnt"><span id="wc">${(typeof v==='string'?v:'').length}</span> / ${Q.max||300}</p>`;
   btShow('quiz',`<div class="b-top"><button class="b-ib" id="back" type="button" aria-label="กลับหน้าหลัก" title="กลับหน้าหลัก">${B_HOME}</button><span>${esc(nameOf(R.role)||'คุณ')} กำลังตอบ</span></div>
   <div class="b-qbar"><span>ข้อ ${i+1} / ${N}</span><div class="bar" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i+1}"><i style="width:${(i+1)/N*100}%"></i></div></div>
-  ${bScene(QICON[Q.id]||'heart',[myAv()],'q')}
+  ${bScene(QICON[Q.id]||'heart',[myAv()],'q',B_CYCLE[i%4])}
   <div class="b-sheet"><p class="b-eb up" ${bD()}>${esc(Q.catName||'')}</p><h2 class="b-h up" id="qq" ${bD()}>${rich(Q.q)}</h2>
   ${isC?'':`<p class="b-hint up" ${bD()}>ตอบสั้นๆ 1-3 ประโยคก็พอ</p>`}
   ${errMsg?`<div class="b-err">${esc(errMsg)}</div>`:''}
@@ -1024,7 +990,7 @@ function formDone(errMsg){
   const miss=R.questions.findIndex(Q=>!answered(Q,W.a[Q.id]));
   btShow('quiz',`<div class="b-top"><button class="b-ib" id="back" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>${esc(nameOf(R.role)||'คุณ')} กำลังตอบ</span></div>
   <div class="b-qbar"><span>ข้อ ${N} / ${N}</span><div class="bar"><i style="width:100%"></i></div></div>
-  ${bScene('letter',[myAv()],'q')}
+  ${bScene('letter',[myAv()],'q','sun')}
   <div class="b-sheet"><p class="b-eb up" ${bD()}>เกือบเสร็จแล้ว</p><h2 class="b-h up" ${bD()}>${rich(`ตอบครบ ${N} ข้อแล้ว`)}</h2>
   <p class="b-p up" style="margin-top:8px" ${bD()}>${rich(`${O} จะเห็นคำตอบของคุณ หลังจากตอบครบ ทั้งคู่แล้ว`)}</p>
   <label class="b-consent up" ${bD()}><input type="checkbox" id="f-ok" ${consentOK||R.mine?'checked':''}><span>${rich('ยินยอมให้ใช้คำตอบนี้ ทำผลลัพธ์ของเราสองคน และลบทิ้ง ภายใน 30 วัน')}</span></label>
@@ -1106,7 +1072,7 @@ function page(idx){
   const N=R.names;
   btShow('chap',`<div class="b-prog">${Array.from({length:n},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
   <div class="b-top"><button class="b-ib" id="x" type="button" aria-label="กลับหน้ารวมผลลัพธ์">✕</button><span>${c.t}</span></div>
-  <div class="b-scene">${B_RB}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
+  <div class="b-scene">${B_BG[["rb","arch","sun","moon","rb"][L[idx].ci]]}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
   <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>${c.t}${n>1?` · ${i+1} จาก ${n}`:''}</p>
   <h2 class="b-h big up" ${bD()}>${nwl(p.headline)}</h2>
   <div class="b-desc">${p.paras.map(t=>`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
@@ -1166,6 +1132,126 @@ function btPrint(){
   const done=()=>{document.body.classList.remove('printing');removeEventListener('afterprint',done)};
   addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
 }
+
+/* ---------- 2. names + link + one action for this device's player ---------- */
+async function game(msg){
+  setUrl();myStage='hub';
+  const c=curCode();
+  if(c&&keyOf(c)){if(code!==c){code=c;R=null}
+    if(!R){btShow('names',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>เกมของเรา</span></div>${bScene('heart',[IMG.girl,IMG.boy],'','sun')}
+      <div class="b-sheet"><div class="b-ld"><b>กำลังตรวจสอบสถานะผู้เล่น...</b><div class="b-busy"><i></i></div></div></div>`);$('#h').onclick=()=>home();
+      await refresh('hub');if(screen!=='names')return;if(!R)return gameErr(refreshErr)}}
+  else{code=null;R=null}
+  drawGame(msg);
+  if(R&&!(R.info.a&&R.info.b))poll=setInterval(async()=>{if(document.hidden||screen!=='names')return;await refresh('hub');const j=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);if(j!==lastS)drawGame()},3000);
+}
+const B_LINE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
+function drawGame(msg){
+  const has=!!R,me=has?R.role:'a',both=has&&R.info.a&&R.info.b;
+  lastS=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);
+  const nm=x=>esc(nameOf(x)||(x==='a'?'คุณ':'แฟน'));
+  const keepFocus=document.activeElement&&document.activeElement.id;
+  let body='',act='',share='';
+  if(!has){
+    body=`<div class="b-names">${['a','b'].map(x=>`<label class="b-lab up" ${bD()}><span>${x==='a'?'ชื่อเล่นของคุณ':'ชื่อเล่นของแฟน'}</span><input type="text" id="n${x.toUpperCase()}" maxlength="40" placeholder="${x==='a'?'เช่น พีช':'เช่น มินนี่'}" value="${esc(nameOf(x)||'')}" autocomplete="off"></label>`).join('')}</div>
+    <p class="b-hint up" ${bD()}>แตะตัวละครด้านบน เพื่อสลับเป็นผู้ชายหรือผู้หญิง</p>`;
+    act='<button class="b-btn" id="mk" type="button">เริ่มตอบคำถาม ›</button>';
+  }else{
+    const row=x=>{const done=R.info[x],n=progOf(x),T=total(),on=!done&&(n>0||live(x).stage==='form');
+      const st=done?'ตอบครบแล้ว ✓':on?`กำลังตอบ ${n}/${T}`:'ยังไม่ได้เริ่มตอบ';
+      return `<div class="b-prow up ${done?'ok':on?'on':''}" ${bD()}><img src="${av(x)}" alt=""><div><b>${nm(x)}${x===me?' <span class="you">คุณ</span>':''}</b><small>${st}</small>${on?`<div class="mb"><i style="width:${n/T*100}%"></i></div>`:''}</div></div>`};
+    body=`<div class="b-players">${row('a')}${row('b')}</div>`;
+    if(me==='a'&&!R.info.b){const url=bLink(),m=`${R.names.a} ชวนเล่นเกม Better Together กดลิงก์แล้วตอบคำถามของ${R.names.b}ได้เลย ${url}`;
+      share=`<div class="b-share up" ${bD()}><p class="b-eb">แชร์เกมให้แฟน ♡</p><p class="b-hint" style="margin-top:2px">${rich(`ส่งลิงก์ให้ ${nameOf('b')||'แฟน'} กดแล้วตอบ ในเครื่องตัวเองได้เลย`)}</p>
+      <div class="row"><button class="b-chip big" id="cp" type="button">คัดลอกลิงก์</button><a class="b-chip big line" href="https://line.me/R/msg/text/?${encodeURIComponent(m)}" target="_blank" rel="noopener">${B_LINE}ส่งทาง LINE</a></div>
+      <input id="lk" class="b-lk" type="text" readonly value="${esc(url)}" hidden aria-label="ลิงก์">
+      ${R.claimed?`<p class="b-hint" style="font-size:12.5px">${nm('b')} เปิดลิงก์แล้ว · ถ้าไม่ใช่ ${nm('b')} <button class="b-lnk" id="rl" type="button" style="padding:0">สร้างลิงก์ใหม่</button></p>`:''}</div>`}
+    if(both)act='<button class="b-btn" id="s5" type="button">ดูผลลัพธ์ของเรา ♡</button>';
+    else if(!R.info[me])act=`<button class="b-btn" id="go-info" type="button">${progOf(me)?'ตอบคำถามต่อ':'เริ่มตอบคำถาม'} ›</button>`;
+    else act=`<button class="b-btn" id="wt" type="button" disabled>รอ ${nm(other())} ตอบคำถาม</button>`;
+  }
+  const head=!has?'ใส่ชื่อเล่น\nของเราสองคน':both?'ตอบครบทั้งคู่แล้ว\nมาดูผลลัพธ์กัน':'ต่างคนต่างตอบ\nในเครื่องตัวเอง';
+  btShow('names',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>${has?'เกมของเรา':'มาเริ่มเล่นกัน'}</span>${has&&me==='a'?'<button class="b-tl" id="reset" type="button">สร้างเกมใหม่</button>':''}</div>
+  <div class="b-scene">${B_SUN}${['a','b'].map((x,i)=>`${i===1?`<div class="b-prop">${iconSVG('heart')}</div>`:''}${has?`<img class="b-spr" src="${av(x)}" alt="">`:`<button class="b-swap" type="button" data-av="${x}" aria-label="สลับตัวละครของ${x==='a'?'คุณ':'แฟน'}"><img class="b-spr" src="${av(x)}" alt=""><i>⇄</i></button>`}`).join('')}<i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
+  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>${has?'Better Together':'มาเริ่มเล่นกันเถอะ'}</p><h2 class="b-h up" ${bD()}>${nwl(head)}</h2>
+  ${body}${msg?`<div class="b-err">${esc(msg)}</div>`:''}${share}
+  <div class="b-nav"><button class="b-pv sq" id="h2" type="button" aria-label="กลับหน้าหลัก">‹</button>${act}</div></div>`);
+  if(keepFocus&&(keepFocus==='nA'||keepFocus==='nB')&&$('#'+keepFocus))$('#'+keepFocus).focus();
+  app.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const x=b.dataset.av;pre.av[x]=pre.av[x]==='girl'?'boy':'girl';savePre();drawGame()});
+  if(!has){$('#nA').oninput=e=>{pre.a=e.target.value;savePre()};$('#nB').oninput=e=>{pre.b=e.target.value;savePre()};$('#mk').onclick=startGame;
+    $('#nA').onkeydown=e=>{if(e.key==='Enter')$('#nB').focus()};$('#nB').onkeydown=e=>{if(e.key==='Enter')startGame()}}
+  if($('#cp'))$('#cp').onclick=async()=>{const u=$('#lk').value;try{await navigator.clipboard.writeText(u);$('#cp').textContent='คัดลอกแล้ว ✓'}catch(e){const i=$('#lk');i.hidden=false;i.select();btFit()}};
+  if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh('hub');drawGame()}catch(e){drawGame(e.code==='b_done'?nameOf('b')+' ตอบเสร็จแล้ว สร้างลิงก์ใหม่ไม่ได้':'สร้างลิงก์ใหม่ไม่สำเร็จ ลองอีกครั้ง')}};
+  if($('#go-info'))$('#go-info').onclick=()=>{if(!R.info[me])form()};
+  if($('#s5'))$('#s5').onclick=()=>results();
+  if($('#reset'))$('#reset').onclick=async()=>{if(!await ask('สร้างเกมใหม่?','จะเริ่มใหม่ตั้งแต่ใส่ชื่อ และต้องส่งลิงก์ใหม่ให้แฟน เกมเดิมยังเปิดดูได้จากเมนู ≡ > เกมทั้งหมดในเครื่องนี้','สร้างเกมใหม่'))return;store.set('cur','');R=null;code=null;game()};
+  $('#h').onclick=$('#h2').onclick=()=>home();
+  if(window.demoHook)demoHook();
+}
+function gameErr(c){
+  const t=c==='key'?'ระบุไม่ได้ว่าคุณเป็น\nผู้เล่นคนไหน':c==='not_found'?'ไม่เจอเกมนี้แล้ว':c==='old'?'เกมนี้เป็นเวอร์ชันเก่า':'ตรวจสอบสถานะ\nไม่สำเร็จ';
+  const b=c==='key'?'เครื่องนี้ไม่มีรหัสผู้เล่นของเกมนี้ ถ้าคุณเป็นแฟน ให้เปิดจากลิงก์ ที่ได้รับอีกครั้ง หรือสร้างเกมใหม่':c==='not_found'?'เกมจะถูกลบหลัง 30 วัน สร้างเกมใหม่ได้เลย':c==='old'?'สร้างเกมใหม่ เพื่อเล่นเวอร์ชันล่าสุด':'เช็กอินเทอร์เน็ต แล้วลองอีกครั้งนะ';
+  btShow('names',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>เกมของเรา</span></div>
+  ${bScene('cloud',[IMG.girl,IMG.boy],'','moon')}
+  <div class="b-sheet"><p class="b-eb up" ${bD()}>ขออภัย</p><h2 class="b-h up" ${bD()}>${nwl(t)}</h2><p class="b-p up" style="margin-top:10px" ${bD()}>${rich(b)}</p>
+  <div class="b-nav"><button class="b-pv sq" id="h2" type="button" aria-label="กลับหน้าหลัก">‹</button>${c==='net'||c===''?'<button class="b-btn" id="retry" type="button">ลองอีกครั้ง</button>':'<button class="b-btn" id="new" type="button">สร้างเกมใหม่</button>'}</div></div>`);
+  if($('#retry'))$('#retry').onclick=()=>game();
+  if($('#new'))$('#new').onclick=()=>{store.set('cur','');R=null;code=null;game()};
+  $('#h').onclick=$('#h2').onclick=()=>home();
+}
+
+/* ---------- 4. waiting for the other person, live count ---------- */
+function wait(){
+  myStage='wait';drawWait();
+  poll=setInterval(async()=>{if(document.hidden||screen!=='wait')return;await refresh('wait');if(!R||screen!=='wait')return;if(R.info.a&&R.info.b){clearInterval(poll);poll=null;results();return}
+    const j=JSON.stringify([R.progress,R.live,R.claimed]);if(j!==lastS)drawWait()},3000);
+}
+function drawWait(){
+  const o=other(),n=progOf(o),T=total(),O=nameOf(o)||'แฟน',left=T-n;
+  lastS=JSON.stringify([R.progress,R.live,R.claimed]);
+  const notOpen=o==='b'&&!R.claimed,isOn=live(o).stage==='form';
+  const st=notOpen?`${O} ยังไม่ได้เปิดลิงก์`:isOn?`${O} กำลังตอบอยู่ เหลืออีก ${left} ข้อ`:n?`${O} ตอบไปแล้ว ${n} ข้อ เหลืออีก ${left} ข้อ`:`${O} ยังไม่ได้เริ่มตอบ`;
+  const keep=poll;
+  btShow('wait',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>รอ ${esc(O)}</span></div>
+  ${bScene('phone',[av(R.role),av(o)],'','moon')}
+  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>อีกนิดเดียวเท่านั้น</p><h2 class="b-h up" ${bD()}>${nwl(`รอ ${O}\nตอบให้ครบ ${T} ข้อ`)}</h2>
+  <div class="b-wbar up" ${bD()}><div class="bar"><i style="width:${n/T*100}%"></i></div><b>${n} / ${T}</b></div>
+  <p class="b-live up ${isOn?'on':''}" ${bD()}><span class="dot"></span>${rich(st)}</p>
+  <p class="b-hint up" ${bD()}>${rich(`หน้านี้อัปเดตเอง ${O} ตอบครบเมื่อไหร่ ผลลัพธ์จะเริ่มทำทันที`)}</p>
+  <div class="b-sm up" ${bD()}>${R.role==='a'&&!R.info.b?'<button class="b-chip" id="lnk" type="button">ส่งลิงก์ให้อีกครั้ง</button>':''}<button class="b-chip" id="ed" type="button">แก้คำตอบของฉัน</button></div>
+  <div class="b-nav"><button class="b-pv" id="h2" type="button" style="flex:1">‹ กลับหน้าหลัก</button></div></div>`);
+  poll=keep;
+  if($('#lnk'))$('#lnk').onclick=()=>game();
+  $('#ed').onclick=()=>form(0);
+  $('#h').onclick=$('#h2').onclick=()=>home();
+}
+
+/* ---------- menu pages ---------- */
+function myGames(){setUrl();myStage='hub';const l=myList().filter(g=>keyOf(g.code));
+  btShow('names',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>เกมของฉัน</span></div>
+  ${bScene('house',[IMG.girl,IMG.boy],'','arch')}
+  <div class="b-sheet"><p class="b-eb up" ${bD()}>เกมทั้งหมดในเครื่องนี้</p><h2 class="b-h up" ${bD()}>${nwl(l.length?'เลือกเกม\nที่อยากเปิด':'ยังไม่มีเกม\nในเครื่องนี้')}</h2>
+  <div class="b-rows">${l.map((g,i)=>`<button class="b-row up" data-c="${esc(g.code)}" type="button" ${bD()}><span class="n">${i+1}</span><span><b>เล่นกับ ${esc(g.other)}</b><small>${new Date(g.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</small></span><span class="ar">›</span></button>`).join('')}</div>
+  <p class="b-hint up" ${bD()}>${rich('เกมเปิดได้เฉพาะ ในเครื่องที่ใช้เล่น และถูกลบเองใน 30 วัน')}</p>
+  <div class="b-nav"><button class="b-pv sq" id="h2" type="button" aria-label="กลับหน้าหลัก">‹</button><button class="b-btn" id="g" type="button">เริ่มเกมใหม่</button></div></div>`);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openGame(b.dataset.c));$('#h').onclick=$('#h2').onclick=()=>home();$('#g').onclick=()=>{store.set('cur','');R=null;code=null;game()}}
+const FAQ=[
+ ['อีกคนจะเห็นคำตอบของฉันไหม','หน้าผลลัพธ์ไม่ได้แสดงคำตอบทีละข้อ แต่เป็นเรื่องราวที่เขียนจากคำตอบของทั้งคู่ บางเรื่องที่คุณเขียนอาจถูกยกมาเล่าในนั้น ระหว่างที่ยังตอบไม่ครบ อีกคนจะไม่เห็นอะไรเลย'],
+ ['คำถามมีกี่ข้อ','20 ข้อ เลือกตอบ 10 ข้อ และเขียนเอง 10 ข้อ คุณกับแฟนได้คำถามชุดเดียวกัน'],
+ ['อีกคนต้องจ่ายเงินหรือสมัครอะไรไหม','ไม่ต้อง กดลิงก์ที่คุณส่งไป แล้วตอบได้เลย'],
+ ['ต้องเล่นพร้อมกันไหม','ไม่ต้องก็ได้ ถ้ามีคนปิดไปก่อน กลับมาเปิดเว็บในเครื่องเดิมก็ตอบต่อได้ แก้คำตอบได้จนกว่าจะตอบครบทั้งคู่'],
+ ['ใช้เวลานานไหม','ประมาณ 10 นาที ตอบไปครึ่งทางแล้วพักไว้ก่อนได้ เปิดเว็บในเครื่องเดิมจะตอบต่อจากข้อเดิม'],
+ ['มีการให้คะแนนความรักไหม','ไม่มี เว็บนี้ไม่ได้วัดว่าใครรักใครมากกว่า แต่ช่วยให้เห็นมุมของกันและกันชัดขึ้น'],
+ ['อีกคนเปิดลิงก์แล้วขึ้นว่าลิงก์ถูกใช้แล้ว','ลิงก์ของแต่ละคนเปิดได้แค่เครื่องเดียว ถ้าอีกคนยังไม่ได้ตอบ ให้กด "สร้างลิงก์ใหม่" ในหน้าเกม แล้วส่งให้อีกครั้ง'],
+ ['ข้อมูลเก็บไว้นานแค่ไหน','ลบเองทั้งหมดภายใน 30 วัน'],
+];
+function faq(){setUrl();myStage='hub';
+  btShow('names',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>คำถามที่พบบ่อย</span></div>
+  ${bScene('bubble',[IMG.girl,IMG.boy],'q','sun')}
+  <div class="b-sheet b-scroll"><p class="b-eb up" ${bD()}>มีอะไรสงสัยไหม</p><h2 class="b-h up" ${bD()}>คำถามที่พบบ่อย</h2>
+  <div class="b-faq">${FAQ.map(([q,a])=>`<details class="up" ${bD()}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  <div class="b-nav"><button class="b-pv" id="h2" type="button" style="flex:1">‹ กลับหน้าหลัก</button></div></div>`);
+  $('#h').onclick=$('#h2').onclick=()=>home();}
 
 </script>
 </body>
