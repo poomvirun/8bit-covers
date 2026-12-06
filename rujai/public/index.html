@@ -673,6 +673,26 @@ dialog.b-how.closing{animation:bpopout .2s ease-in forwards}
 
 .bt>.b-hint{position:absolute;z-index:20;left:50%;top:42%;transform:translate(-50%,-50%);background:#2A1E40d9;color:#fff;font:400 13.5px/1.5 Mitr,sans-serif;text-align:center;padding:10px 16px;border-radius:18px;pointer-events:none;white-space:nowrap;animation:bhint 4.2s ease forwards}
 @keyframes bhint{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
+
+/* result pages: styled type (10/10 test) */
+.b-rp .b-eb{display:flex;align-items:center;gap:8px}
+.b-rp .b-pill{display:inline-block;padding:3px 10px 2px;border-radius:999px;background:#FFFFFFB3;color:#C2185B;font-size:12.5px;font-weight:500;letter-spacing:.05em}
+.b-rp .b-pn{font:500 12px Mitr,sans-serif;color:#A595C4;letter-spacing:.1em}
+.b-rp .b-h.big{margin-top:12px;font-size:clamp(29px,4.7vh,36px);line-height:1.16;letter-spacing:-.015em}
+.b-rp .hl0{color:#2A1858}
+.b-rp .hl1,.b-rp .hl2{display:inline-block;background:linear-gradient(92deg,var(--hg,#E0237A,#FF5C7A,#FF9F45));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
+.b-rp .hlh{width:.5em;height:auto;margin-left:.22em;vertical-align:.08em;image-rendering:pixelated;animation:bpulse 1.6s ease-in-out infinite}
+.b-rp .b-desc p:first-child{font-size:clamp(17px,2.6vh,19px);line-height:1.62;color:#2A1858}
+.b-rp .b-desc p+p{font-size:clamp(15px,2.25vh,16.5px);color:#6E5C92}
+.b-rp .b-desc b{color:#C2185B;font-weight:600}
+.b-rp .b-nm{font-weight:500}
+.bt.f2 .b-rp .b-h.big{font-size:25px}.bt.f2 .b-rp .b-desc p:first-child{font-size:16px}
+.b-rp>*:not(.b-deco):not(.b-cat){position:relative;z-index:1}
+.b-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.45) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.45) 45%,#000 75%)}
+.b-deco i{position:absolute;display:block;opacity:.1;transform:rotate(var(--r));animation:bdeco 6s ease-in-out infinite}
+.b-deco i svg{width:100%;height:auto;display:block}
+.b-deco i *{animation:none!important}
+@keyframes bdeco{50%{transform:rotate(var(--r)) translateY(-6px)}}
 </style>
 </head>
 <body>
@@ -899,16 +919,19 @@ const QICON={c_give:'gift',c_get:'heart',c_comfort:'umbrella',c_conflict:'talk',
  w_memory:'bowl',w_trait:'star',w_thanks:'letter',w_small:'gift',w_ido:'cup',w_words:'bubble',w_low:'cloud',w_more:'car',w_future:'house',w_try:'tent'};
 let bT=.25;const bD=()=>`style="animation-delay:${(bT+=.12).toFixed(2)}s"`;
 // Thai only breaks lines at spaces here: every space-separated chunk stays on one line. **x** = bold pink.
-function bTok(t){let on=false;return String(t??'').split(' ').filter(w=>w!=='').map(w=>{const out=[];w.split('**').forEach((p,i)=>{if(i>0)on=!on;if(p)out.push({t:p,b:on})});return out}).filter(x=>x.length)}
+function bTok(t){let on=false;const ws=String(t??'').split(' ').filter(w=>w!=='').map(w=>{const out=[];w.split('**').forEach((p,i)=>{if(i>0)on=!on;if(p)out.push({t:p,b:on})});return out}).filter(x=>x.length);
+  return ws}
 // a chunk longer than ~16 letters (text written without spaces) may break anywhere, so it never runs off the screen
-const rich=t=>bTok(t).map(w=>{const h=w.map(q=>q.b?`<b>${esc(q.t)}</b>`:esc(q.t)).join('');return w.reduce((a,q)=>a+q.t.length,0)>16?h:`<span class="nw">${h}</span>`}).join(' ');
+// lines break at spaces; a chunk too long for one line breaks between its plain/highlighted parts, and only a very long part breaks inside
+const rich=t=>bTok(t).map(w=>{const one=q=>q.b?`<b>${esc(q.t)}</b>`:esc(q.t),nw=h=>`<span class="nw">${h}</span>`;
+  return w.reduce((a,q)=>a+q.t.length,0)<=26?nw(w.map(one).join('')):w.map(q=>q.t.length<=26?nw(one(q)):one(q)).join('')}).join(' ');
 const nwl=t=>String(t??'').split('\n').map(l=>rich(l.replace(/\*\*/g,''))).join('<br>');
 const bScene=(icon,who,cls='',bg='rb')=>`<div class="b-scene ${cls}">${B_BG[bg]||B_RB}${who.map((w,i)=>`${i===1?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<img class="b-spr" src="${w}" alt="">`).join('')}${who.length<2?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>`;
 const bHearts=()=>[[12,55,0],[26,35,1.6],[72,45,.8],[86,30,2.4],[50,22,3.2],[40,60,4]].map(([x,y,d])=>`<i class="b-ht" style="--h:url(${IMG.heart});left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
 function btShow(name,h){bT=.25;show(name,'bt',`<div class="bt" id="bt">${B_DEC}${h}</div>`);btFit();setTimeout(btFit,350);setTimeout(btFit,1200)}
 // squeeze until the page fits the phone without scrolling; last resort lets the sheet scroll
 // (measured from layout, so text still sliding in doesn't count as overflow)
-const bOver=sh=>{let m=0;for(const el of sh.children)if(el.offsetParent===sh)m=Math.max(m,el.offsetTop+el.offsetHeight+(parseFloat(getComputedStyle(el).marginBottom)||0));return m-sh.clientHeight};
+const bOver=sh=>{let m=0;for(const el of sh.children)if(el.offsetParent===sh&&!el.classList.contains('b-deco'))m=Math.max(m,el.offsetTop+el.offsetHeight+(parseFloat(getComputedStyle(el).marginBottom)||0));return m-sh.clientHeight};
 function btFit(){const bt=$('#bt'),sh=bt&&bt.querySelector('.b-sheet');if(!sh)return;bt.classList.remove('f1','f2','f3');
  for(const f of ['f1','f2','f3']){if(bOver(sh)<=1)break;bt.classList.add(f)}}
 addEventListener('resize',()=>{if(document.body.classList.contains('btm'))btFit()});
@@ -1080,16 +1103,31 @@ function page(idx){
   btShow('chap',`<div class="b-prog">${Array.from({length:n},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
   <div class="b-top"><button class="b-ib" id="x" type="button" aria-label="กลับหน้ารวมผลลัพธ์">✕</button><span>${c.t}</span></div>
   <div class="b-scene">${B_BG[["rb","arch","sun","moon","rb"][L[idx].ci]]}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
-  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>${c.t}${n>1?` · ${i+1} จาก ${n}`:''}</p>
-  <h2 class="b-h big up" ${bD()}>${nwl(p.headline)}</h2>
+  <div class="b-sheet b-rp" style="--hg:${B_HG[idx%B_HG.length]}">${bDeco(p.icon||'heart')}<img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}><span class="b-pill">${c.t}</span>${n>1?`<span class="b-pn">${i+1}/${n}</span>`:''}</p>
+  <h2 class="b-h big up" ${bD()}>${String(p.headline||'').split('\n').map((l,j,a)=>`<span class="hl hl${j}">${rich(l.replace(/\*\*/g,''))}${j===a.length-1?`<img class="hlh" src="${IMG.heart}" alt="">`:''}</span>`).join('<br>')}</h2>
   <div class="b-desc">${p.paras.map(t=>`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
   <div class="b-nav"><button class="b-pv sq" id="pv" type="button" aria-label="กลับหน้าหัวข้อ">‹</button><button class="b-ig" id="sh" type="button">${B_IG}<span>แชร์ลงสตอรี่</span></button><button class="b-btn nx" id="nx" type="button">${last?'จบ ♡':'ถัดไป ›'}</button></div></div>`);
   $('#x').onclick=()=>results();
   $('#pv').onclick=()=>results();
   $('#nx').onclick=()=>last?results():page(idx+1);
   $('#sh').onclick=()=>btStory(L[idx]);
+  bNames($('#bt .b-desc'),[[N.a,pre.av.a],[N.b,pre.av.b]]);
   bStoryNav($('#bt'),()=>idx>0?page(idx-1):results(),()=>last?results():page(idx+1));
 }
+// headline colours change page to page
+const B_HG=['#E0237A,#FF5C7A,#FF9F45','#7B3FE4,#C24BD8,#FF5C93','#FF3D6E,#FF7A3D,#FFB627','#2F7BE0,#7B61FF,#E0447C','#0FA38A,#2BA7E0,#7B61FF','#D6336F,#A64BE0,#5B6CFF'];
+// faint pixel pattern behind the text, themed by the page's icon; kept to the empty lower area and edges
+const B_THEME={heart:['heart','gift','star'],bowl:['bowl','cup','glass'],house:['house','heart','note'],letter:['letter','heart','note'],talk:['talk','bubble','heart'],pig:['pig','star','gift'],cup:['cup','bowl','heart'],cloud:['cloud','umbrella','heart'],car:['car','star','note'],bubble:['bubble','talk','heart'],phone:['phone','bubble','heart'],glass:['glass','star','heart'],tent:['tent','star','car'],star:['star','heart','gift'],gift:['gift','heart','star'],umbrella:['umbrella','cloud','heart'],note:['note','star','heart']};
+function bDeco(icon){const t=B_THEME[icon]||[icon,'heart','star'];
+  const spots=[[80,3,15,-10,0],[71,27,11,8,1],[83,42,19,6,0],[69,62,15,-6,2],[86,66,12,10,1],[4,76,15,-8,2],[44,80,12,0,0]];
+  return `<div class="b-deco" aria-hidden="true">${spots.map(([x,y,w,r,k],i)=>`<i style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg;animation-delay:${i*.7}s">${iconSVG(t[k]||icon)}</i>`).join('')}</div>`}
+// colour each nickname in the text like its character (boy blue, girl pink)
+function bNames(root,list){if(!root)return;list=list.filter(([n])=>n&&n.trim()).sort((x,y)=>y[0].length-x[0].length);if(!list.length)return;
+  const re=new RegExp(list.map(([n])=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ts=[];while(w.nextNode())ts.push(w.currentNode);
+  ts.forEach(t=>{const v=t.nodeValue;if(!re.test(v))return;re.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(v))){f.append(v.slice(last,m.index));const e=document.createElement('span');const g=(list.find(([n])=>n===m[0])||[])[1];e.className='b-nm '+(g==='girl'?'g':'bo');e.textContent=m[0];f.append(e);last=m.index+m[0].length}
+    f.append(v.slice(last));t.replaceWith(f)})}
 // story-style taps (left 30% = back, rest = next) + swipe the card away to the left = back to the chapter list
 function bStoryNav(el,back,next){
   if(!el)return;el.style.touchAction='pan-y';
@@ -1107,7 +1145,7 @@ function bStoryNav(el,back,next){
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   let seen=false;try{seen=localStorage.getItem('btNavHint')==='1'}catch(_){}
   if(!seen){const h=document.createElement('div');h.className='b-hint';h.innerHTML='แตะขวา = ถัดไป · แตะซ้าย = ย้อนกลับ<br>ปัดไปทางซ้าย = กลับหน้าหัวข้อ';el.appendChild(h);
-    setTimeout(()=>{if(h.isConnected){h.remove();try{localStorage.setItem('btNavHint','1')}catch(_){}}},4200)}
+    setTimeout(()=>{try{localStorage.setItem('btNavHint','1')}catch(_){}},1500);setTimeout(()=>h.remove(),4200)}
 }
 // story image 1080x1920 drawn from the page on screen, then the phone's share sheet (Instagram) or a download
 const bLoad=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
