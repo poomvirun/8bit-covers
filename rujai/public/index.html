@@ -948,6 +948,10 @@ function how(){
 }
 
 /* ---------- 3. questions, one per screen ---------- */
+// tell the server right away when an answer is done, so the partner's screen keeps up (the 4 s timer is the fallback)
+let bProgT=0,bProgQ=null;
+function bSendProg(){const go=()=>{bProgT=Date.now();bProgQ=null;if(code&&myStage==='form')room('status',{stage:'form',n:answeredCount()}).catch(()=>{})};
+  const wait=1200-(Date.now()-bProgT);if(wait<=0)go();else if(!bProgQ)bProgQ=setTimeout(go,wait)}
 function form(startAt,errMsg){
   if(!R){game();return}
   if(!W||W.code!==code||W.role!==R.role){W=Object.assign(loadDraft(),{code,role:R.role})}
@@ -982,7 +986,7 @@ function form(startAt,errMsg){
     oi.onkeydown=e=>{if(e.key==='Enter'&&!nx.disabled)nx.click()};
   }else{$('#wt').oninput=e=>{W.a[Q.id]=e.target.value;$('#wc').textContent=e.target.value.length;upd()}}
   $('#prev').onclick=()=>{if(i===0){saveDraft();game();return}W.i=i-1;saveDraft();form()};
-  nx.onclick=()=>{if(!answered(Q,W.a[Q.id]))return;W.i=i+1;saveDraft();form()};
+  nx.onclick=()=>{if(!answered(Q,W.a[Q.id]))return;W.i=i+1;saveDraft();bSendProg();form()};
   $('#back').onclick=()=>{saveDraft();leaveQuiz()};
 }
 function formDone(errMsg){
@@ -1143,7 +1147,7 @@ async function game(msg){
       await refresh('hub');if(screen!=='names')return;if(!R)return gameErr(refreshErr)}}
   else{code=null;R=null}
   drawGame(msg);
-  if(R&&!(R.info.a&&R.info.b))poll=setInterval(async()=>{if(document.hidden||screen!=='names')return;await refresh('hub');const j=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);if(j!==lastS)drawGame()},3000);
+  if(R&&!(R.info.a&&R.info.b))poll=setInterval(async()=>{if(document.hidden||screen!=='names')return;await refresh('hub');const j=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);if(j!==lastS)drawGame()},2500);
 }
 const B_LINE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
 function drawGame(msg){
@@ -1204,7 +1208,7 @@ function gameErr(c){
 function wait(){
   myStage='wait';drawWait();
   poll=setInterval(async()=>{if(document.hidden||screen!=='wait')return;await refresh('wait');if(!R||screen!=='wait')return;if(R.info.a&&R.info.b){clearInterval(poll);poll=null;results();return}
-    const j=JSON.stringify([R.progress,R.live,R.claimed]);if(j!==lastS)drawWait()},3000);
+    const j=JSON.stringify([R.progress,R.live,R.claimed]);if(j!==lastS)drawWait()},2500);
 }
 function drawWait(){
   const o=other(),n=progOf(o),T=total(),O=nameOf(o)||'แฟน',left=T-n;
