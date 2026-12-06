@@ -36,14 +36,16 @@ const str = { type: "string" };
 const refs = { type: "array", items: { type: "string", enum: ALL_IDS } };
 const obj = (props) => ({ type: "object", additionalProperties: false, required: Object.keys(props), properties: props });
 
-// Sections 1-5 of the result page (section 6 shows the stored answers, never AI text).
+// The result page: 5 chapters, each a few short pages (headline + 2-3 short paragraphs + a pixel icon).
+export const ICONS = ["heart", "bowl", "house", "letter", "talk", "pig", "cup", "cloud", "car", "bubble", "phone", "glass", "tent", "star", "gift", "umbrella", "note"];
+const page = obj({ icon: { type: "string", enum: ICONS }, headline: str, paras: { type: "array", items: str }, refs });
+const pages = { type: "array", items: page };
 export const SUMMARY_SCHEMA = obj({
-  big_picture: obj({ title: str, body: str }),
-  connections: { type: "array", items: obj({ title: str, body: str, refs }) },
-  differences: { type: "array", items: obj({ title: str, view_a: str, view_b: str, bridge: str, refs }) },
-  insights: { type: "array", items: obj({ title: str, body: str, refs }) },
-  advice: { type: "array", items: obj({ title: str, body: str, refs }) },
-  notes: { type: "array", items: obj({ qid: { type: "string", enum: ALL_IDS }, note: str }) },
+  overview: page,
+  same: pages,
+  differ: pages,
+  unknown: pages,
+  try_together: pages,
   analysis_metadata: obj({ data_quality: { type: "string", enum: ["enough", "limited"] }, limits: str }),
 });
 
@@ -91,14 +93,28 @@ ${questionBlock(room, ia, ib, A, B)}
 - วางแผนก่อนว่าแต่ละประเด็นจะอยู่บทไหน แต่ละเรื่อง (เช่น เรื่องอาหาร เรื่องเวลาทะเลาะ) ให้พูดถึงเป็นหลักได้แค่บทเดียว ห้ามเล่าเรื่องเดิมซ้ำในบทอื่น
 - ถ้าคำตอบเขียนเองสั้นหรือกำกวม อย่าเติมความหมายเอง ถ้าข้อมูลไม่พอสำหรับประเด็นไหน ให้ข้ามไป และบอกใน analysis_metadata
 
-สิ่งที่ต้องเขียน (ภาษาไทย ใช้ชื่อเล่น ${A} และ ${B}) หน้านี้ต้องอ่านแล้วเหมือนอ่านเรื่องราวของตัวเอง ไม่ใช่รายงาน ทุกข้อสั้น กระชับ อ่านเข้าใจทันที
-1. big_picture: title = หัวข้อสั้นไม่เกิน 1 บรรทัด ที่เฉพาะกับคู่นี้ body = 2-3 ประโยคสั้นๆ ให้เห็นภาพคู่นี้ทันที ห้ามเขียนกว้างๆ แบบใช้ได้กับทุกคู่
-2. connections: 2-3 จุดเชื่อมโยงที่เด่นจริง title = วลีสั้น body = 1-2 ประโยค
-3. differences: 2-3 มุมที่ต่างกันอย่างน่าสนใจ title = วลีสั้น view_a = มุมของ ${A} view_b = มุมของ ${B} (คนละ 1 ประโยคสั้น ยาวพอๆ กัน เขียนเท่าเทียมกัน) bridge = 1 ประโยค ว่าความต่างนี้อยู่ด้วยกันได้ยังไง ห้ามมองความต่างเป็นปัญหา
-4. insights: 1-2 ข้อเท่านั้น เลือกเฉพาะข้อสังเกตที่มีค่าจริงๆ ที่ทั้งคู่อาจไม่เคยสังเกต ต้องเชื่อมคำตอบอย่างน้อย 2 ข้อ (refs อย่างน้อย 2 ตัว) และต้องไม่ซ้ำกับบท 1-3 body = 2-3 ประโยค ใช้คำว่า "ดูเหมือนว่า" หรือ "อาจจะ"
-5. advice: 2 ข้อพอดี ทำได้จริงและเฉพาะกับคู่นี้ ไม่ซ้ำกับ bridge ของบท 3 title = สิ่งที่ลองทำ (วลีสั้น) body = 1-2 ประโยค ห้ามสั่งสอน ห้ามให้ฝ่ายใดต้องเปลี่ยนตัวเองเพื่ออีกฝ่าย
-6. notes: โน้ตสั้น 1 ประโยค สำหรับข้อที่น่าสนใจจริงๆ ไม่เกิน 5 ข้อ (แสดงใต้คำตอบรายข้อ) ห้ามมีโน้ตในข้อที่มีคนซ่อนคำตอบ
-7. analysis_metadata: data_quality = "enough" หรือ "limited" limits = ข้อจำกัดของข้อมูลแบบสั้นๆ ไม่ใช้รหัสคำถาม (ถ้าไม่มี ใส่ "")
+สิ่งที่ต้องเขียน (ภาษาไทย ใช้ชื่อเล่น ${A} และ ${B})
+หน้าผลลัพธ์แบ่งเป็น 5 บท แต่ละบทมีหลาย "หน้า" อ่านบนมือถือทีละหน้า แต่ละหน้าต้องอ่านจบได้ในจอเดียวโดยไม่ต้องเลื่อน
+แต่ละหน้ามี
+- icon: ภาพพิกเซลที่ตรงกับเรื่องในหน้านั้นที่สุด (heart=ความรัก bowl=อาหาร house=บ้าน/อยู่ด้วยกัน letter=ข้อความ/ขอบคุณ talk=คุยกัน pig=เงิน cup=เครื่องดื่ม/ดูแล cloud=วันแย่ๆ car=เดินทาง/รับส่ง bubble=คำพูด phone=ติดต่อกัน glass=เดต tent=ทริป star=นิสัยเด่น gift=ของขวัญ/ความใส่ใจ umbrella=ปลอบใจ note=วางแผน/สิ่งที่อยากทำ) ในบทเดียวกันพยายามไม่ใช้ซ้ำ
+- headline: หัวเรื่อง 2 บรรทัดสั้นๆ คั่นด้วย \n บรรทัดละไม่เกินประมาณ 18 ตัวอักษร ต้องเฉพาะกับคู่นี้ อ่านแล้วอยากอ่านต่อ (เช่น "ความทรงจำที่ยิ้มได้\nมีของกินทุกครั้ง")
+- paras: 2-3 ย่อหน้า ย่อหน้าละ 1-2 ประโยคสั้น (ไม่เกินประมาณ 60 ตัวอักษร) เล่าเรื่องด้วยรายละเอียดจริงจากคำตอบ เช่น สถานที่ เวลา ของที่ทำให้กัน ไม่ใช่คำพูดลอยๆ
+  - เว้นวรรคทุกช่วงวลีตามธรรมชาติของภาษาไทย ทุก 2-5 คำ เพราะหน้าเว็บจะตัดบรรทัดได้เฉพาะตรงที่เว้นวรรค ห้ามเขียนติดกันยาวเกิน 20 ตัวอักษรโดยไม่เว้นวรรค
+  - คำหรือวลีสำคัญที่สุดของย่อหน้า ครอบด้วย **ดอกจันสองตัว** ได้ 1 จุดต่อย่อหน้า (เช่น "มิ้นท์นึกถึง **ข้าวมันไก่ที่รออยู่ในรถ** คืนที่บอส ขับมารับ")
+- refs: question_id ที่ใช้อ้างอิง (ผู้ใช้ไม่เห็น)
+
+บทต่างๆ
+1. overview (ภาพรวม) 1 หน้า: ให้เห็นภาพคู่นี้ทันที ห้ามเขียนกว้างๆ แบบใช้ได้กับทุกคู่
+2. same (จุดที่เหมือนกัน) 2 หน้า: สิ่งที่ทั้งคู่มีร่วมกันอย่างเด่นจริง
+3. differ (มุมที่ต่างกัน) 2 หน้า: แต่ละหน้าเล่ามุมของ ${A} และของ ${B} อย่างเท่าเทียม แล้วปิดด้วยว่าความต่างนี้อยู่ด้วยกันได้ยังไง ห้ามมองความต่างเป็นปัญหา
+4. unknown (เรื่องที่อาจไม่เคยรู้) 1-2 หน้า: ข้อสังเกตที่ทั้งคู่อาจไม่เคยสังเกต ต้องเชื่อมคำตอบอย่างน้อย 2 ข้อ ใช้คำว่า "ดูเหมือนว่า" หรือ "อาจจะ"
+5. try_together (เรื่องที่ควรลองทำด้วยกัน) 2 หน้า: สิ่งที่ทำได้จริงในสัปดาห์นี้ เฉพาะกับคู่นี้ headline บอกสิ่งที่จะลองทำ ห้ามสั่งสอน ห้ามให้ฝ่ายใดต้องเปลี่ยนตัวเองเพื่ออีกฝ่าย
+6. analysis_metadata: data_quality = "enough" หรือ "limited" limits = ข้อจำกัดของข้อมูลแบบสั้นๆ ไม่ใช้รหัสคำถาม (ถ้าไม่มี ใส่ "")
+
+วิธีเขียนให้เหมือนคนเขียน ไม่ใช่เครื่อง
+- ห้ามใช้โครง "ไม่ใช่...แต่คือ..." ห้ามคำคม ห้ามประโยคปิดท้ายที่แค่สรุปซ้ำสิ่งที่พูดไปแล้ว ห้ามเรียงสามอย่างติดกันเพื่อให้ฟังดูดี
+- ห้ามคำโฆษณาหรือคำใหญ่เกินจริง (เช่น "ลึกซึ้ง" "มหัศจรรย์" "สมบูรณ์แบบ") ใช้รายละเอียดจริงแทน
+- ห้ามใช้ขีดยาว ห้ามอีโมจิ
 
 กฎสูงสุด (ห้ามละเมิด)
 - ห้ามให้คะแนนความรัก ห้ามให้เปอร์เซ็นต์ความเข้ากันได้ ห้ามจัดอันดับว่าใครรักใครมากกว่า
@@ -109,28 +125,32 @@ ${questionBlock(room, ia, ib, A, B)}
 - ห้ามบิดคำตอบให้ดูดราม่า ห้ามใช้คำที่ทำให้กังวลหรือไม่มั่นใจในความสัมพันธ์โดยไม่จำเป็น
 - คำตอบที่ [ซ่อนไว้] ห้ามใช้ ห้ามเดา ห้ามพาดพิง ห้ามใส่ใน refs
 - ยกคำพูดที่ผู้ใช้เขียนเองได้ แต่ห้ามเปลี่ยนความหมาย
-- ถ้ามีคำตอบที่พูดถึงการทำร้ายร่างกาย การข่มขู่ หรืออันตราย ห้ามทำให้เป็นเรื่องเล่น ให้ big_picture ชวนดูแลความปลอดภัยของตัวเองก่อน และไม่ต้องเขียนเชิงโรแมนติก
+- ถ้ามีคำตอบที่พูดถึงการทำร้ายร่างกาย การข่มขู่ หรืออันตราย ห้ามทำให้เป็นเรื่องเล่น ให้ overview ชวนดูแลความปลอดภัยของตัวเองก่อน และไม่ต้องเขียนเชิงโรแมนติก
 - คำตอบแต่ละข้อสะท้อนมุมมอง ณ ตอนที่ตอบเท่านั้น
 
-น้ำเสียง: อบอุ่น โรแมนติกแบบพอดี เข้าใจ ไม่ตัดสิน เป็นธรรมชาติเหมือนเพื่อนสนิทที่ช่างสังเกตพูด ใช้ภาษาพูดง่ายๆ ไม่ใช้ศัพท์จิตวิทยา ไม่เขียนแบบรายงาน ไม่ใช้อีโมจิ ไม่ขึ้นต้นซ้ำๆ แต่ละข้อกระชับ อ่านบนมือถือไม่เหนื่อย`;
+น้ำเสียง: อบอุ่น โรแมนติกแบบพอดี อ่านแล้วใจฟู เข้าใจ ไม่ตัดสิน เป็นธรรมชาติเหมือนเพื่อนสนิทที่ช่างสังเกตเล่าให้ฟัง ใช้ภาษาพูดง่ายๆ ไม่ใช้ศัพท์จิตวิทยา ไม่เขียนแบบรายงาน ไม่ขึ้นต้นซ้ำๆ อ่านบนมือถือไม่เหนื่อย`;
 }
 
-// Drop anything that points at a question the room doesn't have or at an answer someone hid.
+// Drop anything that points at a question the room doesn't have or at an answer someone hid, and trim to the page counts.
 export function cleanSummary(room, s) {
   const hidden = new Set([...(room._hidden || [])]);
   const ok = (id) => room.qs.includes(id) && !hidden.has(id);
-  const fix = (arr, n) => (Array.isArray(arr) ? arr : []).slice(0, n).map((x) => ({ ...x, refs: (x.refs || []).filter(ok) }));
-  // the model sometimes writes raw ids ("ข้อ c_contact") into text: show them as question numbers
-  const num = (t) => String(t).replace(/(ข้อ\s*)?\b([cw]_[a-z]+)\b/g, (m, pre, id) => { const i = room.qs.indexOf(id); return i < 0 ? m : "ข้อ " + (i + 1); });
-  const txt = (v) => (typeof v === "string" ? num(v) : Array.isArray(v) ? v.map(txt) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "refs" || k === "qid" ? x : txt(x)])) : v);
-  return txt({
-    v: 2,
-    big_picture: s.big_picture || { title: "", body: "" },
-    connections: fix(s.connections, 3),
-    differences: fix(s.differences, 3),
-    insights: fix(s.insights, 2),
-    advice: fix(s.advice, 2),
-    notes: (s.notes || []).filter((n) => ok(n.qid)).slice(0, 6),
+  // the model sometimes writes raw ids ("ข้อ c_contact") into text: drop them
+  const tidy = (t) => String(t ?? "").replace(/\(?(จาก)?\s*(ข้อ\s*)?\b[cw]_[a-z]+\b\)?/g, "").replace(/[ \t]{2,}/g, " ").trim();
+  const pg = (p) => p && typeof p === "object" ? {
+    icon: ICONS.includes(p.icon) ? p.icon : "heart",
+    headline: tidy(p.headline).split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3).join("\n"),
+    paras: (Array.isArray(p.paras) ? p.paras : []).map(tidy).filter(Boolean).slice(0, 3),
+    refs: (p.refs || []).filter(ok),
+  } : null;
+  const list = (a, n) => (Array.isArray(a) ? a : []).map(pg).filter((p) => p && p.headline && p.paras.length).slice(0, n);
+  return {
+    v: 3,
+    overview: pg(s.overview) || { icon: "heart", headline: "", paras: [], refs: [] },
+    same: list(s.same, 2),
+    differ: list(s.differ, 2),
+    unknown: list(s.unknown, 2),
+    try_together: list(s.try_together, 2),
     analysis_metadata: s.analysis_metadata || { data_quality: "enough", limits: "" },
-  });
+  };
 }
