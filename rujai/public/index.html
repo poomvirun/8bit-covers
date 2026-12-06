@@ -442,6 +442,27 @@ dialog.ask p{color:var(--mauve);font-size:15px;line-height:1.6;margin-bottom:16p
 .askrow{display:flex;gap:10px}.askrow .btn{flex:1;margin:0}
 .qprog .prog{flex:none}
 .qhome{display:grid;place-items:center}
+
+/* v8 player card */
+.players{display:flex;flex-direction:column;gap:10px}
+.prow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 0 0 1.5px #E6DDF6}
+.pav{flex:none;width:56px;height:53px;border-radius:10px;object-fit:cover}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pline{display:flex;align-items:center;gap:8px;min-width:0}
+.pline b{font-size:18px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.you{flex:none;font-size:11px;font-weight:700;color:var(--violet2);background:#EEE7FD;border-radius:999px;padding:1px 8px}
+.pst{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.stc{border-radius:999px;padding:1px 10px}
+.cnt{color:var(--mauve);font-weight:600}
+.prow.idle .stc{background:#EFEAF7;color:#8E7BB0}
+.prow.on{box-shadow:0 0 0 1.5px #F4B5CE}.prow.on .stc{background:#FFE3EE;color:var(--pri)}
+.prow.ok{background:#F1FAF3;box-shadow:0 0 0 1.5px #BFE3C9}.prow.ok .stc{background:#D9F2DF;color:#2A7A45}
+.prow .mini-bar{margin-top:2px}
+.act{flex-direction:column;align-items:center;gap:6px}
+.act .cap{color:#FFE9F2;font-size:14px;text-shadow:0 1px 2px #2B2066cc}
+.waitnote{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;border-radius:999px;padding:10px 18px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.dotlive{width:10px;height:10px;border-radius:50%;background:#FFD27E;animation:pulse 1.4s ease-in-out infinite}
+.npanel .ld{background:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -517,11 +538,12 @@ const live=x=>R&&R.live&&R.live[x]||{};
 function myList(){try{return JSON.parse(store.get('mygames')||'[]')}catch(e){return []}}
 function remember(){if(!R)return;const o=R.names[other()];
   const l=myList().filter(g=>g.code!==code);l.unshift({code,other:o,t:Date.now()});store.set('mygames',JSON.stringify(l.slice(0,20)));}
+let refreshErr='';
 async function refresh(stage){
   const c=code;if(!c)return;
   const extra={stage:stage||myStage};if(myStage==='form'&&W)extra.n=answeredCount();
-  try{const s=await room('status',extra);if(c!==code)return;R=s;remember()}
-  catch(e){if(e.code==='not_found'||e.code==='key'||e.code==='old'){if(curCode()===c)store.set('cur','');R=null;code=null}}
+  try{const s=await room('status',extra);if(c!==code)return;R=s;refreshErr='';remember()}
+  catch(e){refreshErr=(e&&e.code)||'net';if(e.code==='not_found'||e.code==='key'||e.code==='old'){if(curCode()===c)store.set('cur','');R=null;code=null}}
 }
 
 /* ---------- 1. landing: just the title and "เริ่มเล่นเลย" ---------- */
@@ -539,7 +561,9 @@ function home(msg){
 async function game(msg){
   setUrl();myStage='hub';
   const c=curCode();
-  if(c&&keyOf(c)){if(code!==c){code=c;R=null}if(!R)await refresh('hub')}else{code=null;R=null}
+  if(c&&keyOf(c)){if(code!==c){code=c;R=null}
+    if(!R){show('names','night',`<div class="npanel"><div class="ld"><b>กำลังตรวจสอบสถานะผู้เล่น...</b><div class="busy"><i></i></div></div></div>`);await refresh('hub');if(screen!=='names')return;if(!R)return gameErr(refreshErr)}}
+  else{code=null;R=null}
   drawGame(msg);
   if(R&&!(R.info.a&&R.info.b))poll=setInterval(async()=>{if(document.hidden||screen!=='names')return;await refresh('hub');const j=JSON.stringify([R&&R.info,R&&R.progress,R&&R.live,R&&R.claimed]);if(j!==lastS)drawGame()},3000);
 }
@@ -556,20 +580,25 @@ function drawGame(msg){
     ${has&&R.info[x]?'<span class="chip">✓ ตอบครบแล้ว</span>':''}</div>`};
   let link='';
   if(has&&me==='a'&&!R.info.b){const url=bLink(),m=`${R.names.a} ชวนเล่นเกม Better Together กดลิงก์แล้วตอบคำถามของ${R.names.b}ได้เลย ${url}`;
-    link=`<section class="share" aria-label="แชร์ลิงก์"><div class="shh"><b>ส่งลิงก์ให้ ${nm('b')} ♡</b><small>${nm('b')} กดลิงก์แล้วตอบคำถามในเครื่องตัวเองได้เลย</small></div>
+    link=`<section class="share" aria-label="แชร์ลิงก์"><div class="shh"><b>แชร์เกมให้แฟน ♡</b><small>ส่งลิงก์ให้ ${nm('b')} กดแล้วตอบคำถามในเครื่องตัวเองได้เลย</small></div>
     <div class="row"><button class="btn cp" id="cp">คัดลอกลิงก์</button><a class="btn line" href="https://line.me/R/msg/text/?${encodeURIComponent(m)}" target="_blank" rel="noopener">ส่งทาง LINE</a></div>
     <input id="lk" type="text" readonly value="${esc(url)}" hidden aria-label="ลิงก์">
     ${R.claimed?`<small>${nm('b')} เปิดลิงก์แล้ว · ถ้าไม่ใช่ ${nm('b')} <button class="linkish" id="rl">สร้างลิงก์ใหม่</button></small>`:''}</section>`}
-  let act='';
+  // one box, one row per player: avatar, name, status, progress
+  const row=x=>{const done=R.info[x],n=progOf(x),T=total(),on=!done&&(n>0||live(x).stage==='form');
+    const st=done?['ok','ตอบครบแล้ว ✓',`${T}/${T}`]:on?['on','กำลังตอบ',`${n}/${T}`]:['idle','ยังไม่ได้ตอบ',''];
+    return `<div class="prow ${st[0]}"><img class="pav" src="${pimg(x)}" alt=""><div class="pinfo"><div class="pline"><b>${nm(x)}</b>${x===me?'<span class="you">คุณ</span>':''}</div>
+    <div class="pst"><span class="stc">${st[1]}</span>${st[2]?`<span class="cnt">${st[2]}</span>`:''}</div>${on?`<div class="mini-bar"><i style="width:${n/T*100}%"></i></div>`:''}</div></div>`};
+  let act='',cap='';
   if(!has)act='<button class="btn" id="mk">เริ่มตอบคำถาม</button>';
-  else if(both)act='<button class="btn" id="s5">ดูผลลัพธ์ของเรา</button>';
-  else if(!R.info[me])act='<button class="btn" id="go-info">เริ่มตอบคำถาม</button>';
-  else act='<button class="btn alt" id="go-info">แก้คำตอบของฉัน</button>';
+  else if(both)act='<button class="btn" id="s5">ดูผลลัพธ์ของเรา ♡</button>';
+  else if(!R.info[me]){act=`<button class="btn" id="go-info">${progOf(me)?'ตอบคำถามต่อ':'เริ่มตอบคำถาม'}</button>`;cap=`สำหรับ ${nm(me)}`}
+  else act=`<div class="waitnote"><span class="dotlive"></span>รอ ${nm(other())} ตอบคำถาม</div>`;
   show('names','night',`<div class="npanel"><div class="crown"><i style="left:22px;top:22px"></i><i class="p" style="left:40px;top:2px"></i><img src="${IMG.heart}" alt=""><i class="p" style="right:38px;top:0"></i><i style="right:20px;top:26px"></i></div>
-  <div><h2 class="h">มาเริ่มเล่นกันเถอะ!</h2><p class="hsub">กรอกชื่อเล่นของทั้งสองคน เพื่อเข้าสู่เกมกันเลย ♡</p></div>
-  <div class="duo">${card('a')}<img class="hrt px8" src="${IMG.heart}" alt="">${card('b')}</div></div>
+  <div><h2 class="h">มาเริ่มเล่นกันเถอะ!</h2><p class="hsub">${has?'ต่างคนต่างตอบในเครื่องตัวเอง แล้วมาดูผลลัพธ์ด้วยกัน ♡':'กรอกชื่อเล่นของทั้งสองคน เพื่อเข้าสู่เกมกันเลย ♡'}</p></div>
+  ${has?`<div class="players">${row('a')}${row('b')}</div>`:`<div class="duo">${card('a')}<img class="hrt px8" src="${IMG.heart}" alt="">${card('b')}</div>`}</div>
   ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  <div class="act">${act}</div>
+  <div class="act">${act}${cap?`<small class="cap">${cap}</small>`:''}</div>
   ${link}
   <nav class="subnav">${has&&me==='a'?'<button class="lnk" id="reset">สร้างเกมใหม่</button><span aria-hidden="true">·</span>':''}<button class="lnk" id="h">กลับหน้าหลัก</button></nav>
   <div class="ground bleed"><img src="${ART.groundK}" alt=""></div>`);
@@ -577,11 +606,21 @@ function drawGame(msg){
   if(!has){$('#nA').oninput=e=>{pre.a=e.target.value;savePre()};$('#nB').oninput=e=>{pre.b=e.target.value;savePre()};$('#mk').onclick=startGame}
   if($('#cp'))$('#cp').onclick=async()=>{const u=$('#lk').value;try{await navigator.clipboard.writeText(u);$('#cp').textContent='คัดลอกแล้ว ✓'}catch(e){const i=$('#lk');i.hidden=false;i.select()}};
   if($('#rl'))$('#rl').onclick=async()=>{try{const r=await room('relink');store.set('claim-'+code,r.claim);await refresh('hub');drawGame()}catch(e){drawGame(e.code==='b_done'?nameOf('b')+' ตอบเสร็จแล้ว สร้างลิงก์ใหม่ไม่ได้':'สร้างลิงก์ใหม่ไม่สำเร็จ ลองอีกครั้ง')}};
-  if($('#go-info'))$('#go-info').onclick=()=>{if(R.info[me]&&!both)form(0);else if(!R.info[me])form()};
+  if($('#go-info'))$('#go-info').onclick=()=>{if(!R.info[me])form()};
   if($('#s5'))$('#s5').onclick=()=>results();
   if($('#reset'))$('#reset').onclick=async()=>{if(!await ask('สร้างเกมใหม่?','จะเริ่มใหม่ตั้งแต่ใส่ชื่อ และต้องส่งลิงก์ใหม่ให้แฟน เกมเดิมยังเปิดดูได้จากเมนู ≡ > เกมทั้งหมดในเครื่องนี้','สร้างเกมใหม่'))return;store.set('cur','');R=null;code=null;game()};
   $('#h').onclick=()=>home();
   if(window.demoHook)demoHook();
+}
+function gameErr(c){
+  const t=c==='key'?'ระบุไม่ได้ว่าคุณเป็นผู้เล่นคนไหนในเกมนี้':c==='not_found'?'ไม่เจอเกมนี้แล้ว':c==='old'?'เกมนี้เป็นเวอร์ชันเก่า':'ตรวจสอบสถานะไม่สำเร็จ';
+  const b=c==='key'?'เครื่องนี้ไม่มีรหัสผู้เล่นของเกมนี้ ถ้าคุณเป็นแฟน ให้เปิดจากลิงก์ที่ได้รับอีกครั้ง หรือสร้างเกมใหม่':c==='not_found'?'เกมจะถูกลบหลัง 30 วัน สร้างเกมใหม่ได้เลย':c==='old'?'สร้างเกมใหม่เพื่อเล่นเวอร์ชันล่าสุด':'เช็กอินเทอร์เน็ตแล้วลองอีกครั้งนะ';
+  show('names','night',`<div class="npanel"><div><h2 class="h">${t}</h2><p class="hsub" style="margin-top:6px">${b}</p></div></div>
+  <div class="act">${c==='net'||c===''?'<button class="btn" id="retry">ลองอีกครั้ง</button>':'<button class="btn" id="new">สร้างเกมใหม่</button>'}</div>
+  <nav class="subnav"><button class="lnk" id="h">กลับหน้าหลัก</button></nav>`);
+  if($('#retry'))$('#retry').onclick=()=>game();
+  if($('#new'))$('#new').onclick=()=>{store.set('cur','');R=null;code=null;game()};
+  $('#h').onclick=()=>home();
 }
 async function startGame(){
   pre.a=$('#nA').value.trim();pre.b=$('#nB').value.trim();savePre();
