@@ -1,12 +1,11 @@
 // One endpoint for the whole game. A "room" holds two players: A (who opened the site) and B (who gets a link).
 // Each player has a secret key kept only on their own device. Every request must carry it.
-// Flow: A types both nicknames and makes the link (the room picks 20 questions from the bank) → each answers
-// the same 20 on their own phone → once both are done, both see the answers side by side (except answers a
+// Flow: A types both nicknames and makes the link → each answers the same 20 questions (bank.js) on their own phone → once both are done, both see the answers side by side (except answers a
 // player ticked "hide from partner") and a summary written by Claude.
 import crypto from "node:crypto";
 import { redis, TTL, newCode, send, validCode } from "./_lib/store.js";
-import { askJSON, SUMMARY_SCHEMA, summaryPrompt } from "./_lib/ai.js";
-import { pickSet, qById } from "./_lib/bank.js";
+import { askJSON, SUMMARY_SCHEMA, summaryPrompt, cleanSummary } from "./_lib/ai.js";
+import { pickSet, qById, CATEGORIES } from "./_lib/bank.js";
 
 const ROOMS_PER_IP_PER_DAY = 30;
 const STAGES = ["hub", "form", "wait", "results"];
@@ -28,24 +27,26 @@ async function overLimit(req, kind, max) {
 // The couple's 20 questions, as the page shows them.
 const questionsOf = (room) => room.qs.map((id) => {
   const q = qById(id);
-  return { id, kind: q.kind, cat: q.cat || "", q: q.q, opts: q.opts || null };
+  return { id, type: q.type, cat: q.category, catName: CATEGORIES[q.category], q: q.q, opts: q.opts || null, placeholder: q.placeholder || "", max: q.max || 300 };
 });
+// Rooms made before the v2 question bank can't be played any more.
+const isOld = (room) => !Array.isArray(room.qs) || room.qs.some((id) => !qById(id));
 
-// Keep only answers to this room's questions. Tap questions are required; typed ones are optional.
+// Keep only answers to this room's questions. All 20 are required.
+// Choice: an option index, or {other: "typed text"}. Written: text.
 function cleanAnswers(room, body) {
   const a = (body && body.a) || {};
   const out = { a: {}, hide: [] };
   for (const id of room.qs) {
     const q = qById(id), v = a[id];
-    if (q.kind === "one") {
-      if (!Number.isInteger(v) || v < 0 || v >= q.opts.length) return null;
-      out.a[id] = v;
-    } else if (q.kind === "two") {
-      const s = Array.isArray(v) ? [...new Set(v)].filter((j) => Number.isInteger(j) && j >= 0 && j < q.opts.length) : [];
-      if (s.length !== 2) return null;
-      out.a[id] = s.sort();
+    if (q.type === "choice") {
+      if (Number.isInteger(v) && v >= 0 && v < q.opts.length) out.a[id] = v;
+      else if (v && typeof v === "object" && clip(v.other, 120)) out.a[id] = { other: clip(v.other, 120) };
+      else return null;
     } else {
-      out.a[id] = clip(v, q.max);
+      const t = clip(v, q.max);
+      if (!t) return null;
+      out.a[id] = t;
     }
   }
   const hide = Array.isArray(body && body.hide) ? body.hide : [];
@@ -67,7 +68,7 @@ async function makeSummary(k, room) {
   if (!(await redis.set(k.sumlock, 1, { nx: true, ex: 600 }))) return null;
   try {
     // TODO payment: decide with Poom whether payment happens before the link or here (the only paid step).
-    const summary = await askJSON(summaryPrompt(room, ia, ib), SUMMARY_SCHEMA);
+    const summary = cleanSummary({ ...room, _hidden: [...ia.hide, ...ib.hide] }, await askJSON(summaryPrompt(room, ia, ib), SUMMARY_SCHEMA));
     await redis.set(k.sum, summary, { ex: TTL });
     return summary;
   } catch (e) {
@@ -106,6 +107,7 @@ export default async function handler(req, res) {
   const k = K(code);
   const room = await redis.get(k.room);
   if (!room) return send(res, 404, { error: "not_found" });
+  if (isOld(room)) return send(res, 410, { error: "old" });
 
   // B opens the link for the first time: the link's one-time token is swapped for B's own key.
   if (action === "claim") {
@@ -155,8 +157,8 @@ export default async function handler(req, res) {
     const x = cleanAnswers(room, body);
     if (!x || !body.consent) return send(res, 400, { error: "missing" });
     await redis.set(k.info(role), x, { ex: TTL });
-    let summary = null;
-    if (theirs && process.env.ANTHROPIC_API_KEY) summary = await makeSummary(k, room).catch(() => null);
+    const summary = null;
+    // The summary is made when the results page asks for it (action "summary"), so saving stays fast.
     return send(res, 200, { ok: true, summary });
   }
 

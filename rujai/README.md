@@ -1,6 +1,6 @@
 # 8Bitกระชับมิตร (rujai)
 
-Couples game: player A opens the site and types both nicknames, which picks 20 questions for this couple from the bank in api/_lib/bank.js (18 tap from 10 categories + 2 optional typed). Each player answers the same 20 about themselves on their own device (B via a one-time link) and can tick "hide from partner" per question. Once both are done, both see the answers side by side (hidden ones blanked on the server) and a summary from Claude that never mentions hidden answers.
+Couples game: player A opens the site and types both nicknames and sends B a one-time link. Both answer the same 20 questions (10 choice + 10 written, api/_lib/bank.js, each with analysis metadata) one at a time on their own device, and can tick "hide from partner" per question. Once both are done, the results page shows 6 chapters: 1-5 written by Claude from all answers + metadata (structured JSON, refs back to question ids, no scores), 6 = both players' stored answers in tabs/accordions (hidden ones blanked on the server).
 
 ## Deploy (Vercel)
 
