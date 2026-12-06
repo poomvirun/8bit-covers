@@ -14,7 +14,7 @@ const D={games:{}};
 const json=(o,s)=>new Response(JSON.stringify(o),{status:s||200,headers:{'Content-Type':'application/json'}});
 const real=window.fetch.bind(window);
 const tok=()=>Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-const qs=g=>g.qs.map(id=>{const q=qById(id);return {id,kind:q.kind,cat:q.cat||'',q:q.q,opts:q.opts||null}});
+const qs=g=>g.qs.map(id=>{const q=qById(id);return {id,type:q.type,cat:q.category,catName:CATEGORIES[q.category],q:q.q,opts:q.opts||null,placeholder:q.placeholder||'',max:q.max||300}});
 const forPartner=x=>({a:Object.fromEntries(Object.entries(x.a).map(([id,v])=>[id,x.hide.includes(id)?null:v])),hide:x.hide});
 window.DEMO=D;
 window.fetch=async(url,opt)=>{
@@ -28,18 +28,23 @@ window.fetch=async(url,opt)=>{
   if(b.action==='claim'){if(g.keyB||b.claim!==g.claim)return json({error:'used'},409);g.keyB=tok();return json({key:g.keyB})}
   const role=b.key===g.keyA?'a':g.keyB&&b.key===g.keyB?'b':null;if(!role)return json({error:'key'},403);
   const other=role==='a'?'b':'a',both=!!(g.info.a&&g.info.b);
-  const S={headline:'ตัวอย่างสรุป: คู่นี้ชอบอยู่ใกล้ๆ กันเหมือนกัน แค่วิธีอ้อนต่างกันนิดหน่อย',same:['เวลาเหนื่อย ทั้งคู่อยากได้กอดมากกว่าคำปลอบ','วันหยุดในฝันของทั้งคู่คือได้อยู่ด้วยกันแบบไม่ต้องรีบ'],talk:[{topic:'ตอนงอน คนหนึ่งอยากให้ง้อทันที อีกคนอยากเงียบก่อน',ask:'ถ้าเรางอน อยากให้อีกคนทำอะไรเป็นอย่างแรก'},{topic:'เรื่องเงิน คนหนึ่งชอบวางแผน อีกคนชอบใช้ตามใจ',ask:'ทริปหน้าอยากตั้งงบด้วยกันไหม'}],ideas:['เดตหน้าลองคาเฟ่ใหม่ แล้วกลับมาดูซีรีส์ต่อที่ห้อง ได้ทั้งสองแบบ','ตั้งคำว่า "ขอกอด" ไว้ใช้ตอนเหนื่อย ไม่ต้องอธิบายอะไรเพิ่ม']};
+  const S={v:2,big_picture:{title:'(ตัวอย่าง) คู่ที่ดูแลกันคนละภาษา แต่ไปทางเดียวกัน',body:'นี่คือข้อความตัวอย่างในเวอร์ชันทดลอง บนเว็บจริง บทนี้จะเขียนจากคำตอบ 20 ข้อของคุณสองคน เช่น วิธีแสดงความรักของแต่ละคน สิ่งที่ทั้งคู่ให้ความสำคัญ และลักษณะเด่นของคู่นี้'},
+   connections:[{title:'(ตัวอย่าง) อยากมีเวลาที่ได้อยู่ด้วยกันจริงๆ',body:'ตัวอย่างจุดเชื่อมโยง บนเว็บจริงจะอ้างจากคำตอบที่ตรงกัน และบอกว่ามาจากข้อไหน',refs:['c_time','w_more']}],
+   differences:[{title:'(ตัวอย่าง) จังหวะตอนไม่เข้าใจกัน',view_a:'มุมของคนแรก จากคำตอบจริง',view_b:'มุมของคนที่สอง จากคำตอบจริง',why_it_matters:'ความต่างนี้อาจเจอตอนไหนในชีวิตจริง',bridge:'วิธีเข้าใจกันมากขึ้น',refs:['c_conflict','c_makeup']}],
+   insights:[{title:'(ตัวอย่าง) สิ่งที่ให้ กับสิ่งที่อีกคนรับรู้',body:'บทนี้เชื่อมคำตอบหลายข้อเข้าด้วยกัน เหมือนคนกลางที่มองเห็นสิ่งที่ทั้งสองอาจไม่เคยสังเกต',ask:'คำถามที่ลองถามกันได้',refs:['c_give','c_get','w_small']}],
+   advice:[{title:'(ตัวอย่าง) คำแนะนำเล็กๆ',body:'คำแนะนำที่ทำได้จริง เฉพาะกับคู่นี้',refs:['w_try']}],
+   notes:[{qid:'c_give',note:'(ตัวอย่าง) โน้ตสั้นๆ จะขึ้นใต้ข้อที่น่าสนใจ'}],analysis_metadata:{data_quality:'enough',limits:''}};
   if(b.action==='status'&&b.stage)g.seen[role]={stage:b.stage,at:Date.now()};
   const on=x=>x&&Date.now()-x.at<15000?{stage:x.stage}:{};
   if(b.action==='status')return json({role,names:g.names,claimed:!!g.keyB,questions:qs(g),info:{a:!!g.info.a,b:!!g.info.b},mine:g.info[role]||null,
     answers:both?{[role]:g.info[role],[other]:forPartner(g.info[other])}:null,summary:both?S:null,live:{a:on(g.seen.a),b:on(g.seen.b)}});
   if(b.action==='relink'){if(g.info.b)return json({error:'b_done'},409);g.keyB=null;g.claim=tok();return json({claim:g.claim})}
-  if(b.action==='info'){if(both)return json({error:'locked'},409);g.info[role]={a:b.a,hide:(b.hide||[]).filter(id=>g.qs.includes(id))};return json({ok:true})}
-  if(b.action==='summary')return json({summary:S});
+  if(b.action==='info'){if(both)return json({error:'locked'},409);if(!b.consent||g.qs.some(id=>b.a[id]===undefined||b.a[id]===''))return json({error:'missing'},400);g.info[role]={a:b.a,hide:(b.hide||[]).filter(id=>g.qs.includes(id))};return json({ok:true})}
+  if(b.action==='summary'){await new Promise(r=>setTimeout(r,1500));return json({summary:S})}
   return json({error:'x'},404)};
 })();
 </script>
-<div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: บทสรุปเป็นตัวอย่าง ไม่ได้สรุปจากคำตอบจริง</div>
+<div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: บทวิเคราะห์เป็นข้อความตัวอย่าง ไม่ได้คิดจากคำตอบจริง</div>
 '''.replace('/*BANK*/',bank)
 # demo helper: let one person also answer as the partner (button under step 5 while waiting)
 mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{};
