@@ -463,6 +463,158 @@ dialog.ask p{color:var(--mauve);font-size:15px;line-height:1.6;margin-bottom:16p
 .waitnote{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;border-radius:999px;padding:10px 18px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .dotlive{width:10px;height:10px;border-radius:50%;background:#FFD27E;animation:pulse 1.4s ease-in-out infinite}
 .npanel .ld{background:none;box-shadow:none}
+
+/* ===== Better Together look: vivid sky + rainbow scene + frosted sheet (questions, how to play, results) ===== */
+body.btm{padding:0}
+body.btm .win{height:100vh;height:100svh;min-height:0;border-radius:0;box-shadow:none;background:#A06BEA}
+body.btm .bar,body.btm .sky{display:none}
+body.btm .scr{min-height:0}
+body.btm .scr>.in{padding:0!important;gap:0!important;min-height:0}
+.bt{--ink2:#2A1E40;--key:#D81B60;--vio2:#5B45A6;flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;color:var(--ink2);font-family:Mitr,system-ui,sans-serif;
+ background:linear-gradient(180deg,#6E56F0 0%,#A06BEA 24%,#FF7FB6 55%,#FF9E8A 78%,#FFC56E 100%)}
+.bt *{box-sizing:border-box;min-width:0}
+.bt .nw{white-space:nowrap}
+.b-dec{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bt>*:not(.b-dec){position:relative;z-index:2}
+.b-dh{position:absolute;width:var(--s);height:calc(var(--s)*.89);background:var(--h) 0 0/100% 100%;image-rendering:pixelated;animation:bdrift2 var(--d) ease-in-out infinite alternate}
+.b-dsp{position:absolute;width:var(--s);height:var(--s);background:linear-gradient(#FFF27A,#FFF27A) 50% 0/22% 100% no-repeat,linear-gradient(#FFF27A,#FFF27A) 0 50%/100% 22% no-repeat;animation:btw 2.2s steps(2) infinite}
+.b-dcl{position:absolute;width:120px;height:50px;background:var(--cl) 0 0/100% 100%;image-rendering:pixelated;opacity:.9;animation:bdrift 70s linear infinite}
+@keyframes bdrift{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+@keyframes bdrift2{to{transform:translate(6px,-14px) rotate(6deg)}}@keyframes btw{50%{opacity:.25;transform:scale(.7)}}
+@keyframes brise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes bfade{from{opacity:0}}
+@keyframes bbob{50%{transform:translateY(-5px)}}@keyframes bsheet{from{transform:translateY(40px);opacity:0}}
+@keyframes bfloat{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.bt .up{opacity:0;animation:brise .6s ease-out forwards}
+.b-top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 0;font-size:15px;font-weight:500;color:#fff;text-shadow:0 1px 0 #3B2A6E55;z-index:3!important}
+.b-top>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-ib{flex:none;width:38px;height:38px;border-radius:12px;border:0;cursor:pointer;background:#ffffff2e;color:#fff;display:grid;place-items:center;font-size:17px}
+.b-ib svg{width:20px;height:20px}
+.b-qbar{display:flex;align-items:center;gap:10px;padding:10px 18px 0;color:#fff;font-weight:500;font-size:14px;z-index:3!important}
+.b-qbar .bar{flex:1;height:8px;background:#ffffff40;border-radius:999px;overflow:hidden}.b-qbar .bar i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .4s}
+.b-prog{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top)) 18px 0;z-index:3!important}.b-prog i{flex:1;height:3px;border-radius:3px;background:#ffffff40}.b-prog i.on{background:#fff}
+.b-prog+.b-top{padding-top:10px}
+.b-scene{position:relative;flex:none;height:clamp(110px,26vh,210px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,22px);padding-bottom:4%}
+.b-scene.q{height:clamp(84px,17vh,150px)}
+.b-rb{position:absolute;left:50%;bottom:10%;width:min(84%,340px);max-height:90%;transform:translateX(-50%);animation:bfade 1s ease-out both}
+.b-spr{position:relative;width:clamp(46px,10vh,76px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #2A1E4040);animation:brise .6s .2s ease-out both,bbob 2.8s 1s ease-in-out infinite}
+.b-spr+.b-prop+.b-spr{animation-delay:.35s,2.4s}
+.b-prop{position:relative;width:clamp(56px,12vh,92px);animation:brise .6s .45s ease-out both}.b-prop svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 3px 0 #2A1E4055)}
+.b-pc{position:absolute;bottom:6%;width:110px;height:46px;background:var(--cl) 0 0/100% 100%;image-rendering:pixelated}
+.b-ht{position:absolute;width:9px;height:8px;background:var(--h) 0 0/100% 100%;image-rendering:pixelated;opacity:0;animation:bfloat 4.5s ease-in infinite;z-index:1}
+.b-sheet{flex:1;min-height:0;position:relative;border-radius:28px 28px 0 0;padding:clamp(18px,3.2vh,28px) 24px 0;display:flex;flex-direction:column;overflow:hidden;
+ background:rgba(255,249,252,.6);-webkit-backdrop-filter:blur(5px) saturate(1.2);backdrop-filter:blur(5px) saturate(1.2);box-shadow:0 -6px 24px #5B2A7A33,inset 0 1.5px 0 #ffffffcc;animation:bsheet .6s .1s cubic-bezier(.2,.8,.2,1) both}
+.b-cat{position:absolute;right:28px;top:-27px;width:32px;height:auto;image-rendering:pixelated;animation:bbob 3s ease-in-out infinite}
+.b-eb{margin:0;font-size:13px;letter-spacing:.04em;color:#D6336F;font-weight:500}
+.b-h{margin:6px 0 0;color:var(--ink2);line-height:1.3;font-weight:600;font-size:clamp(22px,3.5vh,26px);text-shadow:none;text-align:left}
+.b-h.big{font-size:clamp(24px,3.9vh,29px)}
+.b-p{margin:0;color:#4A3A60;font-size:clamp(15px,2.3vh,16.5px);line-height:1.7}
+.b-p b,.b-desc b{color:var(--key);font-weight:600}
+.b-desc{margin:clamp(12px,2.4vh,20px) 0 0;display:flex;flex-direction:column;gap:clamp(10px,1.9vh,16px)}
+.b-desc p{margin:0;color:#4A3A60;font-size:clamp(15.5px,2.35vh,17px);line-height:1.72}
+.b-hint{margin:6px 0 0;color:#6A5A80;font-size:14px}
+.b-nav{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
+.b-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;background:#E0447C;color:#fff;font:600 17px Mitr,sans-serif;padding:13px 10px;border-radius:14px;box-shadow:0 4px 0 #B02C5F;text-shadow:none}
+.b-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #B02C5F}
+.b-btn:disabled{background:#E7A9C1;box-shadow:0 4px 0 #C98AA3;cursor:default;transform:none}
+.b-pv{flex:none;border:0;background:#ffffffaa;color:var(--vio2);height:50px;padding:0 16px;border-radius:14px;font:500 15px Mitr,sans-serif;cursor:pointer}
+.b-pv.sq{width:50px;padding:0;font-size:22px}
+.b-pv:disabled{opacity:.45;cursor:default}
+.b-lnk{border:0;background:none;color:#6A5A80;font:500 14px Mitr,sans-serif;cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:3px}
+/* options */
+.b-opts{display:flex;flex-direction:column;gap:clamp(7px,1.3vh,10px);margin-top:clamp(12px,2vh,18px)}
+.b-op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;font:400 clamp(15px,2.3vh,16px)/1.45 Mitr,sans-serif;color:var(--ink2);
+ background:rgba(255,255,255,.62);padding:clamp(9px,1.6vh,12px) 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #ffffffcc;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.b-op .b-rd{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #B79BD8;display:grid;place-items:center;color:#fff;font-size:12px;line-height:1}
+.b-op.on{background:#fff;box-shadow:inset 0 0 0 2px var(--key);font-weight:600}
+.b-op.on .b-rd{background:var(--key);box-shadow:none}.b-op.on .b-rd:after{content:"✓"}
+.b-op:active{transform:scale(.98)}
+.b-op .tx{flex:1}
+.b-op .tx small{display:block;font-size:12.5px;font-weight:400;color:#8A6FA8;line-height:1.3}
+.b-op .tx small svg{width:12px;height:12px;vertical-align:-1px;margin-left:3px}
+.b-op input{flex:1;min-width:0;margin:0;font:16px Mitr,sans-serif;border:0;border-radius:10px;padding:7px 10px;background:#F7F1FF;box-shadow:inset 0 0 0 1.5px #D9C6EE;color:var(--ink2)}
+.b-op input:focus{outline:0;box-shadow:inset 0 0 0 2px #B79BD8}
+.b-ta{margin-top:14px;width:100%;min-height:clamp(90px,17vh,140px);resize:none;font:16px/1.6 Mitr,sans-serif;border:0;border-radius:14px;padding:12px 14px;background:#fff;box-shadow:inset 0 0 0 1.5px #D9C6EE;color:var(--ink2)}
+.b-ta:focus{outline:0;box-shadow:inset 0 0 0 2px #B79BD8}
+.b-cnt{margin:4px 2px 0;text-align:right;font-size:12.5px;color:#7A6A90}
+.b-err{margin-top:10px;background:#FFE3EC;color:#B0154D;border-radius:12px;padding:8px 12px;font-size:14px}
+.b-consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14.5px;line-height:1.55;color:#4A3A60;cursor:pointer}
+.b-consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:#D81B60}
+/* how to play steps */
+.b-steps{display:flex;flex-direction:column;gap:clamp(8px,1.5vh,12px);margin-top:clamp(10px,2vh,16px)}
+.b-step{display:flex;gap:12px;align-items:flex-start}.b-step .b-p{flex:1}
+.b-step .n{flex:none;width:26px;height:26px;display:grid;place-items:center;font:700 15px "Pixelify Sans",Mitr;color:#fff;background:var(--key);box-shadow:0 2px 0 #8E1440;margin-top:2px}
+/* results hub rows */
+.b-rows{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,9px);margin-top:clamp(10px,2vh,16px)}
+.b-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;background:rgba(255,255,255,.62);padding:clamp(8px,1.5vh,11px) 12px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #ffffffcc;font-family:Mitr,sans-serif;color:var(--ink2)}
+.b-row:disabled{opacity:.55;cursor:default}
+.b-row .n{flex:none;width:26px;height:26px;display:grid;place-items:center;font:700 15px "Pixelify Sans",Mitr;color:#fff;background:var(--key);box-shadow:0 2px 0 #8E1440}
+.b-row b{display:block;font-weight:600;font-size:clamp(15px,2.3vh,16px);line-height:1.35}
+.b-row small{display:block;font-size:12.5px;color:#7A6A90;line-height:1.35}
+.b-row .ar{margin-left:auto;color:#B79BD8;font-size:20px}
+.b-ld{margin-top:12px;display:flex;flex-direction:column;gap:6px;color:#4A3A60;font-size:14.5px}
+.b-ld b{font-weight:600;color:var(--ink2)}
+.b-busy{height:6px;border-radius:6px;background:#ffffff99;overflow:hidden}.b-busy i{display:block;width:40%;height:100%;border-radius:6px;background:#E0447C;animation:bbusy 1.4s ease-in-out infinite}
+@keyframes bbusy{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.b-sm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.b-chip{border:0;cursor:pointer;background:#ffffffaa;color:var(--vio2);font:500 13.5px Mitr,sans-serif;padding:7px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.b-chip svg{width:15px;height:15px}
+/* IG share */
+.b-ig{flex:1.5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;color:#fff;font:600 16px Mitr,sans-serif;padding:12px 10px;border-radius:14px;
+ background:linear-gradient(45deg,#FEDA75 0%,#FA7E1E 22%,#D62976 50%,#962FBF 76%,#4F5BD5 100%);box-shadow:0 4px 0 #7A1F6B;animation:bglow 2.2s ease-in-out infinite}
+.b-ig svg{width:22px;height:22px;flex:none}
+.b-ig:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);animation:bshine 3s ease-in-out infinite}
+.b-ig:active{transform:translateY(2px);box-shadow:0 2px 0 #7A1F6B}
+.b-ig:disabled{opacity:.7}
+@keyframes bglow{50%{box-shadow:0 4px 0 #7A1F6B,0 0 0 6px #D6297622}}
+@keyframes bshine{0%,55%{left:-60%}100%{left:130%}}
+.b-nav .b-btn.nx{flex:1;font-size:16px;padding:12px 8px}
+@media(max-width:360px){.b-ig span{font-size:14.5px}.b-nav .b-btn.nx{font-size:15px}}
+.b-ov{position:fixed;inset:0;background:#1E1538ee;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;font-family:Mitr,sans-serif}
+.b-ov img{max-height:68vh;max-width:90vw;border-radius:14px;box-shadow:0 10px 30px #0008}
+.b-ov .row{display:flex;gap:10px}.b-ov .b-btn{flex:none;padding:12px 22px}.b-ov .b-btn.s{background:#ffffffe6;color:var(--vio2,#5B45A6);box-shadow:0 4px 0 #0003}
+.b-ov small{color:#E9E1FF;text-align:center;max-width:300px}
+/* squeeze levels for short phones (set by btFit) */
+.bt.f1 .b-scene,.bt.f1 .b-scene.q{height:72px}.bt.f1 .b-spr{width:40px}.bt.f1 .b-prop{width:48px}.bt.f1 .b-cat{display:none}
+.bt.f2 .b-scene{display:none}.bt.f2 .b-sheet{border-radius:24px 24px 0 0}
+.bt.f2 .b-op{padding:7px 12px;font-size:14.5px}.bt.f2 .b-h{font-size:20px}.bt.f2 .b-opts{gap:6px;margin-top:10px}.bt.f2 .b-desc{gap:8px;margin-top:10px}.bt.f2 .b-desc p{font-size:15px;line-height:1.62}
+.bt.f2 .b-row{padding:7px 10px}.bt.f2 .b-rows{gap:5px}
+.bt.f3 .b-sheet{overflow-y:auto}
+/* pixel icon motion */
+.bt svg g{transform-box:fill-box;transform-origin:center}
+.bt .steam{animation:bsteam 2.2s ease-in-out infinite}.bt .float{animation:bbob2 2s ease-in-out infinite}.bt .pulse{animation:bpulse 1.6s ease-in-out infinite}.bt .twk,.bt .rain{animation:btwk 1.8s steps(2) infinite}
+.bt .pop{animation:bpulse 1.6s ease-in-out infinite}.bt .pop2{animation:bpulse 1.6s .8s ease-in-out infinite}.bt .drop{animation:bbob2 1.6s ease-in-out infinite}
+@keyframes bsteam{0%{transform:translateY(10%);opacity:0}40%{opacity:1}100%{transform:translateY(-25%);opacity:0}}
+@keyframes bbob2{50%{transform:translateY(-8%)}}@keyframes bpulse{50%{transform:scale(1.12)}}@keyframes btwk{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.bt *,.bt *:before,.bt *:after{animation:none!important}.bt .up{opacity:1}}
+/* print (บันทึกเป็น PDF) */
+#bt-print{display:none}
+@media print{body.printing{padding:0;background:#fff}body.printing>*:not(#bt-print){display:none!important}
+ body.printing #bt-print{display:block;font-family:Mitr,sans-serif;color:#2A1E40;padding:0 6mm}
+ #bt-print h1{font-size:24px;margin:0 0 4px;color:#D81B60}#bt-print h2{font-size:18px;margin:22px 0 6px;color:#5B45A6;break-after:avoid}
+ #bt-print h3{font-size:16px;margin:12px 0 4px;white-space:pre-line;break-after:avoid}#bt-print p{margin:0 0 6px;font-size:14px;line-height:1.7}#bt-print b{color:#D81B60}
+ #bt-print .pg{break-inside:avoid}#bt-print small{color:#7A6A90}}
+/* landing: bigger start button, How to play */
+.land .in{position:relative}
+.howbtn{position:absolute;left:12px;top:12px;z-index:5;display:inline-flex;align-items:center;gap:7px;background:#FFF3E2;color:#3B2A6E;font:700 14px "Pixelify Sans",Mitr,sans-serif;letter-spacing:.02em;padding:7px 13px 7px 8px;border-radius:999px;box-shadow:0 3px 0 #6E56C8,0 0 0 2px #ffffff55;animation:howin .6s .4s ease-out both}
+.howbtn .q{width:20px;height:20px;display:grid;place-items:center;background:#FFC93C;color:#3B2A6E;font:700 14px "Pixelify Sans",Mitr;box-shadow:inset 0 0 0 2px #3B2A6E}
+.howbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #6E56C8}
+@keyframes howin{from{opacity:0;transform:translateY(-8px)}}
+.land .ttl{margin-top:48px}
+.land .sub2{display:flex;flex-direction:column;align-items:center;gap:0;margin:2px auto 0;font-size:clamp(16px,4.4vw,18px);font-weight:500;line-height:1.5;letter-spacing:.01em;color:#FFF3E2}
+.land .sub2 span:first-child{font-size:.9em;opacity:.92}
+.bigstart{position:relative;overflow:hidden;width:min(86%,330px)!important;max-width:none!important;margin:10px auto 0!important;padding:18px 20px!important;font-size:clamp(22px,6.4vw,26px)!important;letter-spacing:.01em;border-radius:18px!important;
+ background:linear-gradient(100deg,#FF4F8B 0%,#FF6FA0 35%,#FF9A62 70%,#FFC14D 100%)!important;background-size:180% 100%!important;
+ box-shadow:0 0 0 3px #3B1E5E,0 7px 0 3px #3B1E5E,0 0 26px 6px #FF7FB688!important;animation:sbg 3.5s ease-in-out infinite alternate,sbob 2.4s ease-in-out infinite,sglow 2s ease-in-out infinite}
+.bigstart:after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-50%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);transform:skewX(-18deg);animation:sshine 2.8s ease-in-out infinite}
+.bigstart .tri{border-left-width:14px!important;border-top-width:9px!important;border-bottom-width:9px!important}
+.bigstart .sh{position:absolute;width:12px;height:11px;background:var(--h) 0 0/100% 100%;image-rendering:pixelated;opacity:0;animation:bfloat 2.6s ease-in infinite;pointer-events:none}
+.bigstart:active{transform:translateY(4px)!important;box-shadow:0 0 0 3px #3B1E5E,0 3px 0 3px #3B1E5E!important}
+@keyframes sbg{to{background-position:100% 0}}
+@keyframes sbob{50%{translate:0 -4px}}
+@keyframes sglow{50%{box-shadow:0 0 0 3px #3B1E5E,0 7px 0 3px #3B1E5E,0 0 34px 12px #FF7FB6aa}}
+@keyframes sshine{0%,50%{left:-50%}100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.bigstart,.bigstart:after,.howbtn{animation:none!important}}
+@media(max-height:620px){.land .ttl{margin-top:42px;font-size:clamp(40px,12vw,52px)}.bigstart{padding:14px 18px!important}.land .lart img{height:clamp(180px,38vh,300px)}}
 </style>
 </head>
 <body>
@@ -510,6 +662,7 @@ function skyFor(t){
 }
 function show(name,theme,h){
   if(poll){clearInterval(poll);poll=null}
+  document.body.classList.toggle('btm',theme==='bt');
   if(scr.dataset.t!==theme){scr.className='scr '+theme;scr.dataset.t=theme;sky.innerHTML=skyFor(theme)}
   scr.classList.add(name);screen=name;
   scr.className='scr '+theme+' '+name;
@@ -544,17 +697,6 @@ async function refresh(stage){
   const extra={stage:stage||myStage};if(myStage==='form'&&W)extra.n=answeredCount();
   try{const s=await room('status',extra);if(c!==code)return;R=s;refreshErr='';remember()}
   catch(e){refreshErr=(e&&e.code)||'net';if(e.code==='not_found'||e.code==='key'||e.code==='old'){if(curCode()===c)store.set('cur','');R=null;code=null}}
-}
-
-/* ---------- 1. landing: just the title and "เริ่มเล่นเลย" ---------- */
-function home(msg){
-  setUrl();myStage='hub';
-  show('land','night',`<div><h1 class="ttl">Better<br>Together<img class="px8" src="${IMG.heart}" alt=""></h1></div>
-    ${msg?`<div class="err">${esc(msg)}</div>`:''}
-  <button class="btn" id="start"><span class="tri"></span>เริ่มเล่นเลย</button>
-  <p class="sub">เกมที่จะพาให้คุณและคนที่รัก<br>ได้รู้จักกันมากขึ้น ในแบบที่ไม่เคยรู้มาก่อน ♡</p>
-  <div class="lart bleed"><img class="art" src="${ART.land}" alt=""></div>`);
-  $('#start').onclick=()=>game();
 }
 
 /* ---------- 2. names + link + each person's answer button (a page, not a popup) ---------- */
@@ -664,67 +806,7 @@ function loadDraft(){
 function saveDraft(){try{store.set(draftKey(),JSON.stringify(W))}catch(e){}}
 const answered=(Q,v)=>Q.type==='choice'?(Number.isInteger(v)||(v&&typeof v==='object'&&String(v.other||'').trim())):!!String(v||'').trim();
 const answeredCount=()=>W&&R?R.questions.filter(Q=>answered(Q,W.a[Q.id])).length:0;
-function form(startAt,errMsg){
-  if(!R){game();return}
-  if(!W||W.code!==code||W.role!==R.role){W=Object.assign(loadDraft(),{code,role:R.role})}
-  W.hide=[];
-  if(Number.isInteger(startAt))W.i=startAt;
-  myStage='form';
-  const N=R.questions.length;
-  if(W.i>N)W.i=N;
-  if(W.i===N)return formDone(errMsg);
-  const i=W.i,Q=R.questions[i],O=esc(nameOf(other())||'แฟน'),isC=Q.type==='choice';
-  const v=W.a[Q.id],hid=W.hide.includes(Q.id),oth=v&&typeof v==='object';
-  const body=isC
-    ?`<div class="opts" role="radiogroup" aria-labelledby="qq">${Q.opts.map((t,j)=>`<button type="button" class="op ${v===j?'on':''}" role="radio" aria-checked="${v===j}" data-j="${j}"><span class="dot"></span><span>${esc(t)}</span></button>`).join('')}
-      <button type="button" class="op ${oth?'on':''}" role="radio" aria-checked="${!!oth}" data-j="o"><span class="dot"></span><span>อื่นๆ (พิมพ์เอง)</span></button>
-      <input type="text" id="oth" maxlength="120" placeholder="พิมพ์คำตอบของคุณ" value="${oth?esc(v.other):''}" ${oth?'':'hidden'}></div>`
-    :`<textarea id="wt" maxlength="${Q.max||300}" placeholder="${esc(Q.placeholder||'')}" aria-labelledby="qq">${esc(typeof v==='string'?v:'')}</textarea><div class="wcount"><span id="wc">${(typeof v==='string'?v:'').length}</span>/${Q.max||300}</div>`;
-  const last=i===N-1;
-  show('quiz','night',`<div class="qtop"><button class="qhome" id="back" type="button" aria-label="กลับหน้าหลัก" title="กลับหน้าหลัก"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H9v-4H7v4H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z"/></svg></button>
-   <div class="qprog"><div class="qrow"><span>ข้อ <b>${i+1}</b> / ${N}</span><small>${Math.round((i+1)/N*100)}%</small></div>
-   <div class="prog" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i+1}"><i style="width:${(i+1)/N*100}%"></i></div></div></div>
-  <div class="qcard"><span class="qcat">${esc(Q.catName||'')}</span>
-   <h2 id="qq">${esc(Q.q)}</h2><p class="qhint">${isC?'เลือกคำตอบที่ใช่ที่สุด':'ตอบสั้นๆ 1-3 ประโยคก็พอ'}</p></div>
-  ${body}
-  <div class="qnav"><button class="btn alt" id="prev"><span class="tri l"></span>ก่อนหน้า</button><button class="btn" id="next" ${answered(Q,v)?'':'disabled'}>${last?'ตรวจและส่งคำตอบ':'ถัดไป'}<span class="tri"></span></button></div>
-  <div class="ground bleed"><img src="${ART.groundK}" alt=""></div>`);
-  const nx=$('#next'),upd=()=>{nx.disabled=!answered(Q,W.a[Q.id]);saveDraft()};
-  if(isC){
-    app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const j=b.dataset.j;
-      if(j==='o'){W.a[Q.id]={other:$('#oth').value};$('#oth').hidden=false;$('#oth').focus()}else{W.a[Q.id]=+j;$('#oth').hidden=true}
-      app.querySelectorAll('.op').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.classList.toggle('pop',on);x.setAttribute('aria-checked',on)});upd()});
-    $('#oth').oninput=e=>{W.a[Q.id]={other:e.target.value};upd()};
-  }else{$('#wt').oninput=e=>{W.a[Q.id]=e.target.value;$('#wc').textContent=e.target.value.length;upd()}}
-  $('#prev').onclick=()=>{if(i===0){saveDraft();game();return}W.i=i-1;saveDraft();form()};
-  nx.onclick=()=>{if(!answered(Q,W.a[Q.id]))return;W.i=i+1;saveDraft();form()};
-  $('#back').onclick=()=>{saveDraft();leaveQuiz()};
-}
 function leaveQuiz(){ask('ออกจากการตอบคำถาม?','คำตอบที่ตอบไว้เก็บอยู่ในเครื่องนี้ กลับมาตอบต่อได้ทุกเมื่อ','กลับหน้าหลัก','ตอบต่อ').then(ok=>{if(ok)home()})}
-function formDone(errMsg){
-  const N=R.questions.length,O=esc(nameOf(other())||'แฟน');
-  const miss=R.questions.findIndex(Q=>!answered(Q,W.a[Q.id]));
-  show('quiz','night',`<div class="qtop"><button class="qhome" id="back" type="button" aria-label="กลับหน้าหลัก" title="กลับหน้าหลัก"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H9v-4H7v4H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z"/></svg></button><div class="qprog"><div class="qrow"><span>ข้อ <b>${N}</b> / ${N}</span><small>100%</small></div><div class="prog"><i style="width:100%"></i></div></div></div>
-  <div class="qcard"><span class="qcat">เกือบเสร็จแล้ว ♡</span><h2>ตอบครบ ${N} ข้อแล้ว!</h2>
-  <p class="hsub" style="margin-top:8px">${W.hide.length?`ซ่อนไว้ ${W.hide.length} ข้อ ${O} จะเห็นแค่คำว่า "ซ่อนไว้" และข้อนั้นจะไม่ถูกใช้ทำผลลัพธ์`:`${O} จะเห็นคำตอบของคุณหลังจากตอบครบทั้งคู่`}</p></div>
-  <div class="card"><label class="consent"><input type="checkbox" id="f-ok" ${consentOK||R.mine?'checked':''}><span>ยินยอมให้ใช้คำตอบนี้ทำผลลัพธ์ของเราสองคน และลบทิ้งภายใน 30 วัน</span></label>
-   <div class="err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
-   <button class="btn" id="fsave">ส่งคำตอบ ${hImg()}</button></div>
-  <div class="qnav"><button class="btn alt" id="prev"><span class="tri l"></span>ก่อนหน้า</button><button class="btn alt" id="first">ดูตั้งแต่ข้อแรก</button></div><div class="ground bleed"><img src="${ART.groundK}" alt=""></div>`);
-  $('#prev').onclick=()=>{W.i=N-1;form()};
-  $('#first').onclick=()=>{W.i=0;form()};
-  $('#back').onclick=()=>{saveDraft();leaveQuiz()};
-  $('#f-ok').onchange=()=>{$('#ferr').hidden=true};
-  $('#fsave').onclick=async()=>{
-    const err=$('#ferr'),bad=m=>{err.textContent=m;err.hidden=false};
-    if(miss>=0){W.i=miss;form(undefined,'ยังไม่ได้ตอบข้อนี้นะ');return}
-    if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
-    consentOK=true;const sb=$('#fsave');sb.disabled=true;sb.textContent='กำลังส่ง...';
-    const a={};R.questions.forEach(Q=>{const v=W.a[Q.id];a[Q.id]=Q.type==='choice'&&typeof v==='object'?{other:String(v.other).trim()}:typeof v==='string'?v.trim():v});
-    try{await room('info',{a,hide:[],consent:true});try{store.set(draftKey(),'')}catch(e){}W=null;myStage='wait';await refresh('wait');next()}
-    catch(e2){sb.disabled=false;sb.textContent='ส่งคำตอบ';bad(e2.code==='locked'?'ตอบครบทั้งคู่แล้ว แก้ไขไม่ได้แล้ว':errText(e2))}
-  };
-}
 function errText(e){const c=e&&e.code;
   if(c==='need_pass')return 'รหัสทดลองเล่นไม่ถูก';
   if(c==='limit')return 'วันนี้ใช้ครบจำนวนแล้ว พรุ่งนี้มาใหม่นะ';
@@ -764,89 +846,6 @@ function drawWait(){
   $('#h').onclick=()=>home();
 }
 
-/* ---------- 5. results: a hub of story chapters (image 5), each opens on its own ---------- */
-const CHAP=[
- ['THE BIG PICTURE','ภาพรวมความสัมพันธ์','ความรักของเราเป็นแบบไหน','t1'],
- ['STRONGEST CONNECTION','จุดเชื่อมโยงที่แข็งแรง','สิ่งที่เรามีเหมือนกัน','t2'],
- ['DIFFERENT PERSPECTIVES','มุมมองที่แตกต่าง','สิ่งที่เราอาจมองต่างกัน','t3'],
- ['WHAT YOU NEED TO UNDERSTAND','สิ่งที่คุณอาจไม่เคยรู้','มุมเล็กๆ ที่อีกฝ่ายคิด','t4'],
- ['A LITTLE ADVICE','คำแนะนำเล็กๆ สำหรับเรา','เริ่มต้นความสัมพันธ์ที่ดียิ่งขึ้นกันเถอะ :)','t5'],
- ['YOUR ANSWERS','คำตอบของเรา','ดูคำตอบทั้ง 20 ข้อของเราสองคน','t6'],
-];
-const CIC=['♥','🔗','★','💡','💬','📖'];
-let SUM=null,sumState='idle';
-function results(){
-  myStage='results';const N=R.names;
-  if(R.summary&&R.summary.v===2){SUM=R.summary;sumState='ok'}
-  const ok=sumState==='ok';
-  show('res','night',`<div><h2 class="h">${hImg()} ผลลัพธ์ของพวกเรา ${hImg()}</h2><p class="hsub">${esc(N.a)} กับ ${esc(N.b)} · มาดูกันว่าเรื่องราวความรักของเรามีอะไรน่าสนใจบ้าง!</p></div>
-  ${mixed()?`<div class="hart bleed"><img class="art" src="${ART.res}" alt=""></div>`:`<div class="hero"><img class="hh px8" src="${IMG.heart}" alt="" style="left:28%;top:8px"><img class="hh px8" src="${IMG.heart}" alt="" style="right:27%;top:26px;animation-delay:.5s"><img class="c" src="${av(R.role==='a'?'a':'b')}" alt=""><img class="c" src="${av(R.role==='a'?'b':'a')}" alt=""></div>`}
-  <div id="ld">${ok?'':ldHTML()}</div>
-  <div class="tiles">${CHAP.map((c,i)=>`<button class="tile ${c[3]}" data-ch="${i}" ${ok||i===5?'':'disabled'}><span class="ic">${i===0?`<img src="${IMG.heart}" alt="">`:CIC[i]}</span><span><b>${c[1]}</b><small>${c[2]}</small></span><span class="ar">›</span></button>`).join('')}</div>
-  <p class="note">ไม่มีคะแนน ไม่มีใครถูกหรือผิด แค่ชวนให้เข้าใจกันมากขึ้น</p>
-  <button class="lnk" id="h">← กลับหน้าหลัก</button>`);
-  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>chapter(+b.dataset.ch));
-  $('#h').onclick=()=>home();
-  if(!ok&&sumState!=='loading')fetchSum(0);
-}
-function ldHTML(msg,retry){return `<div class="ld">${retry?'':`<img class="px8" src="${IMG.heart}" alt="" style="width:26px;height:23px">`}<b>${esc(msg||'กำลังเขียนเรื่องราวของคุณสองคน')}</b>${retry?'<button class="btn sm" id="retry">ลองอีกครั้ง</button>':'<small>ใช้เวลาประมาณ 1 นาที ระหว่างนี้กดดู "คำตอบของเรา" ก่อนได้</small><div class="busy"><i></i></div>'}</div>`}
-function setLd(msg,retry){const b=$('#ld');if(!b||screen!=='res')return;b.innerHTML=ldHTML(msg,retry);if(retry)$('#retry').onclick=()=>{sumState='idle';b.innerHTML=ldHTML();fetchSum(0)}}
-async function fetchSum(n){
-  sumState='loading';
-  try{const r=await room('summary');if(r.summary){SUM=r.summary;R.summary=r.summary;sumState='ok';if(screen==='res')results();return}}
-  catch(e){
-    if(e.code==='not_ready'){sumState='off';setLd('ผลลัพธ์ยังไม่เปิดใช้งาน ดูคำตอบของกันและกันได้ก่อน');return}
-    if(n>=3){sumState='err';setLd('ทำผลลัพธ์ไม่สำเร็จ',true);return}}
-  if(n>40){sumState='err';setLd('ใช้เวลานานกว่าปกติ',true);return}
-  setTimeout(()=>fetchSum(n+1),6000);
-}
-function chapter(k){
-  if(k===5)return answers();
-  if(!SUM)return results();
-  const s=SUM,N=R.names,[en,th,,cls]=CHAP[k];
-  const H=x=>esc(x);
-  let body='';
-  if(k===0)body=`<h3 class="bigt">${H(s.big_picture.title)}</h3><p class="lead">${H(s.big_picture.body)}</p>${s.analysis_metadata&&s.analysis_metadata.data_quality==='limited'&&s.analysis_metadata.limits?`<p class="lim">${H(s.analysis_metadata.limits)}</p>`:''}`;
-  if(k===1)body=(s.connections||[]).map(c=>`<div class="it"><h3><img src="${IMG.heart}" alt="">${H(c.title)}</h3><p>${H(c.body)}</p></div>`).join('');
-  if(k===2)body=(s.differences||[]).map(d=>`<div class="it"><h3>${H(d.title)}</h3><div class="views"><div><b>${H(N.a)}</b>${H(d.view_a)}</div><div><b>${H(N.b)}</b>${H(d.view_b)}</div></div><p class="bridge">♡ ${H(d.bridge)}</p></div>`).join('');
-  if(k===3)body=(s.insights||[]).slice(0,2).map(x=>`<div class="it"><h3>💡 ${H(x.title)}</h3><p>${H(x.body)}</p></div>`).join('');
-  if(k===4)body=`<ol class="adv">${(s.advice||[]).slice(0,2).map(a=>`<li><h3>${H(a.title)}</h3><p>${H(a.body)}</p></li>`).join('')}</ol>`;
-  if(!body.replace(/<[^>]+>/g,'').trim())body='<p class="lead">บทนี้ยังไม่มีเรื่องเล่าจากคำตอบของคุณสองคน</p>';
-  const prev=k>0?k-1:null,nxt=k<5?k+1:null;
-  show('chap','night',`<div class="chtop"><span class="ic ${cls}">${k===0?`<img src="${IMG.heart}" alt="">`:CIC[k]}</span><div><small>CHAPTER 0${k+1} · ${en}</small><h2>${th}</h2></div></div>
-  <div class="story">${body}</div>
-  <div class="chnav">${prev!==null?`<button class="btn alt sm" id="cp"><span class="tri l"></span>บทก่อน</button>`:''}${nxt!==null?`<button class="btn sm" id="cn">บทถัดไป<span class="tri"></span></button>`:''}</div>
-  <button class="lnk" id="bk">← กลับหน้าผลลัพธ์</button>`);
-  if($('#cp'))$('#cp').onclick=()=>chapter(prev);
-  if($('#cn'))$('#cn').onclick=()=>chapter(nxt);
-  $('#bk').onclick=()=>results();
-}
-let resTab='choice';
-function ansText(Q,v){
-  if(v===null||v===undefined)return '<i class="hid">ซ่อนไว้</i>';
-  if(Q.type==='choice')return typeof v==='object'?`<span class="oth">อื่นๆ:</span> ${esc(v.other)}`:esc(Q.opts[v]);
-  return esc(v);
-}
-function answers(){
-  const A=R.answers,N=R.names,notes={};
-  ((SUM&&SUM.notes)||[]).forEach(n=>notes[n.qid]=n.note);
-  const block=type=>{let last=null;return R.questions.map((Q,i)=>{if(Q.type!==type)return '';
-    const x=A.a.a[Q.id],y=A.b.a[Q.id],hA=A.a.hide.includes(Q.id),hB=A.b.hide.includes(Q.id);
-    let tag='';
-    if(type==='choice'&&!hA&&!hB&&x!=null&&y!=null){const same=typeof x!=='object'&&x===y;tag=`<span class="tg ${same?'same':'diff'}">${same?'เหมือนกัน ♡':'แตกต่างกัน'}</span>`}
-    const sec=Q.cat!==last?`<p class="cat">${esc(Q.catName)}</p>`:'';last=Q.cat;
-    const cell=(r,v,h)=>`<div><b>${esc(N[r])}${r===R.role&&h?' <span class="hidtag">ซ่อนจากแฟน</span>':''}</b>${r!==R.role&&h?'<i class="hid">ซ่อนไว้</i>':ansText(Q,v)}</div>`;
-    return `${sec}<details class="qa" id="q-${Q.id}"><summary><span class="qt">${i+1}. ${esc(Q.q)}</span>${tag}</summary>
-      <div class="pair2">${cell('a',x,hA)}${cell('b',y,hB)}</div>${notes[Q.id]?`<div class="insight"><span class="bulb">💡</span><div><b>ข้อสังเกตเล็กๆ</b><p>${esc(notes[Q.id])}</p></div></div>`:''}</details>`}).join('')};
-  const nc=NCH();
-  show('chap','night',`<div class="chtop"><span class="ic t6">📖</span><div><small>CHAPTER 06 · YOUR ANSWERS</small><h2>คำตอบของเรา</h2></div></div>
-  <div><div class="tabs" role="tablist"><button role="tab" class="tab ${resTab==='choice'?'on':''}" data-t="choice">♥ แบบเลือกตอบ (${nc})</button><button role="tab" class="tab ${resTab==='written'?'on':''}" data-t="written">✎ แบบพิมพ์เอง (${R.questions.length-nc})</button></div>
-  <div class="tabp" data-p="choice" ${resTab==='choice'?'':'hidden'}>${block('choice')}</div><div class="tabp" data-p="written" ${resTab==='written'?'':'hidden'}>${block('written')}</div></div>
-  <button class="lnk" id="bk">← กลับหน้าผลลัพธ์</button>`);
-  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{resTab=b.dataset.t;app.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));app.querySelectorAll('.tabp').forEach(p=>p.hidden=p.dataset.p!==resTab)});
-  $('#bk').onclick=()=>results();
-}
-
 /* ---------- menu pages ---------- */
 function myGames(){setUrl();myStage='hub';const l=myList().filter(g=>keyOf(g.code));
   show('names','night',`<h2 class="h">เกมของฉัน</h2>
@@ -868,16 +867,6 @@ function faq(){setUrl();myStage='hub';
   show('names','night',`<h2 class="h">คำถามที่พบบ่อย</h2>
   <div class="faq">${FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
   <button class="lnk" id="h">← กลับหน้าหลัก</button>`);$('#h').onclick=()=>home();}
-function how(){setUrl();myStage='hub';
-  show('names','night',`<h2 class="h">วิธีเล่น</h2>
-  <div class="card howl">
-   <div><span>1</span><div><b>ใส่ชื่อเล่น แล้วส่งลิงก์ให้แฟน</b><p>แฟนกดลิงก์แล้วเล่นได้เลย ไม่ต้องสมัครสมาชิก</p></div></div>
-   <div><span>2</span><div><b>ต่างคนต่างตอบ 20 ข้อ</b><p>เลือกตอบ 10 ข้อ เขียนเอง 10 ข้อ ในมือถือของตัวเอง ข้อไหนไม่อยากให้แฟนเห็น ติ๊กซ่อนไว้ได้</p></div></div>
-   <div><span>3</span><div><b>อ่านเรื่องราวของเราด้วยกัน</b><p>ตอบครบทั้งคู่ ผลลัพธ์จะเริ่มทำทันที ไม่มีคะแนนความรัก ไม่มีใครถูกหรือผิด</p></div></div>
-  </div>
-  <p class="note">ข้อมูลทั้งหมดลบอัตโนมัติภายใน 30 วัน</p>
-  <button class="btn" id="g">เริ่มเล่นเลย <span class="tri"></span></button>
-  <button class="lnk" id="h">← กลับหน้าหลัก</button>`);$('#g').onclick=()=>game();$('#h').onclick=()=>home();}
 
 /* menu */
 (function(){const m=$('#menu');const open=()=>{try{m.showModal()}catch(e){m.setAttribute('open','')}};const shut=()=>{try{m.close()}catch(e){m.removeAttribute('open')}};
@@ -892,6 +881,292 @@ m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{shut();const g=b.datas
   else if(/^[A-Z0-9]{6}$/.test(g))openGame(g);
   else home();
 })();
+
+/* ===== Better Together look: questions, how to play and results all share one sky + frosted sheet ===== */
+// pixel icons: layers of char grids; each layer can carry an animation class
+const PAL={k:'#2A1E40',w:'#FFFFFF',p:'#F49BBE',P:'#E0447C',y:'#FFD27E',o:'#F2A65A',b:'#8CB4F0',v:'#A994E6',g:'#6CC08A',G:'#3E8E5A',n:'#9A6A4A',s:'#D6CCEB',c:'#FFF3E2'};
+const ICONS={
+heart:[{g:["","..y........y",".y.y......y.y","..y........y"],a:'twk'},
+ {x:2,y:2,a:'pulse',g:[".kkk...kkk.","kpppk.kpppk","kpwppkppppk","kpwpppppppk","kpppppppppk",".kpppppppk.","..kpppppk..","...kpppk...","....kpk....",".....k....."]}],
+bowl:[{x:4,y:0,a:'steam',g:["..w...w..",".w...w...","..w...w..",".w...w..."]},
+ {x:1,y:5,g:["...cccccccc...","..cccccoocccc.",".kkkkkkkkkkkkk",".kPPPPPPPPPPPk","..kPwPPPPPPk..","...kPPPPPPk...","....kkkkkk...."]}],
+house:[{x:10,y:0,a:'float',g:[".pp.pp","pppppp",".pppp.","..pp.."]},
+ {x:0,y:3,g:["......kk......",".....kPPk.....","....kPPPPk....","...kPPPPPPk...","..kPPPPPPPPk..",".kkkkkkkkkkkk.","..kccccccccck.","..kcbbcckkkck.","..kcbbcckyykk.","..kccccckyykk.","..kkkkkkkkkkk.",".gggggggggggggg"]}],
+letter:[{x:5,y:0,a:'float',g:[".pp.pp","pppppp",".pppp.","..pp.."]},
+ {x:0,y:5,g:["kkkkkkkkkkkkkk","kckwwwwwwwwkck","kcckwwwwwwkcck","kccckwwwwkccck","kcccckPPkcccck","kccccckkccccck","kcccccccccccck","kkkkkkkkkkkkkk"]}],
+talk:[{x:0,y:1,a:'pop',g:[".kkkkkk.","kPPPPPPk","kPPPwPPk","kPPPwPPk","kPPPPPPk","kPPPwPPk",".kkkkkk.","..kk...."]},
+ {x:6,y:6,a:'pop2',g:[".kkkkkkkk.","kvvvvvvvvk","kvwvvwvvwk","kvvvvvvvvk",".kkkkkkkk.","......kk.."]}],
+pig:[{x:6,y:0,a:'drop',g:[".kk.","kyyk","kyyk",".kk."]},
+ {x:1,y:5,g:[".kkkkkkkkk...","kpppkkkppppk..","kpkpppppppppk.","kppppppppppPPk","kppppppppppPPk",".kpppppppppk..","..kpk...kpk...","..kk.....kk..."]}],
+cup:[{x:2,y:0,a:'steam',g:[".w...w..","..w...w.",".w...w..","..w...w."]},
+ {x:1,y:5,g:["kkkkkkkkkk...","kwnnnnnnwkkk.","kwwwwwwwwk.k.","kwwwpwwwwkkk.","kwwpppwwwk...",".kwwwwwwk....","..kkkkkk.....","kkkkkkkkkkk.."]}],
+cloud:[{x:9,y:0,a:'float',g:[".yyy.","yyyyy","yyyyy",".yyy."]},
+ {x:0,y:3,g:["....kkkk......","..kkwwwwkk....",".kwwwwwwwwkkk.","kwwwwwwwwwwwwk","kwwwwwwwwwwwwk",".kkkkkkkkkkkk."]},
+ {x:1,y:10,a:'rain',g:["..b...b...b.","............","b...b...b..."]}],
+car:[{x:13,y:6,a:'blink',g:["yy","yyy","yy"]},
+ {x:0,y:3,g:["...kkkkkk......","..kbbkbbbk.....",".kkkkkkkkkkkk..","kPPPPPPPPPPPPk.","kPPwPPPPPPPPPk.","kkkkkkkkkkkkkk.","..kssk....kssk.","...kk......kk.."]}],
+bubble:[{x:0,y:2,g:[".kkkkkkkkkk.","kwwwwwwwwwwk","kwwwwwwwwwwk","kwwwwwwwwwwk","kwwwwwwwwwwk","kwwwwwwwwwwk",".kkkkkkkkkk.","..kk........"]},
+ {x:3,y:3,a:'pulse',g:[".P.P.","PPPPP","PPPPP",".PPP.","..P.."]}],
+phone:[{x:10,y:0,a:'twk',g:["..yy","...y","..yy","...."]},
+ {x:2,y:2,g:[".kkkkkkk.","ksssssssk","ksvvvvvsk","ksvvvvvsk","ksvvvvvsk","ksvvvvvsk","ksvvvvvsk","ksssssssk","ksssPsssk",".kkkkkkk."]},
+ {x:11,y:6,a:'float',g:["kkk","..k",".k.","kkk"]}],
+glass:[{x:3,y:1,a:'flip',g:["kkkkkkkk",".kyyyyk.","..kyyk..","...kk...","..kwwk..",".kwyywk.","kkkkkkkk"]}],
+tent:[{x:0,y:0,a:'twk',g:["y......y.....y","..............",".....y........"]},
+ {x:1,y:4,g:[".....kk.....","....kook....","...kooook...","..kookkook..",".kookcckook.","kookcccckook","kkkkkkkkkkkk","gggggggggggg"]}]
+};
+function iconSVG(name){const L=ICONS[name];let W=0,H=0;
+ L.forEach(l=>{l.g.forEach((r,j)=>{W=Math.max(W,(l.x||0)+r.length);H=Math.max(H,(l.y||0)+j+1)})});
+ const S=Math.max(W,H),ox=(S-W)/2,oy=(S-H)/2;
+ const layer=l=>`<g class="${l.a||''}">`+l.g.map((r,j)=>[...r].map((c,i)=>PAL[c]?`<rect x="${i+(l.x||0)+ox}" y="${j+(l.y||0)+oy}" width="1.02" height="1.02" fill="${PAL[c]}"/>`:'').join('')).join('')+'</g>';
+ return `<svg viewBox="0 0 ${S} ${S}" shape-rendering="crispEdges" aria-hidden="true">${L.map(layer).join('')}</svg>`}
+Object.assign(ICONS,{
+star:[{x:0,y:0,a:'twk',g:["y...........y","","","","","","","","","","..........y"]},
+ {x:1,y:1,a:'pulse',g:["....kk....","...kyyk...","kkkkyykkkk","kyyyyyyyyk",".kyywywyk.","..kyyyyk..",".kyykkyyk.",".kyk..kyk.",".kk....kk."]}],
+gift:[{x:3,y:0,a:'float',g:[".kk.kk.","kPPkPPk",".kkPkk."]},
+ {x:1,y:3,g:["kkkkkkkkkkk","kppppPppppk","kkkkkPkkkkk",".kppppPpppk",".kpwppPpppk",".kppppPpppk",".kppppPpppk",".kkkkkkkkkk"]}],
+umbrella:[{x:0,y:9,a:'rain',g:["b.........b..","..b...........","b..........b."]},
+ {x:1,y:0,g:["....kkkk....","..kkvvvvkk..",".kvvvwvvvvk.","kvvvvvvvvvvk","kkkkkkkkkkkk",".....kk.....",".....kk.....",".....kk.k...","......kk...."]},
+ {x:4,y:9,a:'pulse',g:[".P.P.","PPPPP",".PPP.","..P.."]}],
+note:[{x:9,y:0,a:'twk',g:["y.y",".y.","y.y"]},
+ {x:1,y:2,g:["..kkk.......","kkkykkkkkkk.","kyyyyyyyyyk.","kyyPyPyyyyk.","kyyPPPyyyyk.","kyyyPyyyyyk.","kyykkkkkyyk.","kyyyyyyyyyk.","kyykkkkyyyk.","kyyyyyyyykk.","kkkkkkkkkk.."]}]
+});
+
+const B_RB=(()=>{const C=['#FF4D6D','#FF9F43','#FFE45E','#5EE08A','#4DB8FF','#9B7BFF'];let r='';for(let y=0;y<32;y++)for(let x=0;x<64;x++){const d=Math.hypot(x+.5-32,y+.5-32);const b=Math.floor((30-d)/3);if(d<=30&&b>=0&&b<6)r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[b]}"/>`}return `<svg class="b-rb" viewBox="0 0 64 32" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`})();
+const B_DEC=`<div class="b-dec" aria-hidden="true">${[[6,30,22,7],[84,22,18,9],[12,62,16,8],[88,58,26,10],[70,80,14,7],[22,86,20,9],[48,70,12,8],[92,40,12,6]].map(([x,y,s,d])=>`<i class="b-dh" style="--h:url(${IMG.heart});--s:${s}px;--d:${d}s;left:${x}%;top:${y}%"></i>`).join('')}${[[18,14,12],[78,10,10],[40,48,9],[64,36,11],[8,46,9],[94,74,10],[34,94,11],[58,90,9]].map(([x,y,s],i)=>`<i class="b-dsp" style="--s:${s}px;left:${x}%;top:${y}%;animation-delay:${i*.27}s"></i>`).join('')}<i class="b-dcl" style="--cl:url(${IMG.cloud});top:19%;animation-delay:-20s"></i><i class="b-dcl" style="--cl:url(${IMG.cloud});top:66%;animation-delay:-55s"></i></div>`;
+const B_HOME='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H9v-4H7v4H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z"/></svg>';
+const B_IG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="#fff"/></svg>';
+const B_PEN='<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#8A6FA8" d="M11 1h2v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H1v-4h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1z"/></svg>';
+const B_PDF='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M3 12v2h10v-2"/></svg>';
+// a picture for each question (pixel icon between the rainbow)
+const QICON={c_give:'gift',c_get:'heart',c_comfort:'umbrella',c_conflict:'talk',c_makeup:'bubble',c_time:'house',c_contact:'phone',c_date:'glass',c_future:'note',c_money:'pig',
+ w_memory:'bowl',w_trait:'star',w_thanks:'letter',w_small:'gift',w_ido:'cup',w_words:'bubble',w_low:'cloud',w_more:'car',w_future:'house',w_try:'tent'};
+let bT=.25;const bD=()=>`style="animation-delay:${(bT+=.12).toFixed(2)}s"`;
+// Thai only breaks lines at spaces here: every space-separated chunk stays on one line. **x** = bold pink.
+function bTok(t){let on=false;return String(t??'').split(' ').filter(w=>w!=='').map(w=>{const out=[];w.split('**').forEach((p,i)=>{if(i>0)on=!on;if(p)out.push({t:p,b:on})});return out}).filter(x=>x.length)}
+// a chunk longer than ~16 letters (text written without spaces) may break anywhere, so it never runs off the screen
+const rich=t=>bTok(t).map(w=>{const h=w.map(q=>q.b?`<b>${esc(q.t)}</b>`:esc(q.t)).join('');return w.reduce((a,q)=>a+q.t.length,0)>16?h:`<span class="nw">${h}</span>`}).join(' ');
+const nwl=t=>String(t??'').split('\n').map(l=>rich(l.replace(/\*\*/g,''))).join('<br>');
+const bScene=(icon,who,cls='')=>`<div class="b-scene ${cls}">${B_RB}${who.map((w,i)=>`${i===1?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<img class="b-spr" src="${w}" alt="">`).join('')}${who.length<2?`<div class="b-prop">${iconSVG(icon)}</div>`:''}<i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>`;
+const bHearts=()=>[[12,55,0],[26,35,1.6],[72,45,.8],[86,30,2.4],[50,22,3.2],[40,60,4]].map(([x,y,d])=>`<i class="b-ht" style="--h:url(${IMG.heart});left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+function btShow(name,h){bT=.25;show(name,'bt',`<div class="bt" id="bt">${B_DEC}${h}</div>`);btFit();setTimeout(btFit,350);setTimeout(btFit,1200)}
+// squeeze until the page fits the phone without scrolling; last resort lets the sheet scroll
+// (measured from layout, so text still sliding in doesn't count as overflow)
+const bOver=sh=>{let m=0;for(const el of sh.children)if(el.offsetParent===sh)m=Math.max(m,el.offsetTop+el.offsetHeight+(parseFloat(getComputedStyle(el).marginBottom)||0));return m-sh.clientHeight};
+function btFit(){const bt=$('#bt'),sh=bt&&bt.querySelector('.b-sheet');if(!sh)return;bt.classList.remove('f1','f2','f3');
+ for(const f of ['f1','f2','f3']){if(bOver(sh)<=1)break;bt.classList.add(f)}}
+addEventListener('resize',()=>{if(document.body.classList.contains('btm'))btFit()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(document.body.classList.contains('btm'))btFit()});
+const myAv=()=>R?av(R.role):IMG.boy;
+
+/* ---------- 1. landing (the original look) ---------- */
+function home(msg){
+  setUrl();myStage='hub';
+  show('land','night',`<button class="howbtn" id="how2" type="button"><span class="q">?</span>How to play</button>
+  <div><h1 class="ttl">Better<br>Together<img class="px8" src="${IMG.heart}" alt=""></h1></div>
+    ${msg?`<div class="err">${esc(msg)}</div>`:''}
+  <button class="btn bigstart" id="start">${[[14,70,0],[80,62,.9],[48,80,1.7]].map(([x,y,d])=>`<i class="sh" style="--h:url(${IMG.heart});left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}<span class="tri"></span>เริ่มเล่นเลย</button>
+  <p class="sub sub2"><span>เกมสำหรับสองคน</span><span>ที่ทำให้รู้ใจกันมากขึ้น</span></p>
+  <div class="lart bleed"><img class="art" src="${ART.land}" alt=""></div>`);
+  $('#start').onclick=()=>game();
+  $('#how2').onclick=()=>how();
+}
+
+/* ---------- how to play ---------- */
+function how(){setUrl();myStage='hub';
+  btShow('how',`<div class="b-top"><button class="b-ib" id="bk" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>How to play</span></div>
+  ${bScene('heart',[IMG.girl,IMG.boy])}
+  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>เล่นยังไง</p><h2 class="b-h up" ${bD()}>${nwl('รู้ใจกันมากขึ้น\nใน 3 ขั้นตอน')}</h2>
+  <div class="b-steps">${['ใส่ชื่อเล่นเรา กับแฟน แล้ว**ส่งลิงก์**ให้เขา ไม่ต้องสมัครสมาชิก','ต่างคนต่างตอบ **คำถาม 20 ข้อ** ในมือถือของตัวเอง ใช้เวลาประมาณ 10 นาที','ตอบครบทั้งคู่ แล้วมาอ่าน**เรื่องของเรา** ด้วยกัน แชร์ลงสตอรี่ได้ทุกหน้า'].map((t,i)=>`<div class="b-step up" ${bD()}><span class="n">${i+1}</span><p class="b-p">${rich(t)}</p></div>`).join('')}</div>
+  <div class="b-nav up" ${bD()}><button class="b-pv" id="bk2" type="button">‹ กลับ</button><button class="b-btn" id="g" type="button">▶ เริ่มเล่นเลย</button></div></div>`);
+  $('#bk').onclick=$('#bk2').onclick=()=>home();$('#g').onclick=()=>game();
+}
+
+/* ---------- 3. questions, one per screen ---------- */
+function form(startAt,errMsg){
+  if(!R){game();return}
+  if(!W||W.code!==code||W.role!==R.role){W=Object.assign(loadDraft(),{code,role:R.role})}
+  W.hide=[];
+  if(Number.isInteger(startAt))W.i=startAt;
+  myStage='form';
+  const N=R.questions.length;
+  if(W.i>N)W.i=N;
+  if(W.i===N)return formDone(errMsg);
+  const i=W.i,Q=R.questions[i],isC=Q.type==='choice',last=i===N-1;
+  const v=W.a[Q.id],oth=v&&typeof v==='object';
+  const body=isC
+    ?`<div class="b-opts" role="radiogroup" aria-labelledby="qq">${Q.opts.map((t,j)=>`<div class="b-op up ${v===j?'on':''}" role="radio" tabindex="0" aria-checked="${v===j}" data-j="${j}" ${bD()}><span class="b-rd"></span><span class="tx">${rich(t)}</span></div>`).join('')}
+      <div class="b-op up ${oth?'on':''}" role="radio" tabindex="0" aria-checked="${!!oth}" data-j="o" ${bD()}><span class="b-rd"></span><span class="tx" ${oth?'hidden':''}>อื่นๆ<small>กดตรงนี้ แล้วพิมพ์คำตอบเองได้${B_PEN}</small></span><input type="text" id="oth" maxlength="120" placeholder="พิมพ์คำตอบของคุณ" aria-label="คำตอบอื่นๆ" value="${oth?esc(v.other):''}" ${oth?'':'hidden'}></div></div>`
+    :`<textarea class="b-ta up" id="wt" maxlength="${Q.max||300}" placeholder="${esc(Q.placeholder||'พิมพ์ตรงนี้')}" aria-labelledby="qq" ${bD()}>${esc(typeof v==='string'?v:'')}</textarea><p class="b-cnt"><span id="wc">${(typeof v==='string'?v:'').length}</span> / ${Q.max||300}</p>`;
+  btShow('quiz',`<div class="b-top"><button class="b-ib" id="back" type="button" aria-label="กลับหน้าหลัก" title="กลับหน้าหลัก">${B_HOME}</button><span>${esc(nameOf(R.role)||'คุณ')} กำลังตอบ</span></div>
+  <div class="b-qbar"><span>ข้อ ${i+1} / ${N}</span><div class="bar" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i+1}"><i style="width:${(i+1)/N*100}%"></i></div></div>
+  ${bScene(QICON[Q.id]||'heart',[myAv()],'q')}
+  <div class="b-sheet"><p class="b-eb up" ${bD()}>${esc(Q.catName||'')}</p><h2 class="b-h up" id="qq" ${bD()}>${rich(Q.q)}</h2>
+  ${isC?'':`<p class="b-hint up" ${bD()}>ตอบสั้นๆ 1-3 ประโยคก็พอ</p>`}
+  ${errMsg?`<div class="b-err">${esc(errMsg)}</div>`:''}
+  ${body}
+  <div class="b-nav"><button class="b-pv" id="prev" type="button">‹ ก่อนหน้า</button><button class="b-btn" id="next" type="button" ${answered(Q,v)?'':'disabled'}>${last?'ตรวจและส่งคำตอบ':'ถัดไป'}</button></div></div>`);
+  const nx=$('#next'),upd=()=>{nx.disabled=!answered(Q,W.a[Q.id]);saveDraft()};
+  if(isC){
+    const oi=$('#oth'),otx=app.querySelector('[data-j="o"] .tx');
+    const pick=b=>{const j=b.dataset.j;
+      if(j==='o'){if(!(W.a[Q.id]&&typeof W.a[Q.id]==='object'))W.a[Q.id]={other:oi.value};oi.hidden=false;otx.hidden=true;oi.focus()}else{W.a[Q.id]=+j;oi.hidden=true;otx.hidden=false}
+      app.querySelectorAll('.b-op').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});upd();btFit()};
+    app.querySelectorAll('.b-op').forEach(b=>{b.onclick=e=>{if(e.target===oi)return;pick(b)};b.onkeydown=e=>{if(e.target===oi)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b)}}});
+    oi.oninput=e=>{W.a[Q.id]={other:e.target.value};upd()};
+    oi.onkeydown=e=>{if(e.key==='Enter'&&!nx.disabled)nx.click()};
+  }else{$('#wt').oninput=e=>{W.a[Q.id]=e.target.value;$('#wc').textContent=e.target.value.length;upd()}}
+  $('#prev').onclick=()=>{if(i===0){saveDraft();game();return}W.i=i-1;saveDraft();form()};
+  nx.onclick=()=>{if(!answered(Q,W.a[Q.id]))return;W.i=i+1;saveDraft();form()};
+  $('#back').onclick=()=>{saveDraft();leaveQuiz()};
+}
+function formDone(errMsg){
+  const N=R.questions.length,O=esc(nameOf(other())||'แฟน');
+  const miss=R.questions.findIndex(Q=>!answered(Q,W.a[Q.id]));
+  btShow('quiz',`<div class="b-top"><button class="b-ib" id="back" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>${esc(nameOf(R.role)||'คุณ')} กำลังตอบ</span></div>
+  <div class="b-qbar"><span>ข้อ ${N} / ${N}</span><div class="bar"><i style="width:100%"></i></div></div>
+  ${bScene('letter',[myAv()],'q')}
+  <div class="b-sheet"><p class="b-eb up" ${bD()}>เกือบเสร็จแล้ว</p><h2 class="b-h up" ${bD()}>${rich(`ตอบครบ ${N} ข้อแล้ว`)}</h2>
+  <p class="b-p up" style="margin-top:8px" ${bD()}>${rich(`${O} จะเห็นคำตอบของคุณ หลังจากตอบครบ ทั้งคู่แล้ว`)}</p>
+  <label class="b-consent up" ${bD()}><input type="checkbox" id="f-ok" ${consentOK||R.mine?'checked':''}><span>${rich('ยินยอมให้ใช้คำตอบนี้ ทำผลลัพธ์ของเราสองคน และลบทิ้ง ภายใน 30 วัน')}</span></label>
+  <div class="b-err" id="ferr" ${errMsg?'':'hidden'}>${esc(errMsg||'')}</div>
+  <div class="b-sm"><button class="b-lnk" id="first" type="button">ดูตั้งแต่ข้อแรก</button></div>
+  <div class="b-nav"><button class="b-pv" id="prev" type="button">‹ ก่อนหน้า</button><button class="b-btn" id="fsave" type="button">ส่งคำตอบ ♡</button></div></div>`);
+  $('#prev').onclick=()=>{W.i=N-1;form()};
+  $('#first').onclick=()=>{W.i=0;form()};
+  $('#back').onclick=()=>{saveDraft();leaveQuiz()};
+  $('#f-ok').onchange=()=>{$('#ferr').hidden=true};
+  $('#fsave').onclick=async()=>{
+    const err=$('#ferr'),bad=m=>{err.textContent=m;err.hidden=false;btFit()};
+    if(miss>=0){W.i=miss;form(undefined,'ยังไม่ได้ตอบข้อนี้นะ');return}
+    if(!$('#f-ok').checked)return bad('ติ๊กยินยอมก่อนนะ');
+    consentOK=true;const sb=$('#fsave');sb.disabled=true;sb.textContent='กำลังส่ง...';
+    const a={};R.questions.forEach(Q=>{const v=W.a[Q.id];a[Q.id]=Q.type==='choice'&&typeof v==='object'?{other:String(v.other).trim()}:typeof v==='string'?v.trim():v});
+    try{await room('info',{a,hide:[],consent:true});try{store.set(draftKey(),'')}catch(e){}W=null;myStage='wait';await refresh('wait');next()}
+    catch(e2){sb.disabled=false;sb.textContent='ส่งคำตอบ ♡';bad(e2.code==='locked'?'ตอบครบทั้งคู่แล้ว แก้ไขไม่ได้แล้ว':errText(e2))}
+  };
+}
+
+/* ---------- 5. results: 5 chapters, each a few short pages ---------- */
+const CHAP=[
+ {k:'overview',t:'ภาพรวม',s:'ความรักของเราเป็นแบบไหน'},
+ {k:'same',t:'จุดที่เหมือนกัน',s:'สิ่งที่เรามีเหมือนกัน'},
+ {k:'differ',t:'มุมที่ต่างกัน',s:'สิ่งที่เราอาจมองไม่เหมือนกัน'},
+ {k:'unknown',t:'เรื่องที่อาจไม่เคยรู้',s:'มุมเล็กๆ ที่อีกฝ่ายคิด'},
+ {k:'try_together',t:'เรื่องที่ควรลองทำด้วยกัน',s:'เริ่มได้ตั้งแต่สัปดาห์นี้'},
+];
+let SUM=null,sumState='idle',sumCode=null;
+// results written before this layout (v2) are shown in the new pages too
+function sumV3(s){
+  if(!s)return null;if(s.v===3)return s;if(s.v!==2)return null;
+  const N=R.names,pg=(icon,headline,paras)=>({icon,headline:String(headline||''),paras:paras.filter(Boolean)});
+  return {v:3,overview:pg('heart',s.big_picture&&s.big_picture.title,[s.big_picture&&s.big_picture.body]),
+   same:(s.connections||[]).slice(0,2).map(c=>pg('heart',c.title,[c.body])),
+   differ:(s.differences||[]).slice(0,2).map(d=>pg('talk',d.title,[`**${N.a}** ${d.view_a}`,`**${N.b}** ${d.view_b}`,d.bridge])),
+   unknown:(s.insights||[]).slice(0,2).map(x=>pg('star',x.title,[x.body])),
+   try_together:(s.advice||[]).slice(0,2).map(a=>pg('note',a.title,[a.body])),analysis_metadata:s.analysis_metadata};
+}
+const chPages=k=>{if(!SUM)return [];const p=k==='overview'?[SUM.overview]:SUM[k]||[];return p.filter(x=>x&&x.headline)};
+const allPages=()=>CHAP.flatMap((c,ci)=>chPages(c.k).map((p,i,a)=>({c,ci,i,n:a.length,p})));
+function results(){
+  myStage='results';
+  if(sumCode!==code){sumCode=code;SUM=null;if(sumState!=='loading')sumState='idle'}
+  if(R.summary){const s=sumV3(R.summary);if(s){SUM=s;sumState='ok'}}
+  const ok=sumState==='ok'&&SUM;
+  const head=ok&&SUM.overview&&SUM.overview.headline?SUM.overview.headline:'เรื่องราว\nของเราสองคน';
+  btShow('res',`<div class="b-top"><button class="b-ib" id="h" type="button" aria-label="กลับหน้าหลัก">${B_HOME}</button><span>ผลลัพธ์ของเรา</span></div>
+  ${bScene('heart',[av(R.role==='a'?'a':'b'),av(R.role==='a'?'b':'a')])}
+  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>เรื่องของเรา · 5 บท</p><h2 class="b-h up" ${bD()}>${nwl(head)}</h2>
+  <div id="ld">${ok?'':ldHTML()}</div>
+  <div class="b-rows">${CHAP.map((c,i)=>{const n=chPages(c.k).length;return `<button class="b-row up" data-ch="${i}" type="button" ${ok&&n?'':'disabled'} ${bD()}><span class="n">${i+1}</span><span><b>${c.t}</b><small>${c.s}</small></span><span class="ar">›</span></button>`}).join('')}</div>
+  <div class="b-nav">${ok?`<button class="b-pv" id="pdf" type="button">${B_PDF.replace('<svg','<svg width="16" height="16" style="vertical-align:-2px;margin-right:4px"')}PDF</button><button class="b-btn" id="go" type="button">เริ่มอ่าน ›</button>`:`<button class="b-pv" id="h2" type="button" style="flex:1">‹ กลับหน้าหลัก</button>`}</div></div>`);
+  app.querySelectorAll('.b-row').forEach(b=>b.onclick=()=>{const ci=+b.dataset.ch,idx=allPages().findIndex(x=>x.ci===ci);if(idx>=0)page(idx)});
+  $('#h').onclick=()=>home();
+  if($('#h2'))$('#h2').onclick=()=>home();
+  if($('#go'))$('#go').onclick=()=>page(0);
+  if($('#pdf'))$('#pdf').onclick=btPrint;
+  if(!ok&&sumState!=='loading')fetchSum(0);
+}
+function ldHTML(msg,retry){return `<div class="b-ld"><b>${esc(msg||'กำลังเขียนเรื่องราวของคุณสองคน')}</b>${retry?'<div><button class="b-btn" id="retry" type="button" style="flex:none;padding:9px 18px;font-size:15px">ลองอีกครั้ง</button></div>':'<span>ใช้เวลาประมาณ 1 นาที เปิดหน้านี้ไว้ได้เลย</span><div class="b-busy"><i></i></div>'}</div>`}
+function setLd(msg,retry){const b=$('#ld');if(!b||screen!=='res')return;b.innerHTML=ldHTML(msg,retry);btFit();if(retry)$('#retry').onclick=()=>{sumState='idle';b.innerHTML=ldHTML();fetchSum(0)}}
+async function fetchSum(n){
+  sumState='loading';
+  const c0=code;
+  try{const r=await room('summary');if(c0!==code){sumState='idle';return}if(r.summary){SUM=sumV3(r.summary);R.summary=r.summary;sumState=SUM?'ok':'err';if(screen==='res')results();return}}
+  catch(e){
+    if(e.code==='not_ready'){sumState='off';setLd('ผลลัพธ์ยังไม่เปิดใช้งาน');return}
+    if(n>=3){sumState='err';setLd('ทำผลลัพธ์ไม่สำเร็จ',true);return}}
+  if(n>40){sumState='err';setLd('ใช้เวลานานกว่าปกติ',true);return}
+  setTimeout(()=>fetchSum(n+1),6000);
+}
+let curPage=0;
+function page(idx){
+  const L=allPages();if(!L.length)return results();
+  idx=Math.max(0,Math.min(idx,L.length-1));curPage=idx;
+  const {c,i,n,p}=L[idx],last=idx===L.length-1;
+  const N=R.names;
+  btShow('chap',`<div class="b-prog">${Array.from({length:n},(_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>
+  <div class="b-top"><button class="b-ib" id="x" type="button" aria-label="กลับหน้ารวมผลลัพธ์">✕</button><span>${c.t}</span></div>
+  <div class="b-scene">${B_RB}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
+  <div class="b-sheet"><img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}>${c.t}${n>1?` · ${i+1} จาก ${n}`:''}</p>
+  <h2 class="b-h big up" ${bD()}>${nwl(p.headline)}</h2>
+  <div class="b-desc">${p.paras.map(t=>`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
+  <div class="b-nav"><button class="b-pv sq" id="pv" type="button" aria-label="ก่อนหน้า">‹</button><button class="b-ig" id="sh" type="button">${B_IG}<span>แชร์ลงสตอรี่</span></button><button class="b-btn nx" id="nx" type="button">${last?'จบ ♡':'ถัดไป ›'}</button></div></div>`);
+  $('#x').onclick=()=>results();
+  $('#pv').onclick=()=>idx>0?page(idx-1):results();
+  $('#nx').onclick=()=>last?results():page(idx+1);
+  $('#sh').onclick=()=>btStory(L[idx]);
+}
+// story image 1080x1920 drawn from the page on screen, then the phone's share sheet (Instagram) or a download
+const bLoad=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const bSvgImg=(el,w,h)=>bLoad(URL.createObjectURL(new Blob([el.outerHTML.replace('<svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`)],{type:'image/svg+xml'})));
+async function btStory(P){
+  const sb=$('#sh');if(sb)sb.disabled=true;
+  try{
+  try{await Promise.all(['600 60px Mitr','400 40px Mitr','500 40px Mitr'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);[[0,'#6E56F0'],[.24,'#A06BEA'],[.55,'#FF7FB6'],[.78,'#FF9E8A'],[1,'#FFC56E']].forEach(([o,cl])=>g.addColorStop(o,cl));x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.imageSmoothingEnabled=false;
+  x.fillStyle='#FFF27A';for(let i=0;i<26;i++){const sx=(i*263)%W,sy=(i*331)%H;x.fillRect(sx,sy,10,30);x.fillRect(sx-10,sy+10,30,10)}
+  const hi=await bLoad(IMG.heart);[[60,620,70],[930,560,60],[120,1500,60],[900,1300,80],[520,1750,50],[980,1000,44]].forEach(([a,b,z])=>x.drawImage(hi,a,b,z,z*.89));
+  const ih=420,sy0=230;
+  const rb=$('#bt .b-rb');if(rb)x.drawImage(await bSvgImg(rb,640,320),W/2-420,sy0+ih-470,840,420);
+  const cli=await bLoad(IMG.cloud);x.drawImage(cli,-40,sy0+ih-150,300,125);x.drawImage(cli,W-260,sy0+ih-130,300,125);
+  const sp=[...document.querySelectorAll('#bt .b-spr')];
+  if(sp[0])x.drawImage(await bLoad(sp[0].src),230,sy0+ih-260,192,208);if(sp[1])x.drawImage(await bLoad(sp[1].src),W-422,sy0+ih-260,192,208);
+  const pr=$('#bt .b-prop svg');if(pr)x.drawImage(await bSvgImg(pr,220,220),W/2-110,sy0+ih-280,220,220);
+  x.fillStyle='rgba(255,249,252,.84)';x.beginPath();if(x.roundRect)x.roundRect(0,sy0+ih+20,W,H,[70,70,0,0]);else x.rect(0,sy0+ih+20,W,H);x.fill();
+  // fit text: shrink until it ends above the footer
+  const draw=(k,dry)=>{let y=sy0+ih+170;x.textAlign='left';
+    x.fillStyle='#E0447C';x.font=`500 ${36*k|0}px Mitr`;if(!dry)x.fillText(P.c.t+(P.n>1?` · ${P.i+1} จาก ${P.n}`:''),90,y-70);
+    x.fillStyle='#2A1E40';x.font=`600 ${76*k|0}px Mitr`;String(P.p.headline).replace(/\*\*/g,'').split('\n').forEach(l=>{if(!dry)x.fillText(l,90,y);y+=104*k});y+=40*k;
+    const FN=`400 ${46*k|0}px Mitr`,FB=`600 ${46*k|0}px Mitr`,mw=tk=>tk.reduce((a,q)=>{x.font=q.b?FB:FN;return a+x.measureText(q.t).width},0);
+    for(const para of P.p.paras){x.font=FN;const spc=x.measureText(' ').width;let line=[],lw=0;
+      const flush=()=>{let cx=90;for(const tk of line){for(const q of tk){x.font=q.b?FB:FN;x.fillStyle=q.b?'#D81B60':'#4A3A60';if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}cx+=spc}y+=80*k;line=[];lw=0};
+      for(const tk of bTok(para)){const w=mw(tk);if(line.length&&lw+spc+w>900)flush();lw+=(line.length?spc:0)+w;line.push(tk)}if(line.length)flush();y+=36*k}
+    return y};
+  let k=1;while(k>.6&&draw(k,true)>H-300)k-=.05;draw(k,false);
+  x.textAlign='center';x.font='500 40px Mitr';x.fillStyle='#FFE9F2';x.fillText('Better Together',W/2,150);
+  x.font='500 38px Mitr';x.fillStyle='#7A3E8E';x.fillText('อยากรู้ใจแฟนแบบนี้บ้าง เล่นได้ที่',W/2,H-200);x.font='600 44px Mitr';x.fillStyle='#D81B60';x.fillText(location.host||'krachapmit.vercel.app',W/2,H-138);
+  const url=c.toDataURL('image/png');
+  const ov=document.createElement('div');ov.className='b-ov';
+  ov.innerHTML=`<img src="${url}" alt="รูปสำหรับลงสตอรี่"><div class="row"><button class="b-btn" id="ovgo" type="button">${B_IG.replace('<svg','<svg width="20" height="20"')} แชร์</button><button class="b-btn s" id="ovcl" type="button">ปิด</button></div><small>กด "แชร์" แล้วเลือก Instagram เพื่อลงสตอรี่ ถ้าไม่มีเมนูขึ้น รูปจะถูกบันทึกลงเครื่อง</small>`;
+  document.body.appendChild(ov);ov.querySelector('#ovcl').onclick=()=>ov.remove();
+  ov.querySelector('#ovgo').onclick=async()=>{try{const b=await (await fetch(url)).blob();const f=new File([b],'better-together.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=url;a.download='better-together.png';document.body.appendChild(a);a.click();a.remove()};
+  }catch(e){console.error(e)}
+  finally{if(sb)sb.disabled=false}
+}
+// PDF: the phone's print / save-as-PDF with every chapter on plain pages
+function btPrint(){
+  if(!SUM)return;let d=$('#bt-print');if(!d){d=document.createElement('div');d.id='bt-print';document.body.appendChild(d)}
+  d.innerHTML=`<h1>Better Together · เรื่องของเรา</h1><small>${esc(new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}))}</small>`+
+   CHAP.map(c=>{const ps=chPages(c.k);if(!ps.length)return '';return `<h2>${c.t}</h2>`+ps.map(p=>`<div class="pg"><h3>${esc(String(p.headline).replace(/\*\*/g,''))}</h3>${p.paras.map(t=>`<p>${rich(t)}</p>`).join('')}</div>`).join('')}).join('');
+  document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing');removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);setTimeout(()=>window.print(),50);
+}
+
 </script>
 </body>
 </html>
