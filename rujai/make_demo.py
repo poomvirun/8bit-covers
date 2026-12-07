@@ -28,37 +28,42 @@ window.fetch=async(url,opt)=>{
   if(b.action==='claim'){if(b.claim!==g.claim)return json({error:'used'},403);if(!g.keyB)g.keyB=tok();return json({key:g.keyB})}
   const role=b.key===g.keyA?'a':g.keyB&&b.key===g.keyB?'b':null;if(!role)return json({error:'key'},403);
   const other=role==='a'?'b':'a',both=!!(g.info.a&&g.info.b);
-  const S={v:3,
-   overview:{icon:'heart',headline:'คู่ที่ดูแลกัน\nผ่านของกินเสมอ',paras:['ทั้งคู่ **แสดงความรักด้วยการกระทำ** มากกว่าคำพูด','คนหนึ่ง ขับรถมารับ ตอนดึก อีกคน จำได้ทุกครั้งว่า แฟนไม่กินผัก'],refs:[]},
-   same:[{icon:'bowl',headline:'ความทรงจำที่ยิ้มได้\nมีของกินทุกครั้ง',paras:['มิ้นท์นึกถึง **ข้าวมันไก่ที่รออยู่ในรถ** คืนที่บอส ขับมารับตอนตีสอง หลังเลิกงาน','ส่วนบอสนึกถึง **หมูกระทะคืนฝนตก** ในทริปทะเล ครั้งแรก ที่นั่งหัวเราะกัน ทั้งคืน','แถมมิ้นท์ยังจำได้ว่า บอส**เขี่ยผักออกให้** ก่อนยื่นจาน ทุกครั้ง'],refs:[]},
-    {icon:'house',headline:'วันว่างของเรา\nอยากอยู่บ้านด้วยกัน',paras:['ทั้งคู่เลือก **นอนดูซีรีส์ที่บ้าน** เป็นเดตที่ชอบที่สุด','ไม่ต้องไปไหนไกล แค่มี **ขนมกับผ้าห่มผืนเดียว** ก็พอแล้ว'],refs:[]}],
-   differ:[{icon:'talk',headline:'ตอนไม่เข้าใจกัน\nจังหวะไม่เท่ากัน',paras:['มิ้นท์อยาก **คุยให้จบ** ภายในคืนนั้น','บอสขอ **เวลาเงียบสักพัก** ก่อนค่อยคุย','ถ้าตกลงกันว่า เงียบได้ แต่ต้องกลับมาคุย ภายในวันเดียว ทั้งคู่ก็สบายใจ'],refs:[]},
-    {icon:'phone',headline:'วันที่ไม่ได้เจอ\nอยากคุยไม่เท่ากัน',paras:['มิ้นท์ชอบ **ทักกันระหว่างวัน** เรื่องเล็กๆ','บอสชอบ **โทรยาวๆ ตอนก่อนนอน** มากกว่า','สองแบบนี้ ไปด้วยกันได้ ถ้ารู้ว่า อีกคนรออะไร'],refs:[]}],
-   unknown:[{icon:'gift',headline:'สิ่งที่บอสทำให้\nมิ้นท์เห็นทุกอย่าง',paras:['บอสคิดว่า ตัวเอง **ไม่ค่อยโรแมนติก**','แต่สิ่งที่มิ้นท์จำได้ ทั้งหมด คือ **เรื่องเล็กๆ ที่บอสทำ** โดยไม่ต้องพูด'],refs:[]}],
-   try_together:[{icon:'tent',headline:'กลับไปทะเล\nที่ไปครั้งแรก',paras:['ทั้งคู่พูดถึง **ทริปทะเลครั้งแรก** เหมือนกัน','ลองวางแผน วันหยุดยาวครั้งหน้า แล้วกิน **หมูกระทะร้านเดิม** อีกรอบ'],refs:[]},
-    {icon:'letter',headline:'เขียนขอบคุณ\nเรื่องเล็กๆ ให้กัน',paras:['เรื่องที่อยากขอบคุณ หลายเรื่อง **ยังไม่เคยพูดออกมา**','ลองส่ง **ข้อความสั้นๆ วันละเรื่อง** ทั้งสัปดาห์นี้'],refs:[]}],
+  const pg=(h,ps)=>({headline:h,paras:ps,refs:[]});
+  const S={v:4,
+   overview:[pg('คู่ที่ดูแลกัน\nผ่านของกินเสมอ',['ความรักของสองคนนี้\nซ่อนอยู่ใน**เรื่องเล็กๆ ที่ทำให้กัน**\nมากกว่าคำหวาน','บอสขับรถมารับมิ้นท์ตอนดึก\nส่วนมิ้นท์จำได้เสมอ\nว่าบอสไม่กินผัก'])],
+   relation:[pg('วันว่างของเรา\nอยากอยู่บ้านด้วยกัน',['วันหยุดที่ดีที่สุดของทั้งคู่\nคือได้**นอนดูซีรีส์ด้วยกันที่บ้าน**','ขนมสักถุง กับผ้าห่มผืนเดียว\nก็อุ่นพอแล้ว ไม่ต้องไปไหนไกล']),
+    pg('งอนกันแป๊บเดียว\nเดี๋ยวก็กลับมากอด',['หลังงอนกันทุกครั้ง\nแค่**กอดกันสักที**\nทั้งคู่ก็ใจเย็นลงทันที','แล้วค่อยชวนกันไปหาของอร่อยกิน\nเหมือนไม่เคยมีอะไรเกิดขึ้น'])],
+   love:[pg('สิ่งที่บอสทำให้\nมิ้นท์เห็นทุกอย่าง',['บอสอาจคิดว่าตัวเอง\n**ไม่ค่อยโรแมนติก**','แต่เรื่องเล็กๆ ที่บอสทำให้\nมิ้นท์**เก็บไว้ในใจทุกเรื่อง**']),
+    pg('วันที่ใจไม่โอเค\nแค่ฟังก็พอ',['วันที่มิ้นท์เหนื่อยจากงาน\nแค่บอส**ฟังจนจบ**\nโดยไม่ต้องรีบแนะนำอะไร','ส่วนบอสอยากได้เวลาเงียบๆ สักพัก\nแล้วค่อยกลับมาเล่าให้มิ้นท์ฟัง'])],
+   memory:[pg('ความทรงจำที่ยิ้มได้\nมีของกินทุกครั้ง',['คืนที่บอสขับรถมารับตอนตีสอง\nพร้อม**ข้าวมันไก่ที่ซื้อไว้ให้**\nคือคืนที่พิเศษที่สุดของมิ้นท์','ส่วน**หมูกระทะคืนฝนตก**\nกับเสียงหัวเราะคืนนั้น\nถูกใจบอสสุดๆ'])],
+   differ:[pg('ตอนไม่เข้าใจกัน\nจังหวะไม่เท่ากัน',['คืนที่มีเรื่องค้างใจ\nมิ้นท์อยาก**คุยให้จบก่อนนอน**','ส่วนบอสขอเงียบสักพัก\nแล้วค่อยกลับมาคุยตอนใจเย็นลง','ถ้าสัญญากันว่ากลับมาคุยภายในวันเดียว\nทั้งคู่ก็สบายใจ']),
+    pg('วันที่ไม่ได้เจอ\nอยากคุยไม่เท่ากัน',['วันที่ไม่ได้เจอกัน\nแค่**ทักกันระหว่างวัน**\nมิ้นท์ก็ยิ้มได้ทั้งวัน','ส่วนบอสรอเวลาโทรยาวๆ ก่อนนอน\nให้ได้ยินเสียงกันจริงๆ'])],
+   future:[pg('กลับไปทะเล\nที่ไปครั้งแรก',['ทะเลครั้งแรก\nยังเป็น**ความทรงจำที่ทั้งคู่พูดถึง**','วันหยุดยาวครั้งหน้า\nลองกลับไปที่เดิม\nแล้วกิน**หมูกระทะร้านเดิม**อีกรอบ']),
+    pg('บ้านเล็กๆ\nกับแมวสักตัว',['อีกสามปีข้างหน้า\nทั้งคู่อยากเห็น**บ้านหลังเล็กๆ ของเรา**','สัปดาห์นี้ลองเริ่มจาก\nเปิดบัญชีเก็บเงินร่วมกัน\nคนละนิดก็ยังดี'])],
    analysis_metadata:{data_quality:'enough',limits:''}};
   if(b.action==='status'&&b.stage)g.seen[role]={stage:b.stage,at:Date.now()};
   if(b.action==='status'&&Number.isInteger(b.n))(g.prog=g.prog||{})[role]=b.n;
   const cnt=x=>g.info[x]?g.qs.length:((g.prog||{})[x]||0);
   const on=x=>x&&Date.now()-x.at<15000?{stage:x.stage}:{};
   if(b.action==='status')return json({role,names:g.names,claimed:!!g.keyB,questions:qs(g),info:{a:!!g.info.a,b:!!g.info.b},mine:g.info[role]||null,
-    answers:both?{[role]:g.info[role],[other]:forPartner(g.info[other])}:null,summary:both?S:null,live:{a:on(g.seen.a),b:on(g.seen.b)},progress:{a:cnt('a'),b:cnt('b'),total:g.qs.length}});
+    answers:both?{[role]:g.info[role],[other]:forPartner(g.info[other])}:null,summary:both&&g.sumReady?S:null,live:{a:on(g.seen.a),b:on(g.seen.b)},progress:{a:cnt('a'),b:cnt('b'),total:g.qs.length}});
+  if(b.action==='rename'){g.names[role]=String(b.name||'').trim().slice(0,40)||g.names[role];return json({names:g.names})}
   if(b.action==='relink'){if(g.info.b)return json({error:'b_done'},409);g.keyB=null;g.claim=tok();return json({claim:g.claim})}
   if(b.action==='info'){if(both)return json({error:'locked'},409);if(!b.consent||g.qs.some(id=>b.a[id]===undefined||b.a[id]===''))return json({error:'missing'},400);g.info[role]={a:b.a,hide:(b.hide||[]).filter(id=>g.qs.includes(id))};return json({ok:true})}
-  if(b.action==='summary'){await new Promise(r=>setTimeout(r,1500));return json({summary:S})}
+  if(b.action==='summary'){await new Promise(r=>setTimeout(r,6000));g.sumReady=1;return json({summary:S})}
   return json({error:'x'},404)};
 })();
 </script>
-<div style="background:#E82A2A;color:#fff;text-align:center;font:600 14px Kanit,sans-serif;padding:6px">เวอร์ชันตัวอย่าง: บทวิเคราะห์เป็นข้อความตัวอย่าง ไม่ได้คิดจากคำตอบจริง</div>
+
 '''.replace('/*BANK*/',bank)
 # demo helper: let one person also answer as the partner (button under step 5 while waiting)
 mock=mock.replace('})();\n</script>',"""window.demoHook=()=>{};
-addEventListener('load',()=>{const b=document.createElement('button');b.id='demo-sw';b.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99;background:#F0BA3C;color:#0C0E1A;border:0;border-radius:999px;padding:8px 14px;font:600 13px Mitr,sans-serif;box-shadow:0 0 0 3px #0C0E1A';
+addEventListener('load',()=>{const b=document.createElement('button');b.id='demo-sw';b.style.cssText='position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99;background:#3B2321;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:500 13px Prompt,sans-serif';
  b.textContent='(ตัวอย่าง) สลับเป็นอีกคน';b.onclick=()=>{if(!R||!code)return;const g=DEMO.games[code];if(!g)return;
  if(R.role==='a'){if(!g.keyB)g.keyB='demoB';store.set('k-'+code,g.keyB)}else store.set('k-'+code,g.keyA);R=null;resetDraft();openGame(code)};document.body.appendChild(b)});
 })();
 </script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')
+body=body.replace('<div class="frame">','<div class="frame"><div style="background:#3B2321;color:#fff;text-align:center;font:400 12px Prompt,sans-serif;padding:4px">เวอร์ชันตัวอย่าง: ผลลัพธ์เป็นข้อความตัวอย่าง ไม่ได้คิดจากคำตอบจริง</div>',1)
 out=head+mock+body
 open(sys.argv[1],'w').write(out)
