@@ -695,22 +695,6 @@ dialog.b-how.closing{animation:bpopout .2s ease-in forwards}
 @keyframes bdeco{50%{transform:rotate(var(--r)) translateY(-6px)}}
 .b-desc .ln{display:block;white-space:nowrap}.b-desc .b-ls.wrap .ln{white-space:normal}
 
-/* result pages v2 (Poom 07 Dec): calmer hierarchy, list with pixel icons, divider, softer sheet */
-.b-rp{background:linear-gradient(180deg,#FFF6FBF2 0%,#FFF0F6EB 60%,#FFF3EAE6 100%)!important}
-.b-rp .b-deco i{opacity:.07}
-.b-rp .b-h.big{margin-bottom:4px}
-.b-rp .b-desc{margin-top:clamp(16px,3vh,24px);gap:0}
-.b-rp .b-desc p.b-lead{font-size:clamp(16px,2.45vh,17.5px);font-weight:300;line-height:1.7;color:#2A1858}
-.b-rp .b-desc p.b-lead b{font-weight:600}
-.b-rp .b-div{display:flex;align-items:center;gap:8px;margin:clamp(14px,2.6vh,20px) 0}
-.b-rp .b-div i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#E9B6D0 0 4px,transparent 4px 8px)}
-.b-rp .b-div img{width:12px;image-rendering:pixelated;opacity:.85}
-.b-rp .b-list{display:flex;flex-direction:column;gap:clamp(10px,1.9vh,14px)}
-.b-rp .b-desc p.b-li{position:relative;padding-left:30px;font-size:clamp(14.5px,2.2vh,15.5px);font-weight:400;line-height:1.65;color:#4E3F70;border:0}
-.b-rp .b-desc p.b-li b{font-weight:600}
-.b-rp .b-lic{position:absolute;left:0;top:.2em;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#FFFFFFC0;box-shadow:0 0 0 1px #F1D3E2}
-.b-rp .b-lic svg{width:15px;height:auto}.b-rp .b-lic *{animation:none!important}
-.bt.f2 .b-rp .b-div{margin:10px 0}.bt.f2 .b-rp .b-desc p.b-lead{font-size:15.5px;line-height:1.6}.bt.f2 .b-rp .b-desc p.b-li{font-size:14px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1123,10 +1107,7 @@ function page(idx){
   <div class="b-scene">${B_BG[["rb","arch","sun","moon","rb"][L[idx].ci]]}${bHearts()}<img class="b-spr" src="${av(R.role==='a'?'a':'b')}" alt=""><div class="b-prop">${iconSVG(p.icon||'heart')}</div><img class="b-spr" src="${av(R.role==='a'?'b':'a')}" alt=""><i class="b-pc" style="--cl:url(${IMG.cloud});left:-6%"></i><i class="b-pc" style="--cl:url(${IMG.cloud});right:-8%;bottom:2%"></i></div>
   <div class="b-sheet b-rp" style="--hg:${B_HG[idx%B_HG.length]}">${bDeco(p.icon||'heart')}<img class="b-cat" src="${IMG.cat}" alt=""><p class="b-eb up" ${bD()}><span class="b-pill">${c.t}</span>${n>1?`<span class="b-pn">${i+1}/${n}</span>`:''}</p>
   <h2 class="b-h big up" ${bD()}>${String(p.headline||'').split('\n').map((l,j,a)=>`<span class="hl hl${j}">${rich(l.replace(/\*\*/g,''))}${j===a.length-1?`<img class="hlh" src="${IMG.heart}" alt="">`:''}</span>`).join('<br>')}</h2>
-  <div class="b-desc">${(()=>{const th=B_THEME[p.icon]||[p.icon||'heart','heart','star'];
-    const para=(t,j)=>{const body=String(t).includes('\n')?String(t).split('\n').map(l=>`<span class="ln">${rich(l)}</span>`).join(''):rich(t);
-      return j===0?`<p class="up b-lead${String(t).includes('\n')?' b-ls':''}" ${bD()}>${body}</p>`:`<p class="up b-li${String(t).includes('\n')?' b-ls':''}" ${bD()}><i class="b-lic" aria-hidden="true">${iconSVG(th[(j-1)%th.length])}</i>${body}</p>`};
-    const ps=p.paras.map(para);return ps[0]+(ps.length>1?`<div class="b-div up" ${bD()} aria-hidden="true"><i></i><img src="${IMG.heart}" alt=""><i></i></div><div class="b-list">${ps.slice(1).join('')}</div>`:'')})()}</div>
+  <div class="b-desc">${p.paras.map(t=>String(t).includes('\n')?`<p class="up b-ls" ${bD()}>${String(t).split('\n').map(l=>`<span class="ln">${rich(l)}</span>`).join('')}</p>`:`<p class="up" ${bD()}>${rich(t)}</p>`).join('')}</div>
   <div class="b-nav"><button class="b-pv sq" id="pv" type="button" aria-label="กลับหน้าหัวข้อ">‹</button><button class="b-ig" id="sh" type="button">${B_IG}<span>แชร์ลงสตอรี่</span></button><button class="b-btn nx" id="nx" type="button">${last?'จบ ♡':'ถัดไป ›'}</button></div></div>`);
   $('#x').onclick=()=>results();
   $('#pv').onclick=()=>results();
