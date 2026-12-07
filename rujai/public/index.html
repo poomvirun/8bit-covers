@@ -221,7 +221,7 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(59,35,33,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
 .ov img{max-height:68dvh;max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ov .row{width:100%;max-width:340px}.ov .row .btn{flex:1}
-.ov small{color:#fff;font-size:13px;text-align:center}
+.ov>small{color:#fff;font-size:13px;text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;z-index:70;animation:up .4s both}
 /* print / PDF */
 #pdf{display:none}
@@ -600,23 +600,56 @@ addEventListener('resize',()=>{if(screen==='res'){const rt=$('#rt'),h=$('.rhead'
 async function story(C,p,pi,n){
   const sb=$('#sh');sb.classList.add('busy');
   try{
-    try{await Promise.all(['600 64px Prompt','300 44px Prompt','600 44px Prompt','700 60px Fraunces'].map(f=>document.fonts.load(f)))}catch(e){}
+    try{await Promise.all(['600 64px Prompt','300 44px Prompt','500 44px Prompt','600 44px Prompt','700 60px Fraunces','600 40px Fraunces'].map(f=>document.fonts.load(f)))}catch(e){}
     const Wd=1080,H=1920,c=document.createElement('canvas');c.width=Wd;c.height=H;const x=c.getContext('2d');
-    x.fillStyle='#F6B8C4';x.fillRect(0,0,Wd,H);
-    x.fillStyle='#FBF1E6';x.beginPath();x.roundRect?x.roundRect(36,36,Wd-72,H-72,64):x.rect(36,36,Wd-72,H-72);x.fill();
-    x.fillStyle='#F9CFD5';x.beginPath();x.roundRect?x.roundRect(96,330,Wd-192,H-660,48):x.rect(96,330,Wd-192,H-660);x.fill();
-    x.textAlign='center';x.fillStyle='#E3261F';x.font='700 60px Fraunces';x.fillText('Better Toget.her',Wd/2,200);
-    x.font='600 40px Fraunces';x.fillStyle='#C81E1E';x.fillText(C.t+(n>1?`  ·  ${pi+1}/${n}`:''),Wd/2,280);
+    const RED='#E3261F',INK='#3B2321',PINK='#F6B8C4',PINK2='#F9CFD5',CREAM='#FBF1E6',CREAM2='#FFF8EF';
+    const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+    const icon=(n,col,sw)=>new Promise(res=>{const svg=(I[n]||I.heart).replace(/ style="[^"]*"/g,'').replace(/class="ic"/g,`fill="none" stroke="${col}" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round"`).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ');
+      const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+    const [icC,icW,icBig,icH,icChat,icPh,icHs,icSt]=await Promise.all([icon(C.i,RED,2.1),icon(C.i,'#fff',2.3),icon(C.i,RED,1.2),icon('heart',RED),icon('chat',RED),icon('photo',RED),icon('hearts',RED),icon('star',RED)]);
+    // background: pink rim + cream panel + soft blobs
+    x.fillStyle=PINK;x.fillRect(0,0,Wd,H);
+    x.save();rr(36,36,Wd-72,H-72,64);x.fillStyle=CREAM;x.fill();x.clip();
+    x.fillStyle=PINK2;x.globalAlpha=.75;x.beginPath();x.arc(70,110,300,0,7);x.fill();x.beginPath();x.arc(1030,1840,340,0,7);x.fill();
+    x.globalAlpha=.5;x.beginPath();x.arc(980,560,90,0,7);x.fill();x.globalAlpha=1;
+    x.strokeStyle=RED;x.globalAlpha=.45;x.lineWidth=3;x.setLineDash([6,16]);x.lineCap='round';x.beginPath();x.moveTo(170,170);x.quadraticCurveTo(540,30,910,170);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+    const dots=(X,Y,cols,rows)=>{x.fillStyle=PINK;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){x.beginPath();x.arc(X+i*26,Y+j*26,6,0,7);x.fill()}};
+    dots(830,1560,4,3);dots(150,520,3,3);
+    x.restore();
+    const bubble=(im,X,Y,r,rot)=>{x.save();x.translate(X,Y);x.rotate(rot);x.shadowColor='rgba(160,60,60,.18)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=CREAM2;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.shadowColor='transparent';if(im)x.drawImage(im,-r*.55,-r*.55,r*1.1,r*1.1);x.restore()};
+    bubble(icH,150,230,58,-.2);bubble(icChat,935,250,54,.15);bubble(icPh,140,1745,56,-.1);bubble(icHs,940,1715,60,.18);
+    const spark=(X,Y,sz)=>{x.fillStyle=RED;x.globalAlpha=.8;x.font=`${sz}px serif`;x.textAlign='center';x.fillText('✦',X,Y);x.globalAlpha=1};
+    spark(300,320,34);spark(905,440,26);spark(860,1640,30);
+    // logo with heart dot
+    x.textBaseline='alphabetic';x.font='700 84px Fraunces';x.fillStyle=RED;
+    const L1='Better Toget',L2='her',w1=x.measureText(L1).width,w2=x.measureText(L2).width,hw=30,lw=w1+hw+8+w2;let lx=(Wd-lw)/2;const ly=275;
+    x.textAlign='left';x.fillText(L1,lx,ly);
+    const hx=lx+w1+4+hw/2,hy=ly-12;x.beginPath();x.moveTo(hx,hy+12);x.bezierCurveTo(hx-22,hy-2,hx-14,hy-22,hx,hy-12);x.bezierCurveTo(hx+14,hy-22,hx+22,hy-2,hx,hy+12);x.fill();
+    x.fillText(L2,lx+w1+hw+8,ly);
+    // chapter chip
+    const chip=C.t+(n>1?`  ·  ${pi+1}/${n}`:'');x.font=C.en?'600 40px Fraunces':'500 38px Prompt';const cw=x.measureText(chip).width+130,cx0=(Wd-cw)/2;
+    rr(cx0,330,cw,76,38);x.fillStyle=RED;x.fill();if(icW)x.drawImage(icW,cx0+30,345,46,46);x.fillStyle='#fff';x.fillText(chip,cx0+92,382);
+    // card with content, auto height, centred between chip and footer
     const tokens=l=>String(l).split('**').map((t,i)=>({t,b:i%2===1})).filter(q=>q.t);
-    const draw=(k,dry)=>{let y=470;x.textAlign='left';const L=160,MW=Wd-320;
-      x.fillStyle='#3B2321';x.font=`600 ${64*k|0}px Prompt`;String(p.headline).replace(/\*\*/g,'').split('\n').forEach(l=>{if(!dry)x.fillText(l,L,y);y+=92*k});y+=30*k;
-      const FN=`300 ${44*k|0}px Prompt`,FB=`600 ${44*k|0}px Prompt`;
-      for(const para of p.paras){for(const ln of String(para).split('\n')){let cx=L,parts=tokens(ln),w=parts.reduce((a,q)=>{x.font=q.b?FB:FN;return a+x.measureText(q.t).width},0);const s=w>MW?MW/w:1;
-          for(const q of parts){x.font=q.b?`600 ${44*k*s|0}px Prompt`:`300 ${44*k*s|0}px Prompt`;x.fillStyle=q.b?'#C81E1E':'#3B2321';if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}y+=74*k}y+=34*k}
-      return y};
-    let k=1;while(k>.55&&draw(k,true)>H-380)k-=.05;draw(k,false);
-    x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 38px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,H-210);
-    x.fillStyle='#E3261F';x.font='600 44px Prompt';x.fillText(location.host||'krachapmit.vercel.app',Wd/2,H-148);
+    const CX=100,CW=Wd-200,PAD=70,MW=CW-PAD*2;
+    const lay=(k,y0,dry)=>{let y=y0;x.textAlign='left';x.fillStyle=INK;x.font=`600 ${86*k|0}px Prompt`;
+      String(p.headline).replace(/\*\*/g,'').split('\n').forEach(l=>{y+=104*k;if(!dry)x.fillText(l,CX+PAD,y)});y+=30*k;
+      if(!dry){x.fillStyle=RED;x.globalAlpha=.9;rr(CX+PAD,y,90*k,7*k,4);x.fill();x.globalAlpha=1}y+=34*k;
+      for(const para of p.paras){for(const ln of String(para).split('\n')){const parts=tokens(ln);const fs=54*k;let w=parts.reduce((a,q)=>{x.font=`${q.b?600:300} ${fs|0}px Prompt`;return a+x.measureText(q.t).width},0);const sc=w>MW?MW/w:1;y+=84*k;let cx=CX+PAD;
+          for(const q of parts){x.font=`${q.b?600:300} ${fs*sc|0}px Prompt`;x.fillStyle=q.b?'#C81E1E':INK;if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}}y+=34*k}
+      return y-y0};
+    const maxW=k=>Math.max(...p.paras.flatMap(pa=>String(pa).split('\n')).map(ln=>tokens(ln).reduce((a,q)=>{x.font=`${q.b?600:300} ${54*k|0}px Prompt`;return a+x.measureText(q.t).width},0)),...String(p.headline).replace(/\*\*/g,'').split('\n').map(l=>{x.font=`600 ${86*k|0}px Prompt`;return x.measureText(l).width}));
+    const top=460,bot=1600;let k=1.15;while(k>.6&&(lay(k,0,true)+PAD*2>bot-top||maxW(k)>MW))k-=.05;
+    const ch=Math.max(lay(k,0,true)+PAD*2-20,620),cy=top+((bot-top)-ch)/2;
+    x.save();x.shadowColor='rgba(160,60,60,.16)';x.shadowBlur=40;x.shadowOffsetY=14;rr(CX,cy,CW,ch,48);x.fillStyle=PINK2;x.fill();x.restore();
+    x.save();rr(CX,cy,CW,ch,48);x.clip();if(icBig){x.globalAlpha=.12;x.drawImage(icBig,CX+CW-250,cy+ch-250,240,240);x.globalAlpha=1}x.restore();
+    spark(CX+CW-70,cy+80,30);spark(CX+CW-120,cy+130,20);
+    lay(k,cy+PAD-34,false);
+    // footer
+    x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 36px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,1690);
+    const host=(location.host&&!/claudeusercontent|localhost|^$/.test(location.host))?location.host:'krachapmit.vercel.app';
+    let fz=42;x.font=`600 ${fz}px Prompt`;while(x.measureText(host).width>600&&fz>24){fz-=2;x.font=`600 ${fz}px Prompt`}
+    const pw=x.measureText(host).width+90;rr((Wd-pw)/2,1718,pw,78,39);x.fillStyle=RED;x.fill();x.fillStyle='#fff';x.fillText(host,Wd/2,1772);
     const url=c.toDataURL('image/png');
     const ov=document.createElement('div');ov.className='ov';
     ov.innerHTML=`<img src="${url}" alt="รูปสำหรับลงสตอรี่"><div class="row">${btn('og','Share','แชร์')}${btn('oc','Close','ปิด','o')}</div><small>กด "Share" แล้วเลือก Instagram เพื่อลงสตอรี่</small>`;
