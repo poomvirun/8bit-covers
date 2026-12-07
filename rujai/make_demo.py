@@ -16,7 +16,7 @@ const real=window.fetch.bind(window);
 const tok=()=>Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
 const qs=g=>g.qs.map(id=>{const q=qById(id);return {id,type:q.type,cat:q.category,catName:CATEGORIES[q.category],q:q.q,opts:q.opts||null,placeholder:q.placeholder||'',max:q.max||300}});
 const forPartner=x=>({a:Object.fromEntries(Object.entries(x.a).map(([id,v])=>[id,x.hide.includes(id)?null:v])),hide:x.hide});
-window.DEMO=D;
+window.DEMO=D;window.DB={pickSet,qById};
 window.fetch=async(url,opt)=>{
   const u=new URL(url,location.href);if(!u.pathname.startsWith('/api/'))return real(url,opt);
   const b=opt&&opt.body?JSON.parse(opt.body):{};
@@ -65,5 +65,14 @@ addEventListener('load',()=>{const b=document.createElement('button');b.id='demo
 </script>""",1)
 body=body.replace('href="/privacy.html"','href="#"')
 body=body.replace('<div class="frame">','<div class="frame"><div style="background:#3B2321;color:#fff;text-align:center;font:400 12px Prompt,sans-serif;padding:4px">เวอร์ชันตัวอย่าง: ผลลัพธ์เป็นข้อความตัวอย่าง ไม่ได้คิดจากคำตอบจริง</div>',1)
+if '--results' in sys.argv:
+  # results-only preview: opens straight on the results of a finished sample game
+  mock+='''<script>addEventListener('load',()=>{const D=DEMO,code='DEMO77';
+ const qsel=DB.pickSet(),ans={};qsel.forEach(id=>{const q=DB.qById(id);ans[id]=q.opts?q.opts[0]:'ตัวอย่าง'});
+ D.games[code]={names:{a:'มิ้นท์',b:'บอส'},qs:qsel,keyA:'demoA',keyB:'demoB',claim:'x',info:{a:{a:ans,hide:[]},b:{a:ans,hide:[]}},seen:{},sumReady:1};
+ const sw=document.getElementById('demo-sw');if(sw)sw.remove();
+ store.set('k-'+code,'demoA');store.set('cur',code);openGame(code);
+ let n=0;const t=setInterval(()=>{const s=document.getElementById('s3');if(s){clearInterval(t);s.click()}else if(++n>60)clearInterval(t)},150)});</script>'''
+  body=body.replace('เวอร์ชันตัวอย่าง: ผลลัพธ์เป็นข้อความตัวอย่าง ไม่ได้คิดจากคำตอบจริง','ตัวอย่างหน้าผลลัพธ์: ข้อความเป็นตัวอย่าง ไม่ได้คิดจากคำตอบจริง')
 out=head+mock+body
 open(sys.argv[1],'w').write(out)
