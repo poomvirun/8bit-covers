@@ -109,6 +109,25 @@ button,input,textarea{font:inherit;color:inherit}
  .qcard{padding:28px 28px 24px}.qcard .q{font-size:24px}.op{min-height:56px;font-size:17px}
  .fld span{font-size:15px}
 }
+/* desktop split: brand panel left, game right */
+.wrap{flex:1;display:flex;min-height:0}
+.wrap>#app{min-width:0}
+.aside{display:none}
+@media(min-width:1100px) and (min-height:640px){
+ .aside{display:flex;flex:0 0 42%;max-width:600px;margin:20px 0 20px 20px;border-radius:28px;background:var(--pink2);box-shadow:var(--sh);position:relative;overflow:hidden;flex-direction:column;justify-content:center;padding:48px 52px}
+ .frame.home .aside{display:none}
+ .frame:not(.home) .top .logo{visibility:hidden}
+ .aside .logo.big{font-size:clamp(56px,5.4vw,80px);align-items:flex-start}
+ .aside .tg{font-size:19px;color:var(--mut);margin:18px 0 34px;font-weight:300}
+ .aside ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+ .aside li{display:flex;align-items:center;gap:16px;font-size:17px;font-weight:400}
+ .aside li .dot{width:48px;height:48px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(160,60,60,.1)}
+ .aside li .dot svg{width:24px;height:24px}
+ .aside li small{display:block;font-size:14px;font-weight:300;color:var(--mut)}
+ .aside .bh{position:absolute;right:-40px;bottom:-50px;width:260px;height:260px;opacity:.13}
+ .aside .bh svg{width:100%;height:100%}
+ .aside .bh .ic{stroke-width:1.2}
+}
 /* forms */
 .fld{display:block;margin-top:16px}
 .fld span{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-bottom:6px}
@@ -191,7 +210,7 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="frame"><main id="app" aria-live="polite"></main></div>
+<div class="frame"><div class="wrap"><aside class="aside" id="aside" aria-hidden="true"></aside><main id="app" aria-live="polite"></main></div></div>
 <div id="pdf"></div>
 <script>
 {
@@ -234,6 +253,13 @@ const I={
 };
 const ckIcon='<svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const HT='<svg class="ht" viewBox="0 0 10 9.5" aria-hidden="true"><path d="M5 9.5S0 6.4 0 3a2.7 2.7 0 0 1 5-1.5A2.7 2.7 0 0 1 10 3c0 3.4-5 6.5-5 6.5z"/></svg>';
+{const a=document.getElementById('aside');if(a)a.innerHTML=`<span class="spark" style="top:10%;right:14%">✦</span><span class="spark" style="top:30%;right:8%;animation-delay:1.4s;font-size:13px">✦</span>
+ <div class="logo big"><span>Better</span><span class="row2">Toget${HT}her</span></div>
+ <p class="tg">เกมสำหรับสองคน ที่ทำให้รู้ใจกันมากขึ้น</p>
+ <ol><li><span class="dot">${I.story}</span><span>ตอบคำถาม 15 ข้อ<small>ใส่ชื่อ แล้วตอบในส่วนของเราก่อน</small></span></li>
+ <li><span class="dot">${I.link}</span><span>ส่งลิงก์ให้แฟน<small>แฟนตอบในมือถือของตัวเอง</small></span></li>
+ <li><span class="dot">${I.heart}</span><span>อ่านเรื่องราวของเรา<small>แชร์ลงสตอรี่ได้ทุกหน้า</small></span></li></ol>
+ <div class="bh">${I.heart}</div>`}
 const LOGO=(big)=>big?`<div class="logo big" aria-label="Better Toget.her"><span>Better</span><span class="row2">Toget${HT}her</span></div>`:`<button class="logo" type="button" id="logo" aria-label="Better Toget.her กลับหน้าหลัก">Better Toget${HT}her</button>`;
 const btn=(id,en,th,cls='')=>`<button class="btn ${cls}" id="${id}" type="button">${en}${th?`<small>${th}</small>`:''}</button>`;
 
@@ -244,6 +270,7 @@ window.resetDraft=()=>{W=null};
 const me=()=>R?R.role:'a',oth=()=>R&&R.role==='a'?'b':'a';
 const nm=x=>R&&R.names?R.names[x]:'';
 function show(name,html,still){
+  document.querySelector('.frame').classList.toggle('home',name==='home');
   app.classList.toggle('still',!!still);screen=name;clearInterval(poll);poll=null;D=0;
   app.innerHTML=`<div class="col${['hub','names','quiz'].includes(name)?' center':''}">${html}</div>`;app.scrollTop=0;
   const l=$('#logo');if(l)l.onclick=()=>home();
