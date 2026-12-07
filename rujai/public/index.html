@@ -85,6 +85,21 @@ button,input,textarea{font:inherit;color:inherit}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .minibar{height:5px;background:var(--pink3);border-radius:9px;margin-top:8px;overflow:hidden}.minibar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .5s}
 .foot{margin-top:auto;padding-top:18px;text-align:center}
+/* short pages sit in the middle of tall screens (top bar stays at the top) */
+.col.center>.top+*{margin-top:auto}
+.col.center>:last-child{margin-bottom:auto}
+.col.center>.foot:last-child{margin-bottom:0}
+.col.center>.steps:nth-last-child(2){margin-bottom:auto}
+@media(min-width:900px) and (min-height:640px){
+ .col{max-width:680px}
+ .h1{font-size:54px}.sub{font-size:17px}
+ .steps{gap:20px;margin-top:30px}.steps::before{left:27px}
+ .st .dot{width:56px;height:56px}.st .dot svg{width:26px;height:26px}
+ .st .body{padding:20px 24px}.st .body b{font-size:23px}.st .body small{font-size:16px}
+ .logo{font-size:22px}
+ .qcard{padding:28px 28px 24px}.qcard .q{font-size:24px}.op{min-height:56px;font-size:17px}
+ .fld span{font-size:15px}
+}
 /* forms */
 .fld{display:block;margin-top:16px}
 .fld span{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-bottom:6px}
@@ -221,7 +236,7 @@ const me=()=>R?R.role:'a',oth=()=>R&&R.role==='a'?'b':'a';
 const nm=x=>R&&R.names?R.names[x]:'';
 function show(name,html,still){
   app.classList.toggle('still',!!still);screen=name;clearInterval(poll);poll=null;D=0;
-  app.innerHTML=`<div class="col">${html}</div>`;app.scrollTop=0;
+  app.innerHTML=`<div class="col${['hub','names','quiz'].includes(name)?' center':''}">${html}</div>`;app.scrollTop=0;
   const l=$('#logo');if(l)l.onclick=()=>home();
 }
 function myList(){try{return JSON.parse(store.get('mygames')||'[]')}catch(e){return []}}
