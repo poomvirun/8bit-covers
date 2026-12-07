@@ -90,6 +90,14 @@ button,input,textarea{font:inherit;color:inherit}
 .col.center>:last-child{margin-bottom:auto}
 .col.center>.foot:last-child{margin-bottom:0}
 .col.center>.steps:nth-last-child(2){margin-bottom:auto}
+@media(max-width:899px) and (min-height:700px){
+ .h1{font-size:clamp(32px,9.6vw,42px)}.sub{font-size:16px}
+ .steps{gap:20px;margin-top:28px}.steps::before{left:25px}
+ .st .dot{width:52px;height:52px}.st .dot svg{width:24px;height:24px}
+ .st .body{padding:18px 18px}.st .body b{font-size:20px}.st .body small{font-size:15px}
+ .fld{margin-top:20px}.inp{min-height:56px}
+ .qcard{padding:24px 20px 20px}.op{min-height:54px}
+}
 @media(min-width:900px) and (min-height:640px){
  .col{max-width:680px}
  .h1{font-size:54px}.sub{font-size:17px}
@@ -346,7 +354,7 @@ function hub(still){
 function names(errMsg){
   const isB=R&&R.role==='b';
   show('names',`<div class="top"><span class="side"><button class="ib" id="bk" type="button" aria-label="ย้อนกลับ">${I.back}</button></span>${LOGO()}<span class="side r"></span></div>
-   <div ${up()} style="margin-top:14px"><h1 class="h1">${isB?'Hi there':"Who's playing?"} <span class="sp">✦</span></h1><p class="sub">${isB?'เช็กชื่อเล่นของคุณก่อนเริ่มนะ':'ใส่ชื่อเล่นของเราสองคน ใช้เล่าเรื่องในผลลัพธ์'}</p></div>
+   <div ${up()} style="margin-top:14px"><h1 class="h1">${isB?'Hi there':"Who's playing?"}&nbsp;<span class="sp">✦</span></h1><p class="sub">${isB?'เช็กชื่อเล่นของคุณก่อนเริ่มนะ':'ใส่ชื่อเล่นของเราสองคน ใช้เล่าเรื่องในผลลัพธ์'}</p></div>
    <label ${upc('fld')}><span>ชื่อเล่นของคุณ</span><input class="inp" id="nA" maxlength="40" autocomplete="off" placeholder="เช่น มิ้นท์" value="${esc(isB?nm('b'):store.get('preA')||'')}"></label>
    ${isB?'':`<label ${upc('fld')}><span>ชื่อเล่นของแฟน</span><input class="inp" id="nB" maxlength="40" autocomplete="off" placeholder="เช่น บอส" value="${esc(store.get('preB')||'')}"></label>`}
    <div class="err" id="er" ${errMsg?'':'hidden'}>${I.warn}<span>${esc(errMsg||'')}</span></div>
