@@ -84,6 +84,7 @@ button,input,textarea{font:inherit;color:inherit}
 .linkbox{margin-top:10px;background:var(--cream2);border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .minibar{height:5px;background:var(--pink3);border-radius:9px;margin-top:8px;overflow:hidden}.minibar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .5s}
+.mt1{margin-top:14px}.mt2{margin-top:24px}.land .tag.inv{font-size:18px;font-weight:400;color:var(--ink);margin:6px 0 0}
 .foot{margin-top:auto;padding-top:18px;text-align:center}
 /* short pages sit in the middle of tall screens (top bar stays at the top) */
 .col.center>.top+*{margin-top:auto}
@@ -354,11 +355,11 @@ function hub(still){
 function names(errMsg){
   const isB=R&&R.role==='b';
   show('names',`<div class="top"><span class="side"><button class="ib" id="bk" type="button" aria-label="ย้อนกลับ">${I.back}</button></span>${LOGO()}<span class="side r"></span></div>
-   <div ${up()} style="margin-top:14px"><h1 class="h1">${isB?'Hi there':"Who's playing?"}&nbsp;<span class="sp">✦</span></h1><p class="sub">${isB?'เช็กชื่อเล่นของคุณก่อนเริ่มนะ':'ใส่ชื่อเล่นของเราสองคน ใช้เล่าเรื่องในผลลัพธ์'}</p></div>
+   <div ${upc('mt1')}><h1 class="h1">${isB?'Hi there':"Who's playing?"}&nbsp;<span class="sp">✦</span></h1><p class="sub">${isB?'เช็กชื่อเล่นของคุณก่อนเริ่มนะ':'ใส่ชื่อเล่นของเราสองคน ใช้เล่าเรื่องในผลลัพธ์'}</p></div>
    <label ${upc('fld')}><span>ชื่อเล่นของคุณ</span><input class="inp" id="nA" maxlength="40" autocomplete="off" placeholder="เช่น มิ้นท์" value="${esc(isB?nm('b'):store.get('preA')||'')}"></label>
    ${isB?'':`<label ${upc('fld')}><span>ชื่อเล่นของแฟน</span><input class="inp" id="nB" maxlength="40" autocomplete="off" placeholder="เช่น บอส" value="${esc(store.get('preB')||'')}"></label>`}
    <div class="err" id="er" ${errMsg?'':'hidden'}>${I.warn}<span>${esc(errMsg||'')}</span></div>
-   <div ${up()} style="margin-top:24px">${btn('go','Start quiz','เริ่มตอบคำถาม')}</div>`);
+   <div ${upc('mt2')}>${btn('go','Start quiz','เริ่มตอบคำถาม')}</div>`);
   $('#bk').onclick=()=>isB?welcome():hub();
   const go=$('#go');
   go.onclick=async()=>{
@@ -446,8 +447,8 @@ function welcome(){
   show('welcome',`<div class="land">
    <span class="spark" style="top:14%;left:16%">✦</span><span class="spark" style="top:22%;right:14%;animation-delay:1.4s">✦</span>
    <div ${up()}>${LOGO(true)}</div>
-   <p ${upc('tag')} style="font-size:18px;font-weight:400;color:var(--ink);margin:6px 0 0">${A} ชวนมาเล่น Better Toget.her</p>
-   <p ${upc('tag')}>ตอบคำถาม ${N} ข้อในมือถือของคุณ แล้วมาอ่านเรื่องราวของเราด้วยกัน</p>
+   <p ${upc('tag inv')}>${A} ชวนมาเล่น Better Toget.her</p>
+   <p ${upc('tag')}>ตอบคำถาม ${N} ข้อในมือถือของคุณ<br>แล้วมาอ่านเรื่องราวของเราด้วยกัน</p>
    <div ${upc('acts')}>${btn('go',"Let's start",'เริ่มเล่นเลย')}${btn('how','How to play','วิธีเล่น','o')}</div></div>`);
   $('#go').onclick=()=>names();$('#how').onclick=how;
 }
