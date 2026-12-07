@@ -1,7 +1,6 @@
 // One endpoint for the whole game. A "room" holds two players: A (who opened the site) and B (who gets a link).
 // Each player has a secret key kept only on their own device. Every request must carry it.
-// Flow: A types both nicknames and makes the link → each answers the same 20 questions (bank.js) on their own phone → once both are done, both see the answers side by side (except answers a
-// player ticked "hide from partner") and a summary written by Claude.
+// Flow: A types both nicknames, answers the questions (bank.js, 15 per game), then shares the link → B answers on their own phone → once both are done, both read the summary written by Claude.
 import crypto from "node:crypto";
 import { redis, TTL, newCode, send, validCode } from "./_lib/store.js";
 import { askJSON, SUMMARY_SCHEMA, summaryPrompt, cleanSummary } from "./_lib/ai.js";
@@ -148,6 +147,16 @@ export default async function handler(req, res) {
       live: { a: on(sa), b: on(sb) },
       progress: { a: cnt(ia, pa), b: cnt(ib, pb), total: room.qs.length },
     });
+  }
+
+  // A player fixes their own nickname (B sees the name A typed and can correct it). Only before the summary exists.
+  if (action === "rename") {
+    const name = clip(body.name, 40);
+    if (!name) return send(res, 400, { error: "missing" });
+    if (await redis.get(k.sum)) return send(res, 409, { error: "locked" });
+    room.names[role] = name;
+    await redis.set(k.room, room, { keepTtl: true });
+    return send(res, 200, { names: room.names });
   }
 
   // A makes a fresh link for B (only while B has not answered yet), e.g. if the old one was opened by someone else.
