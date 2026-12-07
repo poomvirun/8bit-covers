@@ -177,12 +177,17 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 .wmsg{font-weight:400;font-size:17px;min-height:56px;max-width:300px;transition:opacity .4s}
 .wait .bar{width:100%;max-width:300px;margin:6px 0}
 /* results */
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:6px 0 10px;margin:4px 0 0}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream2);padding:4px 13px;font-size:13.5px;font-weight:400;cursor:pointer;white-space:nowrap}
-.pill.en{font:600 14px var(--en)}
-@media(min-width:900px){.pill{min-height:40px;padding:6px 16px;font-size:14px}.pill.en{font-size:15px}}
-.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 12px;margin:4px 0 0}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream2);padding:6px 4px;font-size:12.5px;font-weight:400;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(160,60,60,.06);transition:background .2s,transform .2s}
+.pill svg{width:19px;height:19px;flex:none}
+.pill.en span{font:600 13.5px var(--en)}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 5px 12px rgba(227,38,31,.25)}
+.pill.on .ic{stroke:#fff}
+.pill:active{transform:scale(.97)}
+@media(min-width:900px){.pills{grid-template-columns:repeat(6,1fr)}.pill{min-height:58px;font-size:13px}.pill svg{width:20px;height:20px}.pill.en span{font-size:14px}}
+.rdeco{position:absolute;right:10px;bottom:10px;width:120px;height:120px;opacity:.11;pointer-events:none}
+.rdeco svg{width:100%;height:100%}.rdeco .ic{stroke-width:1.3}
+.rcard>*:not(.rdeco):not(.spark){position:relative;z-index:1}
 .rcard{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px;position:relative;user-select:none;-webkit-user-select:none;min-height:0;overflow:hidden}
 .sbar{display:flex;gap:5px;margin-bottom:16px}.sbar i{flex:1;height:4px;border-radius:9px;background:rgba(227,38,31,.18);overflow:hidden}.sbar i.on{background:var(--red)}
 .rch{font:600 14px var(--en);color:var(--red2);margin:0 0 6px}
@@ -257,6 +262,7 @@ const I={
  photo:'<svg viewBox="0 0 24 24"><rect class="ic" x="5" y="4.5" width="14" height="15" rx="1.5"/><path class="ic" d="M7.5 7h9v8h-9z"/><path class="ic" d="M7.5 13.5l3-3 2.5 2.5 1.5-1.5 2 2"/></svg>',
  hearts:'<svg viewBox="0 0 24 24"><path class="ic" d="M9 17.5S3.5 14 3.5 10a3 3 0 0 1 5.5-1.7A3 3 0 0 1 14.5 10c0 4-5.5 7.5-5.5 7.5z"/><path class="ic" d="M15.5 13.5s4.5-2.8 4.5-6a2.4 2.4 0 0 0-4.3-1.4"/></svg>',
  flower:'<svg viewBox="0 0 24 24"><circle class="ic" cx="12" cy="9" r="2"/><path class="ic" d="M12 7a2.6 2.6 0 1 1 2.4-3.4A2.6 2.6 0 1 1 14.6 9 2.6 2.6 0 1 1 12 11a2.6 2.6 0 1 1-2.6-2 2.6 2.6 0 1 1 .2-5.4A2.6 2.6 0 0 1 12 7z"/><path class="ic" d="M12 11v9M12 16c-2 0-3.5-1-4-2.5M12 17.5c2 0 3.2-.8 3.8-2"/></svg>',
+ gift:'<svg viewBox="0 0 24 24"><rect class="ic" x="4.5" y="9" width="15" height="10.5" rx="1.5"/><path class="ic" d="M3.8 9h16.4M12 9v10.5M12 9c-1.5-3.5-5.5-4-5.5-1.6C6.5 9 12 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.6C17.5 9 12 9 12 9z"/></svg>',
  star:'<svg viewBox="0 0 24 24"><path class="ic" d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></svg>',
  play:'<svg viewBox="0 0 24 24"><path class="ic" d="M8 5.5c0-.8.9-1.3 1.6-.9l9 5.6c.7.4.7 1.4 0 1.8l-9 5.6c-.7.4-1.6-.1-1.6-.9z"/></svg>',
  link:'<svg viewBox="0 0 24 24"><path class="ic" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path class="ic" d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
@@ -521,7 +527,7 @@ function welcome(){
 }
 
 /* ---------- 6. waiting + 7. results ---------- */
-const CHAP=[{k:'overview',t:'Overview',en:1},{k:'relation',t:'ความสัมพันธ์'},{k:'love',t:'ภาษารัก'},{k:'memory',t:'ความทรงจำ'},{k:'differ',t:'ความต่างที่ลงตัว'},{k:'future',t:'อนาคต'}];
+const CHAP=[{k:'overview',t:'Overview',en:1,i:'story'},{k:'relation',t:'ความสัมพันธ์',i:'hearts'},{k:'love',t:'ภาษารัก',i:'gift'},{k:'memory',t:'ความทรงจำ',i:'photo'},{k:'differ',t:'ความต่างที่ลงตัว',i:'link'},{k:'future',t:'อนาคต',i:'star'}];
 function norm(s){
   if(!s||typeof s!=='object')return null;
   const pg=p=>p&&p.headline?{headline:String(p.headline),paras:(p.paras||[]).filter(Boolean)}:null;
@@ -563,16 +569,17 @@ function results(ci,pi){
   ci=Math.max(0,Math.min(ci,chs.length-1));const C=chs[ci],P=pagesOf(C.k);pi=Math.max(0,Math.min(pi,P.length-1));const p=P[pi];
   const keepX=$('.pills')?$('.pills').scrollLeft:0;
   show('res',`<div class="top"><span class="side"><button class="ib" id="hm" type="button" aria-label="หน้าหลัก">${I.home}</button></span>${LOGO()}<span class="side r"></span></div>
-   <nav class="pills" aria-label="หัวข้อ">${chs.map((c,i)=>`<button class="pill ${c.en?'en':''} ${i===ci?'on':''}" data-i="${i}" type="button">${c.t}</button>`).join('')}</nav>
+   <nav class="pills" aria-label="หัวข้อ">${chs.map((c,i)=>`<button class="pill ${c.en?'en':''} ${i===ci?'on':''}" data-i="${i}" type="button">${I[c.i]||''}<span>${c.t}</span></button>`).join('')}</nav>
    <article class="card rcard" id="rc">
     <div class="sbar">${P.map((_,i)=>`<i class="${i<=pi?'on':''}"></i>`).join('')}</div>
     <p ${upc('rch')}>${C.t}</p>
     <h2 ${upc('rhead')}>${String(p.headline).replace(/\*\*/g,'').split('\n').map(esc).join('<br>')}</h2>
     <div class="rtext" id="rt">${p.paras.map(t=>`<p ${up()}>${String(t).split('\n').map(l=>`<span class="ln">${tok(l)}</span>`).join('')}</p>`).join('')}</div>
+    <span class="rdeco" aria-hidden="true">${I[C.i]||''}</span><span class="spark" style="top:30px;right:26px">✦</span><span class="spark" style="top:58px;right:52px;font-size:12px;animation-delay:1.3s">✦</span>
     <div class="rhint">แตะขวาเพื่อไปต่อ · แตะซ้ายเพื่อย้อนกลับ</div>
    </article>
    <div class="ract">${btn('sh',`${I.share.replace('class="ic"','class="ic" style="stroke:#fff"')} Share to story`,'แชร์ลงสตอรี่')}<button class="btn o sm" id="pd" type="button" aria-label="ดาวน์โหลด PDF">${I.dl}<small>PDF</small></button></div>`);
-  const pills=$('.pills');pills.scrollLeft=keepX;const on=pills.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
+  const pills=$('.pills');
   $('#hm').onclick=home;
   pills.querySelectorAll('.pill').forEach(b=>b.onclick=()=>results(+b.dataset.i,0));
   const go=d=>{if(d>0){if(pi<P.length-1)results(ci,pi+1);else if(ci<chs.length-1)results(ci+1,0)}else{if(pi>0)results(ci,pi-1);else if(ci>0)results(ci-1,pagesOf(chs[ci-1].k).length-1)}};
