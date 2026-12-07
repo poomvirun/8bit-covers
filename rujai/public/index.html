@@ -647,7 +647,7 @@ async function story(C,p,pi,n){
     lay(k,cy+PAD-34,false);
     // footer
     x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 36px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,1690);
-    const host=(location.host&&!/claudeusercontent|localhost|^$/.test(location.host))?location.host:'krachapmit.vercel.app';
+    const host=(location.host&&!/claudeusercontent|localhost|^$/.test(location.host))?location.host:'bettertogether-th.vercel.app';
     let fz=42;x.font=`600 ${fz}px Prompt`;while(x.measureText(host).width>600&&fz>24){fz-=2;x.font=`600 ${fz}px Prompt`}
     const pw=x.measureText(host).width+90;rr((Wd-pw)/2,1718,pw,78,39);x.fillStyle=RED;x.fill();x.fillStyle='#fff';x.fillText(host,Wd/2,1772);
     const url=c.toDataURL('image/png');
