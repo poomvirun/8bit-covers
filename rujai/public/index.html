@@ -258,17 +258,11 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 .ov .row{width:100%;max-width:340px}.ov .row .btn{flex:1}
 .ov>small{color:#fff;font-size:13px;text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;z-index:70;animation:up .4s both}
-/* print / PDF */
-#pdf{display:none}
-@media print{body{background:#fff;overflow:visible}.frame,.dim,.sheet,.ov,.toast{display:none!important}
-#pdf{display:block;font:300 13pt/1.7 var(--th);color:#3B2321;padding:0 8mm}#pdf h1{font:700 26pt var(--en);color:#E3261F;margin:0}#pdf h2{font:700 17pt var(--en);color:#E3261F;margin:18pt 0 4pt;break-after:avoid}
-#pdf h3{font-weight:600;font-size:14pt;margin:10pt 0 2pt;break-after:avoid}#pdf p{margin:0 0 6pt}#pdf b{color:#C81E1E;font-weight:600}#pdf .pg{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="frame"><div class="wrap"><aside class="aside" id="aside" aria-hidden="true"></aside><main id="app" aria-live="polite"></main></div></div>
-<div id="pdf"></div>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -659,9 +653,7 @@ function fit(){const rc=$('#rc'),rt=$('#rt'),h=rc&&rc.querySelector('.rhead');if
 addEventListener('resize',()=>{if(screen==='res'){const rt=$('#rt'),h=$('.rhead');if(rt)rt.style.fontSize='';if(h)h.style.fontSize='';fit()}});
 
 /* IG story image: one sub-page per image */
-async function story(C,p,pi,n){
-  const sb=$('#sh');sb.classList.add('busy');
-  try{
+async function drawPage(C,p,pi,n,cover){
     try{await Promise.all(['600 64px Prompt','300 44px Prompt','500 44px Prompt','600 44px Prompt','700 60px Fraunces','600 40px Fraunces'].map(f=>document.fonts.load(f)))}catch(e){}
     const Wd=1080,H=1920,c=document.createElement('canvas');c.width=Wd;c.height=H;const x=c.getContext('2d');
     const RED='#E3261F',INK='#3B2321',PINK='#F6B8C4',PINK2='#F9CFD5',CREAM='#FBF1E6',CREAM2='#FFF8EF';
@@ -688,6 +680,12 @@ async function story(C,p,pi,n){
     x.textAlign='left';x.fillText(L1,lx,ly);
     const hx=lx+w1+4+hw/2,hy=ly-12;x.beginPath();x.moveTo(hx,hy+12);x.bezierCurveTo(hx-22,hy-2,hx-14,hy-22,hx,hy-12);x.bezierCurveTo(hx+14,hy-22,hx+22,hy-2,hx,hy+12);x.fill();
     x.fillText(L2,lx+w1+hw+8,ly);
+    if(cover){x.textAlign='center';x.fillStyle=RED;x.font='700 150px Fraunces';x.fillText('Our story',Wd/2,820);spark(Wd/2+330,700,60);
+      x.fillStyle=INK;x.font='500 64px Prompt';x.fillText(cover.names,Wd/2,960);
+      x.fillStyle='#6b4f4a';x.font='300 44px Prompt';x.fillText(cover.date,Wd/2,1040);
+      x.fillStyle=RED;x.globalAlpha=.9;rr(Wd/2-45,1100,90,7,4);x.fill();x.globalAlpha=1;
+      x.fillStyle=INK;x.font='300 46px Prompt';cover.chaps.forEach((t,i)=>x.fillText(t,Wd/2,1200+i*70));}
+    else{
     // chapter chip
     const chip=C.t+(n>1?`  ·  ${pi+1}/${n}`:'');x.font=C.en?'600 40px Fraunces':'500 38px Prompt';const cw=x.measureText(chip).width+130,cx0=(Wd-cw)/2;
     rr(cx0,330,cw,76,38);x.fillStyle=RED;x.fill();if(icW)x.drawImage(icW,cx0+30,345,46,46);x.fillStyle='#fff';x.fillText(chip,cx0+92,382);
@@ -707,12 +705,18 @@ async function story(C,p,pi,n){
     x.save();rr(CX,cy,CW,ch,48);x.clip();if(icBig){x.globalAlpha=.12;x.drawImage(icBig,CX+CW-250,cy+ch-250,240,240);x.globalAlpha=1}x.restore();
     spark(CX+CW-60,cy+56,28);spark(CX+CW-105,cy+82,18);
     lay(k,cy+PAD-34,false);
+    }
     // footer
     x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 36px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,1690);
     const host=(location.host&&!/claudeusercontent|localhost|^$/.test(location.host))?location.host:'bettertogether-th.vercel.app';
     let fz=42;x.font=`600 ${fz}px Prompt`;while(x.measureText(host).width>600&&fz>24){fz-=2;x.font=`600 ${fz}px Prompt`}
     const pw=x.measureText(host).width+90;rr((Wd-pw)/2,1718,pw,78,39);x.fillStyle=RED;x.fill();x.fillStyle='#fff';x.fillText(host,Wd/2,1772);
-    const url=c.toDataURL('image/png');
+    return c;
+}
+async function story(C,p,pi,n){
+  const sb=$('#sh');sb.classList.add('busy');
+  try{
+    const url=(await drawPage(C,p,pi,n)).toDataURL('image/png');
     const ov=document.createElement('div');ov.className='ov';
     ov.innerHTML=`<img src="${url}" alt="รูปสำหรับลงสตอรี่"><div class="row">${btn('og','Share','แชร์')}${btn('oc','Close','ปิด','o')}</div><small>กด "Share" แล้วเลือก Instagram เพื่อลงสตอรี่</small>`;
     document.body.appendChild(ov);ov.querySelector('#oc').onclick=()=>ov.remove();ov.querySelector('.btn.o').style.background='var(--cream)';
@@ -722,12 +726,40 @@ async function story(C,p,pi,n){
   }catch(e){console.error(e);toast('สร้างรูปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง')}
   finally{sb.classList.remove('busy')}
 }
-/* PDF: one file with every chapter (the phone's print / save as PDF) */
-function pdf(){
-  const d=$('#pdf');
-  d.innerHTML=`<h1>Better Toget.her</h1><p>${esc(nm('a'))} กับ ${esc(nm('b'))} · ${esc(new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}))}</p>`+
-    CHAP.map(c=>{const ps=pagesOf(c.k);return ps.length?`<h2>${c.t}</h2>`+ps.map(p=>`<div class="pg"><h3>${esc(p.headline.replace(/\*\*/g,'').replace(/\n/g,' '))}</h3>${p.paras.map(t=>`<p>${tok(String(t).replace(/\n/g,' '))}</p>`).join('')}</div>`).join(''):''}).join('');
-  setTimeout(()=>{try{window.print()}catch(e){toast('อุปกรณ์นี้ไม่รองรับการบันทึก PDF')}},60);
+/* PDF: one file, every sub-page drawn exactly like the story images */
+function mkPdf(imgs){ // imgs: [{b:Uint8Array jpeg,w,h}] -> Blob
+  const E=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=d=>{const u=typeof d==='string'?E.encode(d):d;parts.push(u);len+=u.length};
+  const obj=(id,body,stream)=>{off[id]=len;put(`${id} 0 obj\n${body}\n`);if(stream){put('stream\n');put(stream);put('\nendstream\n')}put('endobj\n')};
+  const PW=432,PH=768,n=imgs.length,kids=imgs.map((_,i)=>`${3+i*3} 0 R`).join(' ');
+  put('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  imgs.forEach((im,i)=>{const pg=3+i*3,ct=pg+1,ix=pg+2,cs=E.encode(`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`);
+    obj(pg,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${ix} 0 R >> >> /Contents ${ct} 0 R >>`);
+    obj(ct,`<< /Length ${cs.length} >>`,cs);
+    obj(ix,`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.b.length} >>`,im.b)});
+  const xr=len,tot=3+n*3;put(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+  for(let i=1;i<tot;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');
+  put(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function pdf(){
+  const pb=$('#pd');if(pb.classList.contains('busy'))return;pb.classList.add('busy');
+  try{
+    const jobs=[[null,null,0,1,{names:`${nm('a')} & ${nm('b')}`,date:new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}),chaps:CHAP.filter(c=>pagesOf(c.k).length).map(c=>c.t)}]];
+    CHAP.forEach(c=>{const ps=pagesOf(c.k);ps.forEach((p,i)=>jobs.push([c,p,i,ps.length]))});
+    const imgs=[];
+    for(const [C,p,pi,n,cv] of jobs){const c=await drawPage(C||CHAP[0],p||{headline:'',paras:[]},pi,n,cv);
+      const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));imgs.push({b:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height})}
+    const blob=mkPdf(imgs),name=`better-together-${(nm('a')||'')}-${(nm('b')||'')}.pdf`.replace(/\s+/g,'');
+    window.__lastPdf=blob;
+    const f=new File([blob],name,{type:'application/pdf'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    toast('บันทึก PDF แล้ว');
+  }catch(e){console.error(e);toast('สร้าง PDF ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง')}
+  finally{pb.classList.remove('busy')}
 }
 
 /* ---------- boot ---------- */
