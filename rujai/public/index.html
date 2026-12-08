@@ -643,7 +643,7 @@ async function story(C,p,pi,n){
     const ch=Math.max(lay(k,0,true)+PAD*2-20,620),cy=top+((bot-top)-ch)/2;
     x.save();x.shadowColor='rgba(160,60,60,.16)';x.shadowBlur=40;x.shadowOffsetY=14;rr(CX,cy,CW,ch,48);x.fillStyle=PINK2;x.fill();x.restore();
     x.save();rr(CX,cy,CW,ch,48);x.clip();if(icBig){x.globalAlpha=.12;x.drawImage(icBig,CX+CW-250,cy+ch-250,240,240);x.globalAlpha=1}x.restore();
-    spark(CX+CW-70,cy+80,30);spark(CX+CW-120,cy+130,20);
+    spark(CX+CW-60,cy+56,28);spark(CX+CW-105,cy+82,18);
     lay(k,cy+PAD-34,false);
     // footer
     x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 36px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,1690);
