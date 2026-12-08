@@ -572,7 +572,6 @@ function results(ci,pi){
    <nav class="pills" aria-label="หัวข้อ">${chs.map((c,i)=>`<button class="pill ${c.en?'en':''} ${i===ci?'on':''}" data-i="${i}" type="button">${I[c.i]||''}<span>${c.t}</span></button>`).join('')}</nav>
    <article class="card rcard" id="rc">
     <div class="sbar">${P.map((_,i)=>`<i class="${i<=pi?'on':''}"></i>`).join('')}</div>
-    <p ${upc('rch')}>${C.t}</p>
     <h2 ${upc('rhead')}>${String(p.headline).replace(/\*\*/g,'').split('\n').map(esc).join('<br>')}</h2>
     <div class="rtext" id="rt">${p.paras.map(t=>`<p ${up()}>${String(t).split('\n').map(l=>`<span class="ln">${tok(l)}</span>`).join('')}</p>`).join('')}</div>
     <span class="rdeco" aria-hidden="true">${I[C.i]||''}</span><span class="spark" style="top:30px;right:26px">✦</span><span class="spark" style="top:58px;right:52px;font-size:12px;animation-delay:1.3s">✦</span>
