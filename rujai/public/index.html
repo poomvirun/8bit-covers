@@ -177,11 +177,17 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 .wmsg{font-weight:400;font-size:17px;min-height:56px;max-width:300px;transition:opacity .4s}
 .wait .bar{width:100%;max-width:300px;margin:6px 0}
 /* results */
-.pills{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin:4px -20px 0;padding-left:20px;padding-right:20px;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;scroll-snap-align:start;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream2);padding:6px 16px;font-size:14px;font-weight:400;cursor:pointer;white-space:nowrap}
-.pill.en{font:600 15px var(--en)}
-.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 12px;margin:4px 0 0}
+.pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream2);padding:6px 4px;font-size:12.5px;font-weight:400;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(160,60,60,.06);transition:background .2s,transform .2s}
+.pill svg{width:19px;height:19px;flex:none}
+.pill.en span{font:600 13.5px var(--en)}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 5px 12px rgba(227,38,31,.25)}
+.pill.on .ic{stroke:#fff}
+.pill:active{transform:scale(.97)}
+@media(min-width:900px){.pills{grid-template-columns:repeat(6,1fr)}.pill{min-height:58px;font-size:13px}.pill svg{width:20px;height:20px}.pill.en span{font-size:14px}}
+.rdeco{position:absolute;right:10px;bottom:10px;width:120px;height:120px;opacity:.11;pointer-events:none}
+.rdeco svg{width:100%;height:100%}.rdeco .ic{stroke-width:1.3}
+.rcard>*:not(.rdeco):not(.spark){position:relative;z-index:1}
 .rcard{flex:1;display:flex;flex-direction:column;padding:16px 18px 18px;position:relative;user-select:none;-webkit-user-select:none;min-height:0;overflow:hidden}
 .sbar{display:flex;gap:5px;margin-bottom:16px}.sbar i{flex:1;height:4px;border-radius:9px;background:rgba(227,38,31,.18);overflow:hidden}.sbar i.on{background:var(--red)}
 .rch{font:600 14px var(--en);color:var(--red2);margin:0 0 6px}
@@ -215,7 +221,7 @@ textarea.inp{min-height:120px;resize:none;line-height:1.6}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(59,35,33,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
 .ov img{max-height:68dvh;max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ov .row{width:100%;max-width:340px}.ov .row .btn{flex:1}
-.ov small{color:#fff;font-size:13px;text-align:center}
+.ov>small{color:#fff;font-size:13px;text-align:center}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;z-index:70;animation:up .4s both}
 /* print / PDF */
 #pdf{display:none}
@@ -256,6 +262,7 @@ const I={
  photo:'<svg viewBox="0 0 24 24"><rect class="ic" x="5" y="4.5" width="14" height="15" rx="1.5"/><path class="ic" d="M7.5 7h9v8h-9z"/><path class="ic" d="M7.5 13.5l3-3 2.5 2.5 1.5-1.5 2 2"/></svg>',
  hearts:'<svg viewBox="0 0 24 24"><path class="ic" d="M9 17.5S3.5 14 3.5 10a3 3 0 0 1 5.5-1.7A3 3 0 0 1 14.5 10c0 4-5.5 7.5-5.5 7.5z"/><path class="ic" d="M15.5 13.5s4.5-2.8 4.5-6a2.4 2.4 0 0 0-4.3-1.4"/></svg>',
  flower:'<svg viewBox="0 0 24 24"><circle class="ic" cx="12" cy="9" r="2"/><path class="ic" d="M12 7a2.6 2.6 0 1 1 2.4-3.4A2.6 2.6 0 1 1 14.6 9 2.6 2.6 0 1 1 12 11a2.6 2.6 0 1 1-2.6-2 2.6 2.6 0 1 1 .2-5.4A2.6 2.6 0 0 1 12 7z"/><path class="ic" d="M12 11v9M12 16c-2 0-3.5-1-4-2.5M12 17.5c2 0 3.2-.8 3.8-2"/></svg>',
+ gift:'<svg viewBox="0 0 24 24"><rect class="ic" x="4.5" y="9" width="15" height="10.5" rx="1.5"/><path class="ic" d="M3.8 9h16.4M12 9v10.5M12 9c-1.5-3.5-5.5-4-5.5-1.6C6.5 9 12 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.6C17.5 9 12 9 12 9z"/></svg>',
  star:'<svg viewBox="0 0 24 24"><path class="ic" d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/></svg>',
  play:'<svg viewBox="0 0 24 24"><path class="ic" d="M8 5.5c0-.8.9-1.3 1.6-.9l9 5.6c.7.4.7 1.4 0 1.8l-9 5.6c-.7.4-1.6-.1-1.6-.9z"/></svg>',
  link:'<svg viewBox="0 0 24 24"><path class="ic" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path class="ic" d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
@@ -520,7 +527,7 @@ function welcome(){
 }
 
 /* ---------- 6. waiting + 7. results ---------- */
-const CHAP=[{k:'overview',t:'Overview',en:1},{k:'relation',t:'ความสัมพันธ์'},{k:'love',t:'ภาษารัก'},{k:'memory',t:'ความทรงจำ'},{k:'differ',t:'ความต่างที่ลงตัว'},{k:'future',t:'อนาคต'}];
+const CHAP=[{k:'overview',t:'Overview',en:1,i:'story'},{k:'relation',t:'ความสัมพันธ์',i:'hearts'},{k:'love',t:'ภาษารัก',i:'gift'},{k:'memory',t:'ความทรงจำ',i:'photo'},{k:'differ',t:'ความต่างที่ลงตัว',i:'link'},{k:'future',t:'อนาคต',i:'star'}];
 function norm(s){
   if(!s||typeof s!=='object')return null;
   const pg=p=>p&&p.headline?{headline:String(p.headline),paras:(p.paras||[]).filter(Boolean)}:null;
@@ -562,16 +569,16 @@ function results(ci,pi){
   ci=Math.max(0,Math.min(ci,chs.length-1));const C=chs[ci],P=pagesOf(C.k);pi=Math.max(0,Math.min(pi,P.length-1));const p=P[pi];
   const keepX=$('.pills')?$('.pills').scrollLeft:0;
   show('res',`<div class="top"><span class="side"><button class="ib" id="hm" type="button" aria-label="หน้าหลัก">${I.home}</button></span>${LOGO()}<span class="side r"></span></div>
-   <nav class="pills" aria-label="หัวข้อ">${chs.map((c,i)=>`<button class="pill ${c.en?'en':''} ${i===ci?'on':''}" data-i="${i}" type="button">${c.t}</button>`).join('')}</nav>
+   <nav class="pills" aria-label="หัวข้อ">${chs.map((c,i)=>`<button class="pill ${c.en?'en':''} ${i===ci?'on':''}" data-i="${i}" type="button">${I[c.i]||''}<span>${c.t}</span></button>`).join('')}</nav>
    <article class="card rcard" id="rc">
     <div class="sbar">${P.map((_,i)=>`<i class="${i<=pi?'on':''}"></i>`).join('')}</div>
-    <p ${upc('rch')}>${C.t}</p>
     <h2 ${upc('rhead')}>${String(p.headline).replace(/\*\*/g,'').split('\n').map(esc).join('<br>')}</h2>
     <div class="rtext" id="rt">${p.paras.map(t=>`<p ${up()}>${String(t).split('\n').map(l=>`<span class="ln">${tok(l)}</span>`).join('')}</p>`).join('')}</div>
+    <span class="rdeco" aria-hidden="true">${I[C.i]||''}</span><span class="spark" style="top:30px;right:26px">✦</span><span class="spark" style="top:58px;right:52px;font-size:12px;animation-delay:1.3s">✦</span>
     <div class="rhint">แตะขวาเพื่อไปต่อ · แตะซ้ายเพื่อย้อนกลับ</div>
    </article>
    <div class="ract">${btn('sh',`${I.share.replace('class="ic"','class="ic" style="stroke:#fff"')} Share to story`,'แชร์ลงสตอรี่')}<button class="btn o sm" id="pd" type="button" aria-label="ดาวน์โหลด PDF">${I.dl}<small>PDF</small></button></div>`);
-  const pills=$('.pills');pills.scrollLeft=keepX;const on=pills.querySelector('.on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
+  const pills=$('.pills');
   $('#hm').onclick=home;
   pills.querySelectorAll('.pill').forEach(b=>b.onclick=()=>results(+b.dataset.i,0));
   const go=d=>{if(d>0){if(pi<P.length-1)results(ci,pi+1);else if(ci<chs.length-1)results(ci+1,0)}else{if(pi>0)results(ci,pi-1);else if(ci>0)results(ci-1,pagesOf(chs[ci-1].k).length-1)}};
@@ -592,23 +599,56 @@ addEventListener('resize',()=>{if(screen==='res'){const rt=$('#rt'),h=$('.rhead'
 async function story(C,p,pi,n){
   const sb=$('#sh');sb.classList.add('busy');
   try{
-    try{await Promise.all(['600 64px Prompt','300 44px Prompt','600 44px Prompt','700 60px Fraunces'].map(f=>document.fonts.load(f)))}catch(e){}
+    try{await Promise.all(['600 64px Prompt','300 44px Prompt','500 44px Prompt','600 44px Prompt','700 60px Fraunces','600 40px Fraunces'].map(f=>document.fonts.load(f)))}catch(e){}
     const Wd=1080,H=1920,c=document.createElement('canvas');c.width=Wd;c.height=H;const x=c.getContext('2d');
-    x.fillStyle='#F6B8C4';x.fillRect(0,0,Wd,H);
-    x.fillStyle='#FBF1E6';x.beginPath();x.roundRect?x.roundRect(36,36,Wd-72,H-72,64):x.rect(36,36,Wd-72,H-72);x.fill();
-    x.fillStyle='#F9CFD5';x.beginPath();x.roundRect?x.roundRect(96,330,Wd-192,H-660,48):x.rect(96,330,Wd-192,H-660);x.fill();
-    x.textAlign='center';x.fillStyle='#E3261F';x.font='700 60px Fraunces';x.fillText('Better Toget.her',Wd/2,200);
-    x.font='600 40px Fraunces';x.fillStyle='#C81E1E';x.fillText(C.t+(n>1?`  ·  ${pi+1}/${n}`:''),Wd/2,280);
+    const RED='#E3261F',INK='#3B2321',PINK='#F6B8C4',PINK2='#F9CFD5',CREAM='#FBF1E6',CREAM2='#FFF8EF';
+    const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+    const icon=(n,col,sw)=>new Promise(res=>{const svg=(I[n]||I.heart).replace(/ style="[^"]*"/g,'').replace(/class="ic"/g,`fill="none" stroke="${col}" stroke-width="${sw||2}" stroke-linecap="round" stroke-linejoin="round"`).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ');
+      const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+    const [icC,icW,icBig,icH,icChat,icPh,icHs,icSt]=await Promise.all([icon(C.i,RED,2.1),icon(C.i,'#fff',2.3),icon(C.i,RED,1.2),icon('heart',RED),icon('chat',RED),icon('photo',RED),icon('hearts',RED),icon('star',RED)]);
+    // background: pink rim + cream panel + soft blobs
+    x.fillStyle=PINK;x.fillRect(0,0,Wd,H);
+    x.save();rr(36,36,Wd-72,H-72,64);x.fillStyle=CREAM;x.fill();x.clip();
+    x.fillStyle=PINK2;x.globalAlpha=.75;x.beginPath();x.arc(70,110,300,0,7);x.fill();x.beginPath();x.arc(1030,1840,340,0,7);x.fill();
+    x.globalAlpha=.5;x.beginPath();x.arc(980,560,90,0,7);x.fill();x.globalAlpha=1;
+    x.strokeStyle=RED;x.globalAlpha=.45;x.lineWidth=3;x.setLineDash([6,16]);x.lineCap='round';x.beginPath();x.moveTo(170,170);x.quadraticCurveTo(540,30,910,170);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+    const dots=(X,Y,cols,rows)=>{x.fillStyle=PINK;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){x.beginPath();x.arc(X+i*26,Y+j*26,6,0,7);x.fill()}};
+    dots(830,1560,4,3);dots(150,520,3,3);
+    x.restore();
+    const bubble=(im,X,Y,r,rot)=>{x.save();x.translate(X,Y);x.rotate(rot);x.shadowColor='rgba(160,60,60,.18)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=CREAM2;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.shadowColor='transparent';if(im)x.drawImage(im,-r*.55,-r*.55,r*1.1,r*1.1);x.restore()};
+    bubble(icH,150,230,58,-.2);bubble(icChat,935,250,54,.15);bubble(icPh,140,1745,56,-.1);bubble(icHs,940,1715,60,.18);
+    const spark=(X,Y,sz)=>{x.fillStyle=RED;x.globalAlpha=.8;x.font=`${sz}px serif`;x.textAlign='center';x.fillText('✦',X,Y);x.globalAlpha=1};
+    spark(300,320,34);spark(905,440,26);spark(860,1640,30);
+    // logo with heart dot
+    x.textBaseline='alphabetic';x.font='700 84px Fraunces';x.fillStyle=RED;
+    const L1='Better Toget',L2='her',w1=x.measureText(L1).width,w2=x.measureText(L2).width,hw=30,lw=w1+hw+8+w2;let lx=(Wd-lw)/2;const ly=275;
+    x.textAlign='left';x.fillText(L1,lx,ly);
+    const hx=lx+w1+4+hw/2,hy=ly-12;x.beginPath();x.moveTo(hx,hy+12);x.bezierCurveTo(hx-22,hy-2,hx-14,hy-22,hx,hy-12);x.bezierCurveTo(hx+14,hy-22,hx+22,hy-2,hx,hy+12);x.fill();
+    x.fillText(L2,lx+w1+hw+8,ly);
+    // chapter chip
+    const chip=C.t+(n>1?`  ·  ${pi+1}/${n}`:'');x.font=C.en?'600 40px Fraunces':'500 38px Prompt';const cw=x.measureText(chip).width+130,cx0=(Wd-cw)/2;
+    rr(cx0,330,cw,76,38);x.fillStyle=RED;x.fill();if(icW)x.drawImage(icW,cx0+30,345,46,46);x.fillStyle='#fff';x.fillText(chip,cx0+92,382);
+    // card with content, auto height, centred between chip and footer
     const tokens=l=>String(l).split('**').map((t,i)=>({t,b:i%2===1})).filter(q=>q.t);
-    const draw=(k,dry)=>{let y=470;x.textAlign='left';const L=160,MW=Wd-320;
-      x.fillStyle='#3B2321';x.font=`600 ${64*k|0}px Prompt`;String(p.headline).replace(/\*\*/g,'').split('\n').forEach(l=>{if(!dry)x.fillText(l,L,y);y+=92*k});y+=30*k;
-      const FN=`300 ${44*k|0}px Prompt`,FB=`600 ${44*k|0}px Prompt`;
-      for(const para of p.paras){for(const ln of String(para).split('\n')){let cx=L,parts=tokens(ln),w=parts.reduce((a,q)=>{x.font=q.b?FB:FN;return a+x.measureText(q.t).width},0);const s=w>MW?MW/w:1;
-          for(const q of parts){x.font=q.b?`600 ${44*k*s|0}px Prompt`:`300 ${44*k*s|0}px Prompt`;x.fillStyle=q.b?'#C81E1E':'#3B2321';if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}y+=74*k}y+=34*k}
-      return y};
-    let k=1;while(k>.55&&draw(k,true)>H-380)k-=.05;draw(k,false);
-    x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 38px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,H-210);
-    x.fillStyle='#E3261F';x.font='600 44px Prompt';x.fillText(location.host||'krachapmit.vercel.app',Wd/2,H-148);
+    const CX=100,CW=Wd-200,PAD=70,MW=CW-PAD*2;
+    const lay=(k,y0,dry)=>{let y=y0;x.textAlign='left';x.fillStyle=INK;x.font=`600 ${86*k|0}px Prompt`;
+      String(p.headline).replace(/\*\*/g,'').split('\n').forEach(l=>{y+=104*k;if(!dry)x.fillText(l,CX+PAD,y)});y+=30*k;
+      if(!dry){x.fillStyle=RED;x.globalAlpha=.9;rr(CX+PAD,y,90*k,7*k,4);x.fill();x.globalAlpha=1}y+=34*k;
+      for(const para of p.paras){for(const ln of String(para).split('\n')){const parts=tokens(ln);const fs=54*k;let w=parts.reduce((a,q)=>{x.font=`${q.b?600:300} ${fs|0}px Prompt`;return a+x.measureText(q.t).width},0);const sc=w>MW?MW/w:1;y+=84*k;let cx=CX+PAD;
+          for(const q of parts){x.font=`${q.b?600:300} ${fs*sc|0}px Prompt`;x.fillStyle=q.b?'#C81E1E':INK;if(!dry)x.fillText(q.t,cx,y);cx+=x.measureText(q.t).width}}y+=34*k}
+      return y-y0};
+    const maxW=k=>Math.max(...p.paras.flatMap(pa=>String(pa).split('\n')).map(ln=>tokens(ln).reduce((a,q)=>{x.font=`${q.b?600:300} ${54*k|0}px Prompt`;return a+x.measureText(q.t).width},0)),...String(p.headline).replace(/\*\*/g,'').split('\n').map(l=>{x.font=`600 ${86*k|0}px Prompt`;return x.measureText(l).width}));
+    const top=460,bot=1600;let k=1.15;while(k>.6&&(lay(k,0,true)+PAD*2>bot-top||maxW(k)>MW))k-=.05;
+    const ch=Math.max(lay(k,0,true)+PAD*2-20,620),cy=top+((bot-top)-ch)/2;
+    x.save();x.shadowColor='rgba(160,60,60,.16)';x.shadowBlur=40;x.shadowOffsetY=14;rr(CX,cy,CW,ch,48);x.fillStyle=PINK2;x.fill();x.restore();
+    x.save();rr(CX,cy,CW,ch,48);x.clip();if(icBig){x.globalAlpha=.12;x.drawImage(icBig,CX+CW-250,cy+ch-250,240,240);x.globalAlpha=1}x.restore();
+    spark(CX+CW-60,cy+56,28);spark(CX+CW-105,cy+82,18);
+    lay(k,cy+PAD-34,false);
+    // footer
+    x.textAlign='center';x.fillStyle='#6b4f4a';x.font='300 36px Prompt';x.fillText('อยากรู้ใจกันแบบนี้บ้าง เล่นได้ที่',Wd/2,1690);
+    const host=(location.host&&!/claudeusercontent|localhost|^$/.test(location.host))?location.host:'bettertogether-th.vercel.app';
+    let fz=42;x.font=`600 ${fz}px Prompt`;while(x.measureText(host).width>600&&fz>24){fz-=2;x.font=`600 ${fz}px Prompt`}
+    const pw=x.measureText(host).width+90;rr((Wd-pw)/2,1718,pw,78,39);x.fillStyle=RED;x.fill();x.fillStyle='#fff';x.fillText(host,Wd/2,1772);
     const url=c.toDataURL('image/png');
     const ov=document.createElement('div');ov.className='ov';
     ov.innerHTML=`<img src="${url}" alt="รูปสำหรับลงสตอรี่"><div class="row">${btn('og','Share','แชร์')}${btn('oc','Close','ปิด','o')}</div><small>กด "Share" แล้วเลือก Instagram เพื่อลงสตอรี่</small>`;
