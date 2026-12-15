@@ -12,7 +12,7 @@ _IMG = {}
 KEYS = ("hook ai ways tools hands cross roof feed shop viral sleep easy start boxes mom edit views shortcut "
         "million late path ceiling scroll friends knees fail summit window recipes boats map horizon journey "
         "meal car talk balcony rocket stars orbit").split()
-TXT = {"hook": [("อายุไม่ถึง [[30]] อยากรวย?", 0.0, 34, 19)],
+TXT = {
        "views": [("[[17]]", 0.3, 40, 56)]}
 DISSOLVE = 0.25
 
